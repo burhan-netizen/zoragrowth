@@ -205,7 +205,7 @@
   var hero = $("[data-hero]");
   if (hero) {
     var words = $$("[data-hero-split]", hero).reduce(function (acc, el) { return acc.concat(split(el)); }, []);
-    intro.from(words, { yPercent: 110, duration: 1.2, stagger: 0.05, ease: "power4.out" }, 0)
+    intro.from(words, { yPercent: 110, duration: 1.2, stagger: 0.05, ease: "power4.out", onComplete: function () { words.forEach(function (w) { w.parentNode.classList.add("done"); }); } }, 0)
       .from($$("[data-hero-fade]", hero), { y: 20, opacity: 0, duration: 1, stagger: 0.08 }, 0.5);
     if (window.__startPin) intro.add(window.__startPin, 0.45);
     $$(".scene", hero).forEach(function (sc) { intro.from(sc, { y: 40, opacity: 0, duration: 1.4 }, 0.3); });
@@ -226,7 +226,7 @@
 
   /* Reveals */
   $$("[data-split]").forEach(function (el) {
-    gsap.from(split(el), { yPercent: 110, duration: 1.2, stagger: 0.04, ease: "power4.out", scrollTrigger: { trigger: el, start: "top 88%" } });
+    var ws = split(el); gsap.from(ws, { yPercent: 110, duration: 1.2, stagger: 0.04, ease: "power4.out", scrollTrigger: { trigger: el, start: "top 92%", once: true }, onComplete: function () { ws.forEach(function (w) { w.parentNode.classList.add("done"); }); } });
   });
   $$("[data-reveal]").forEach(function (el) {
     gsap.from(el, { y: 40, opacity: 0, duration: 1.2, scrollTrigger: { trigger: el, start: "top 90%" } });
@@ -281,4 +281,5 @@
   }
 
   window.addEventListener("load", function () { ST.refresh(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
 })();

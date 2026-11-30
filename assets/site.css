@@ -116,7 +116,8 @@ p { margin: 0; }
 .loader .logo { font-size: clamp(64px, 11vw, 140px); }
 .no-loader .loader { display: none; }
 
-.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: .14em .14em .2em .06em; margin: -.14em -.14em -.2em -.06em; }
+.w.done { overflow: visible; }
 .w > span { display: inline-block; }
 
 /* ======= Travelling pin ======= */
@@ -227,7 +228,8 @@ p { margin: 0; }
 .bstats b { display: block; font: 700 14px/1.2 var(--f-display); color: var(--ink); }
 .call-toast { right: -4%; top: 14%; }
 .call-toast .fi { background: var(--violet); }
-.wa-toast { left: -6%; bottom: 12%; }
+.wa-toast { left: -6%; bottom: -9%; }
+.vis-wrap:has(.wa-toast) { margin-bottom: 48px; }
 .wa-toast .fi { background: var(--wa); }
 
 /* Included + price */
