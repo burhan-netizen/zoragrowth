@@ -13,7 +13,7 @@ EMAIL = "burhan@zoragrowth.com"
 
 TAGLINE = "Get found. Get customers. Grow."
 
-V = "11"  # asset version for cache busting
+V = "12"  # asset version for cache busting
 
 def wa(text="Hi Zora Growth, I want a free website preview for my business."):
     from urllib.parse import quote
@@ -72,7 +72,7 @@ WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path 
 SERVICES = [
  ("website", "Custom website", "web"),
  ("google-business-profile", "Google Business Profile", "pin"),
- ("seo", "SEO and Google indexing", "seo"),
+ ("seo", "SEO and AI search", "seo"),
  ("blogs", "4 SEO blogs a month", "blog"),
 ]
 
@@ -98,7 +98,7 @@ def faq_ld(items):
 INCLUDED = [
  ("web", "Custom website", "Designed for your business. All the pages you need. Looks sharp on every phone."),
  ("pin", "Google Business Profile", "Set up and optimised, so you show on Google Maps when people nearby search."),
- ("seo", "SEO setup and indexing", "Titles, speed, structure and Search Console. Google can find and read every page."),
+ ("seo", "SEO and AI search", "Google SEO plus GEO, AEO and AIO, so you show up on Google, in ChatGPT and Gemini answers, Google AI Overviews and voice search."),
  ("blog", "4 SEO blogs a month", "Fresh articles every month on what your customers search for. Written and posted for you."),
  ("image", "4 marketing creatives a month", "Ready-to-post designs for Instagram, Facebook and WhatsApp status. Offers, festivals, reviews."),
  ("globe", "Domain in your name", "Your .com or .in is registered to you. It is yours, always."),
@@ -127,12 +127,12 @@ SVC = {
    cards=[("pin", "Get on the map", "Show up for searches like \"near me\" in your area, with your location, hours and photos."), ("star", "Collect reviews", "A simple review link to share on WhatsApp, so happy customers can vouch for you."), ("phone", "Calls and directions", "Customers can call, message or get directions straight from Google.")],
    faqs=[("I already have a Google listing. Can you fix it?", "Yes. We'll improve what's there: categories, photos, description and links."), ("Do you need my Google password?", "No. You add us as a manager, and the profile stays in your name."), ("Can you guarantee the top spot on Maps?", "No one can guarantee rankings. We set up everything Google looks for to give you the best chance.")],
    title="Google Business Profile setup and optimisation", desc="We set up and optimise your Google Business Profile so you show on Google Maps for nearby searches. Included in the Zora Growth ₹999 plan."),
- "seo": dict(h1="SEO done properly, without the jargon.", lead="We set up everything Google needs to find, read and trust your website, then keep it fresh every month.",
-   badge=("Indexed on Google", "Search Console set up for you"),
-   ticks=["Page titles and descriptions written for local searches", "Fast loading and mobile-friendly", "Structured data so Google understands your business", "Sitemap submitted and pages indexed", "Google Search Console set up", "Local keywords for your area and services"],
-   cards=[("seo", "Found for the right searches", "We target what your customers actually type, like your service plus your area."), ("clock", "Fast everywhere", "Light pages that load quickly even on slow mobile data."), ("blog", "Fresh every month", "Your 4 monthly blogs keep adding helpful pages Google can show.")],
-   faqs=[("How long does SEO take?", "SEO builds over months, not days. Fresh content each month helps it keep building."), ("Do you guarantee rankings?", "No. Anyone who guarantees rankings is guessing. We follow good practice and keep your site active."), ("Do I need to do anything?", "No. Just tell us if your services or prices change.")],
-   title="Local SEO and Google indexing for small businesses", desc="Local SEO setup, Google indexing, Search Console and structured data for your business website. Part of the Zora Growth ₹999 plan."),
+ "seo": dict(h1="Found on Google. Recommended by AI.", lead="People now ask ChatGPT, Gemini and Google's AI answers as well as searching. We set up your website so Google and AI tools can find it, read it, trust it and recommend you, then keep it fresh every month.",
+   badge=("Ready for AI search", "Google, ChatGPT, Gemini"),
+   ticks=["Page titles and descriptions written for local searches", "Fast loading and mobile-friendly", "Sitemap submitted, pages indexed, Search Console set up", "Local keywords for your area and services", "GEO: clear business facts that ChatGPT, Gemini and Perplexity can read, trust and cite", "AEO: short question-and-answer sections for answer boxes and voice search", "AIO: pages structured to be picked up in Google AI Overviews", "Structured data (schema) so search engines and AI understand your business"],
+   cards=[("seo", "Found for the right searches", "We target what your customers actually type, like your service plus your area."), ("spark", "Ready for AI answers", "When someone asks ChatGPT or Google AI for the best option nearby, your business has the clear facts and answers those tools look for."), ("blog", "Fresh every month", "Your 4 monthly blogs answer real customer questions, the kind of content Google and AI tools like to show.")],
+   faqs=[("What are GEO, AEO and AIO?", "GEO (generative engine optimisation) helps AI tools like ChatGPT and Gemini understand and mention your business. AEO (answer engine optimisation) helps you appear in answer boxes and voice search. AIO (AI Overviews optimisation) helps your pages get picked up in Google's AI summaries. All three are included."), ("How long does SEO take?", "SEO builds over months, not days. Fresh content each month helps it keep building."), ("Do you guarantee rankings or AI mentions?", "No. Anyone who guarantees rankings or ChatGPT mentions is guessing. We follow good practice for Google and AI search and keep your site active."), ("Do I need to do anything?", "No. Just tell us if your services or prices change.")],
+   title="Local SEO and AI search (GEO, AEO, AIO) for small businesses", desc="Local SEO plus GEO, AEO and AIO so your business shows up on Google, in ChatGPT and Gemini answers, Google AI Overviews and voice search. Part of the Zora Growth ₹999 plan."),
  "blogs": dict(h1="4 SEO blogs a month, written and posted for you.", lead="Helpful articles on the questions your customers search for. More pages, more chances to be found.",
    badge=("4 posts every month", "Topics picked for your customers"),
    ticks=["4 new articles every month", "Topics based on what your customers search", "You can suggest topics anytime", "Written in simple, clear English", "Posted automatically on your site", "Linked to your services and contact"],

@@ -75,7 +75,7 @@ def footer():
     return f'''<footer class="ftr">
   <div class="wrap">
     <div class="ftr__top">
-      <div>{logo()}<p class="ftr__tag">{TAGLINE} Website, Google, SEO and creatives for local businesses across India, for ₹999 a month.</p></div>
+      <div>{logo()}<p class="ftr__tag">{TAGLINE} Website, Google, SEO, AI search and creatives for local businesses across India, for ₹999 a month.</p></div>
       <div><h4>Services</h4><ul>{svc}<li><a href="/pricing">Pricing</a></li></ul></div>
       <div><h4>Industries</h4><ul>{ind}</ul></div>
       <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/learn">Learn videos</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="tel:+{WA_NUM}">{PHONE_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
@@ -293,9 +293,9 @@ def bento():
     <span class="bv-mob"><span></span><b></b><b class="s"></b><em></em></span></div></div>"""
     gbp = f"""<div class="bx bx--gbp"><div class="bx__txt">{head("pin", "Google Business Profile", D["Google Business Profile"])}</div>
   <div class="bv-map" aria-hidden="true"><span class="bv-ring"></span><span class="bv-pin">{pin()}</span><span class="bv-card"><b>Your business</b><span class="stars">★★★★★</span> 4.8 · Open now</span></div></div>"""
-    seo = f"""<div class="bx bx--seo"><div class="bx__txt">{head("seo", "SEO setup and indexing", D["SEO setup and indexing"])}</div>
+    seo = f"""<div class="bx bx--seo"><div class="bx__txt">{head("seo", "SEO and AI search", D["SEO and AI search"])}</div>
   <div class="bv-rank" aria-hidden="true"><div class="bv-q">{ic("seo")}clinic near me</div>
-    <div class="bv-r you"><span>1</span><b>Your business</b><em>{ic("arrow")}</em></div><div class="bv-r"><span>2</span><b></b></div><div class="bv-r"><span>3</span><b></b></div></div></div>"""
+    <div class="bv-r you"><span>1</span><b>Your business</b><em>{ic("arrow")}</em></div><div class="bv-r"><span>2</span><b></b></div><div class="bv-ai">{ic("spark")}<span>Also ready for <b>ChatGPT</b>, <b>Gemini</b> and <b>AI Overviews</b></span></div></div></div>"""
     blogs = f"""<div class="bx bx--blog"><div class="bx__txt">{head("blog", "4 SEO blogs a month", D["4 SEO blogs a month"])}</div>
   <div class="bv-stack" aria-hidden="true"><div><small>Blog</small><b>Best time to book a bridal package</b></div><div><small>Blog</small><b>Braces vs aligners: which is right?</b></div><div><small>Blog</small><b>How often to service your AC</b></div></div></div>"""
     cre = f"""<div class="bx bx--cre"><div class="bx__txt">{head("image", "4 marketing creatives a month", D["4 marketing creatives a month"])}</div>
@@ -306,7 +306,7 @@ def bento():
 def home():
     inc = "".join(f'<div>{ic(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in INCLUDED)
     faqs = [
-     ("Is it really ₹999 a month for everything?", "Yes. Website, domain, hosting, SSL, Google Business Profile, SEO setup, 4 blogs a month, 4 marketing creatives a month and 2 edits a month. There's a one-time ₹1,499 setup fee on the monthly plan. Pay yearly at ₹9,999 and setup is free."),
+     ("Is it really ₹999 a month for everything?", "Yes. Website, domain, hosting, SSL, Google Business Profile, SEO and AI search (GEO, AEO, AIO), 4 blogs a month, 4 marketing creatives a month and 2 edits a month. There's a one-time ₹1,499 setup fee on the monthly plan. Pay yearly at ₹9,999 and setup is free."),
      ("Do I pay before I see anything?", "No. We build a free preview first. You only pay when you're happy and want it live."),
      ("Is there a lock-in?", "No lock-in on the monthly plan."),
      ("Who owns the domain?", "You do. It's registered in your name from day one."),
@@ -321,7 +321,7 @@ def home():
   <div class="wrap hero__grid">
     <div class="hero__txt">
       <h1 data-hero-split>Get f{slot(0)}und. <span class="l2">Get customers.</span> <span class="l3">Grow.</span></h1>
-      <p class="lead" data-hero-fade>Your website, Google listing, fresh SEO and marketing creatives every month. Done for you, for one simple price.</p>
+      <p class="lead" data-hero-fade>Your website, Google listing, SEO for Google and AI search, and marketing creatives every month. Done for you, for one simple price.</p>
       <div class="btns" data-hero-fade>{btn_wa()}<a class="btn btn--line btn--lg" href="#story">See how it works</a></div>
       <div class="hero__meta" data-hero-fade><span>{check()}₹999 a month</span><span>{check()}No lock-in</span><span>{check()}Free preview first</span></div>
     </div>
@@ -353,8 +353,8 @@ def home():
   <div>
     <span class="chapter__n">02 · Google Search</span>
     <h2 class="d2" data-split>Be the first business they see.</h2>
-    <p class="lead" data-reveal>A proper website, clean SEO and 4 fresh blogs every month give Google every reason to show you when it matters.</p>
-    {ticks(["SEO setup and Google indexing", "4 SEO blogs written and posted monthly", "Local keywords for your area"], "")}
+    <p class="lead" data-reveal>A proper website, clean SEO and 4 fresh blogs every month give Google, and AI tools like ChatGPT, every reason to show you when it matters.</p>
+    {ticks(["SEO setup and Google indexing", "Ready for ChatGPT, Gemini and Google AI answers", "4 SEO blogs written and posted monthly", "Local keywords for your area"], "")}
   </div>
   <div class="chapter__vis"><div class="phone3d"><div class="phone3d__scr"><span class="phone3d__island"></span>
     <div class="gbar">{ic("seo")}<span class="q" data-q="dentist near me">dentist near me</span></div>
@@ -411,7 +411,7 @@ def home():
 '''
     ld = [faq_ld(faqs), {"@type": "Service", "name": "Website, Google Business Profile and SEO plan", "provider": {"@id": SITE + "/#org"}, "areaServed": "IN",
           "offers": [{"@type": "Offer", "name": "Monthly", "price": "999", "priceCurrency": "INR"}, {"@type": "Offer", "name": "Yearly", "price": "9999", "priceCurrency": "INR"}]}]
-    page("/", "Zora Growth | Website, Google and SEO for local businesses at ₹999/month", "Get found on Google. Zora Growth builds your website, sets up your Google Business Profile, adds 4 SEO blogs and designs 4 marketing creatives every month. ₹999 a month, no lock-in, free preview.", body, ld=ld, tpin=True)
+    page("/", "Zora Growth | Website, Google and SEO for local businesses at ₹999/month", "Get found on Google and in AI search. Zora Growth builds your website, sets up your Google Business Profile, optimises for ChatGPT and Google AI answers, adds 4 SEO blogs and designs 4 marketing creatives every month. ₹999 a month, no lock-in, free preview.", body, ld=ld, tpin=True)
 
 # ------------------------------------------------------------------ pricing
 def pricing():
@@ -427,6 +427,7 @@ def pricing():
             ("Monthly cost", "₹999, everything included", "Extra for hosting and SEO", "None, and no support"),
             ("Google Business Profile", "Set up and optimised", "Often extra", "Rarely"),
             ("Fresh SEO blogs", "4 every month", "Separate retainer", "No"),
+            ("AI search (GEO, AEO, AIO)", "Included", "Rarely offered", "No"),
             ("Marketing creatives", "4 every month", "Separate retainer", "No"),
             ("Edits after launch", "2 every month", "Charged per change", "Hard to reach"),
             ("See it before paying", "Yes, free preview", "Rarely", "Rarely"),
@@ -450,9 +451,9 @@ def pricing():
 </div></section>
 {faq_block(faqs, "Pricing questions.")}
 {final()}'''
-    ld = [faq_ld(faqs), {"@type": "Product", "name": "Zora Growth website plan", "brand": {"@id": SITE + "/#org"}, "description": "Custom website, Google Business Profile, SEO, 4 blogs and 4 marketing creatives a month.",
+    ld = [faq_ld(faqs), {"@type": "Product", "name": "Zora Growth website plan", "brand": {"@id": SITE + "/#org"}, "description": "Custom website, Google Business Profile, SEO and AI search, 4 blogs and 4 marketing creatives a month.",
           "offers": [{"@type": "Offer", "price": "999", "priceCurrency": "INR", "name": "Monthly", "availability": "https://schema.org/InStock", "url": SITE + "/pricing"}, {"@type": "Offer", "price": "9999", "priceCurrency": "INR", "name": "Yearly", "availability": "https://schema.org/InStock", "url": SITE + "/pricing"}]}]
-    page("/pricing", "Pricing | ₹999 a month website, Google and SEO | Zora Growth", "One simple plan: ₹999 a month plus ₹1,499 setup, or ₹9,999 a year with setup waived. Website, domain, hosting, Google Business Profile, SEO, 4 blogs and 4 marketing creatives a month.", body, active="pricing", ld=ld)
+    page("/pricing", "Pricing | ₹999 a month website, Google and SEO | Zora Growth", "One simple plan: ₹999 a month plus ₹1,499 setup, or ₹9,999 a year with setup waived. Website, domain, hosting, Google Business Profile, SEO and AI search, 4 blogs and 4 marketing creatives a month.", body, active="pricing", ld=ld)
 
 # ------------------------------------------------------------------ how it works
 def how():
@@ -485,7 +486,7 @@ def how():
 SVC_CARDS = {
  "website": (("phone", "Incoming call", "From your website"), ("star", "4.8 ★ on Google", "Shown on your site")),
  "google-business-profile": (("pin", "On Google Maps", "\"near me\" searches"), ("star", "New review", "★★★★★ just now")),
- "seo": (("seo", "Indexed on Google", "All pages found"), ("chart", "More visits", "From local searches")),
+ "seo": (("seo", "Indexed on Google", "All pages found"), ("spark", "Mentioned by AI", "ChatGPT · Gemini")),
  "blogs": (("blog", "New blog posted", "4 every month"), ("seo", "New search match", "\"best salon near me\"")),
 }
 def service(slug, name, icn):
@@ -520,7 +521,7 @@ def services_index():
 <section class="section paper"><div class="wrap"><span class="eyebrow">Core services</span><h2 class="d2 mt-s" data-split>The four things that get you found.</h2><div class="grid2" data-stagger>{cards}</div></div></section>
 <section class="section"><div class="wrap"><span class="eyebrow">Also included</span><h2 class="d3 mt-s" data-split>The boring stuff, handled.</h2><div class="grid4" data-stagger>{extras}</div></div></section>
 {final()}'''
-    page("/services", "Services | Website, Google Business Profile, SEO and blogs | Zora Growth", "Custom website, Google Business Profile, local SEO, 4 blogs and 4 marketing creatives a month, plus domain, hosting, SSL and edits. One plan at ₹999 a month.", body)
+    page("/services", "Services | Website, Google Business Profile, SEO and blogs | Zora Growth", "Custom website, Google Business Profile, local SEO and AI search (GEO, AEO, AIO), 4 blogs and 4 marketing creatives a month, plus domain, hosting, SSL and edits. One plan at ₹999 a month.", body)
 
 # ------------------------------------------------------------------ industries
 def ind_card(s, n, i):
