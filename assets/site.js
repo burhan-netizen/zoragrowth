@@ -26,15 +26,54 @@
   });
   $$(".mnav a").forEach(function (a) { a.addEventListener("click", function () { doc.classList.remove("menu-open"); }); });
 
-  /* Contact form to WhatsApp */
-  var form = $("#enquiry");
-  if (form) form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var d = new FormData(form), f = function (k) { return encodeURIComponent(d.get(k) || ""); };
-    var msg = "Hi Zora Growth, I'd like a free website preview.%0A%0AName: " + f("name") + "%0ABusiness: " + f("business") + "%0AType: " + f("type") + "%0ACity: " + f("city") + "%0APhone: " + f("phone") + "%0ANote: " + f("note");
-    window.open("https://wa.me/919664580272?text=" + msg, "_blank", "noopener");
-  });
+  /* Claim offer: modal + form to WhatsApp (+ optional Google Sheet) */
+  var cm = $(".cmodal");
+  var openClaim = function () {
+    if (!cm) return;
+    cm.hidden = false; doc.classList.add("cmodal-open"); if (window.__lenis) window.__lenis.stop();
+    setTimeout(function () { var f = $("input[name=name]", cm); if (f) f.focus(); }, 60);
+  };
+  var closeClaim = function () { if (!cm) return; cm.hidden = true; doc.classList.remove("cmodal-open"); if (window.__lenis) window.__lenis.start(); };
+  $$("[data-claim]").forEach(function (a) { a.addEventListener("click", function (e) {
+    var inline = $("#claim");
+    if (inline) { e.preventDefault(); inline.scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { var f = $("input[name=name]", inline); if (f) f.focus({ preventScroll: true }); }, 500); return; }
+    if (cm) { e.preventDefault(); openClaim(); }
+  }); });
+  $$("[data-cclose]").forEach(function (b) { b.addEventListener("click", closeClaim); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && cm && !cm.hidden) closeClaim(); });
+  if (location.hash === "#claim" && !$("#claim") && cm) openClaim();
 
+  $$("[data-claim-form]").forEach(function (form) {
+    var err = $(".form__err", form);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var d = new FormData(form), g = function (k) { return (d.get(k) || "").toString().trim(); };
+      var goals = d.getAll("goal").join(", ");
+      var phone = g("phone").replace(/[^\d]/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
+      var bad = [];
+      $$(".bad", form).forEach(function (el) { el.classList.remove("bad"); });
+      [["name", g("name").length > 1], ["phone", /^[6-9]\d{9}$/.test(phone)], ["type", !!g("type")], ["city", g("city").length > 1]].forEach(function (c) {
+        if (!c[1]) { bad.push(c[0]); var el = form.elements[c[0]]; if (el) el.classList.add("bad"); }
+      });
+      if (!goals) bad.push("goal");
+      if (bad.length) {
+        err.hidden = false;
+        err.textContent = bad.indexOf("phone") > -1 && bad.length === 1 ? "Please enter a valid 10-digit mobile number." : bad.indexOf("goal") > -1 && bad.length === 1 ? "Pick at least one thing you want most." : "Please fill in the highlighted fields and pick what you want most.";
+        var first = $(".bad", form); if (first) first.focus();
+        return;
+      }
+      err.hidden = true;
+      var data = { name: g("name"), phone: phone, type: g("type"), city: g("city"), goals: goals, website: g("site") || "Not answered", start: g("when") || "Not answered", page: location.pathname };
+      var msg = "Hi Zora Growth, I want to claim the ₹999 offer.\n\nName: " + data.name + "\nMobile: " + data.phone + "\nBusiness: " + data.type + "\nCity: " + data.city + "\nLooking for: " + data.goals + "\nWebsite now: " + data.website + "\nStart: " + data.start;
+      var url = "https://wa.me/919664580272?text=" + encodeURIComponent(msg);
+      var sheet = form.getAttribute("data-sheet");
+      if (sheet) { try { fetch(sheet, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(data) }); } catch (x) {} }
+      window.open(url, "_blank", "noopener");
+      var okWa = $("[data-ok-wa]", form); if (okWa) okWa.href = url;
+      form.classList.add("sent"); $(".form__ok", form).hidden = false;
+      var h = $("h2", form); if (h) h.textContent = "Thanks, " + data.name.split(" ")[0] + "!";
+    });
+  });
 
   /* Bento spotlight */
   $$(".bx").forEach(function (b) { b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.setProperty("--mx", (e.clientX - r.left) + "px"); b.style.setProperty("--my", (e.clientY - r.top) + "px"); }); });

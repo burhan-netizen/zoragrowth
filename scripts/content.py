@@ -13,7 +13,17 @@ EMAIL = "burhan@zoragrowth.com"
 
 TAGLINE = "Get found. Get customers. Grow."
 
-V = "12"  # asset version for cache busting
+V = "13"  # asset version for cache busting
+
+# Limited time offer. Update OFFER_SPOTS by hand as spots fill up.
+OFFER_SPOTS = 20
+# Google Sheet web app URL (Apps Script). Leave empty to send to WhatsApp only.
+SHEET_URL = ""
+
+CLAIM_TYPES = ["Clinic or hospital", "Dental clinic", "Salon, spa or beauty", "Restaurant, cafe or sweet shop", "Retail shop or showroom", "Gym or fitness studio", "Coaching or tuition classes", "CA, lawyer or consultant", "Real estate", "Manufacturer or trader", "Other"]
+CLAIM_GOALS = ["More walk-in customers", "More calls and WhatsApp enquiries", "Show up on Google Maps", "A new or better website", "Look more professional online", "Social media creatives"]
+CLAIM_SITE = ["No website yet", "Yes, but it needs work", "Yes, and it works fine"]
+CLAIM_WHEN = ["This week", "This month", "Just exploring"]
 
 def wa(text="Hi Zora Growth, I want a free website preview for my business."):
     from urllib.parse import quote
@@ -115,7 +125,7 @@ STEPS = [
 ]
 
 SVC = {
- "website": dict(h1="A custom website that gets you calls.", lead="Not a template with your name pasted in. A fast, mobile-first site designed for your business, with every page you need.",
+ "website": dict(h1="A custom business website that makes your phone ring.", lead="Not a template with your name pasted in. A fast, mobile-first site designed for your business, with every page you need.",
    badge=("All the pages you need", "Home, services, gallery, contact and more"),
    ticks=["Custom design in your brand colours", "All the pages you need", "Mobile-first and fast loading", "Call, WhatsApp and enquiry buttons on every page", "Google Maps and directions", "Domain in your name, hosting and SSL included", "We write the text for you"],
    cards=[("phone", "Built to make the phone ring", "Big tap-to-call and WhatsApp buttons, clear prices and timings. Visitors know exactly what to do."), ("spark", "Looks like a big brand", "Clean, modern design that makes customers trust you before they even walk in."), ("chart", "Ready for Google", "Proper titles, structure and speed from day one, so search engines understand your business.")],

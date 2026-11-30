@@ -5,6 +5,7 @@ Run: python3 scripts/build.py"""
 import json, os, random, re, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import *  # noqa
+from claim import btn_claim, offer_chip, claim_form, claim_modal  # noqa
 
 PAGES = []
 
@@ -58,7 +59,7 @@ def header(active=""):
       <a href="/guides"{cur("guides")}>Guides</a>
       <a href="/about"{cur("about")}>About</a>
     </nav>
-    <a class="btn btn--wa hdr__cta" href="{wa()}" target="_blank" rel="noopener">{WA_SVG}Free preview</a>
+    <a class="btn btn--claim hdr__cta" href="/contact#claim" data-claim>Claim offer</a>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
   </div>
 </header>
@@ -83,7 +84,7 @@ def footer():
     <div class="ftr__bot"><span>© 2026 Zora Growth</span><span><a href="/terms">Terms</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a></span></div>
   </div>
 </footer>
-{vmodal()}
+{vmodal()}{claim_modal()}
 <a class="fab" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with Zora Growth on WhatsApp">{WA_SVG}</a>'''
 
 def page(path, title, desc, body, active="", ld=None, loader=True, tpin=False):
@@ -158,8 +159,8 @@ def final(stop=None, title="See your website before you pay a rupee.", sub="Send
   {slot(stop)}
   <h2 class="d2" data-split>{title}</h2>
   <p class="lead">{sub}</p>
-  <div class="btns">{btn_wa()}{btn_call()}</div>
-  <p class="note-s mt-s">₹999 a month · No lock-in · Domain in your name</p>
+  <div class="btns">{btn_claim()}{btn_call()}</div>
+  <p class="note-s mt-s">Limited time: ₹999 a month · No lock-in · Domain in your name</p>
 </div></section>'''
 
 def fcard(icon, t, s, cls):
@@ -176,11 +177,12 @@ def scene(icon, c1, c2):
 
 def phero(crumbs, eyebrow, h1, lead, icon, c1, c2, buttons=True):
     cr = " / ".join(f'<a href="{u}">{n}</a>' if u else f"<span>{n}</span>" for n, u in crumbs)
-    b = f'<div class="btns" data-hero-fade>{btn_wa()}{btn_call()}</div>' if buttons else ""
+    b = f'<div class="btns" data-hero-fade>{btn_claim()}{btn_wa("WhatsApp us", cls="btn btn--line btn--lg")}</div>' if buttons else ""
     return f'''<section class="phero" data-hero>
   <div class="wrap phero__grid">
     <div>
       <nav class="crumbs" aria-label="Breadcrumb" data-hero-fade>{cr}</nav>
+      {offer_chip()}
       <span class="eyebrow" data-hero-fade>{eyebrow}</span>
       <h1 class="mt-s" data-hero-split>{h1}</h1>
       <p class="lead" data-hero-fade>{lead}</p>
@@ -190,13 +192,16 @@ def phero(crumbs, eyebrow, h1, lead, icon, c1, c2, buttons=True):
   </div>
 </section>'''
 
-def phero_c(crumbs, eyebrow, h1, lead):
+def phero_c(crumbs, eyebrow, h1, lead, buttons=True):
+    bb = f'<div class="btns btns--c" data-hero-fade>{btn_claim()}{btn_wa("WhatsApp us", cls="btn btn--line btn--lg")}</div>' if buttons else ""
     cr = " / ".join(f'<a href="{u}">{n}</a>' if u else f"<span>{n}</span>" for n, u in crumbs)
     return f'''<section class="phero phero--c" data-hero><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb" data-hero-fade>{cr}</nav>
+  {offer_chip()}
   <span class="eyebrow" data-hero-fade>{eyebrow}</span>
   <h1 class="mt-s" data-hero-split>{h1}</h1>
   <p class="lead" data-hero-fade>{lead}</p>
+  {bb}
 </div></section>'''
 
 def ticks(items, cls="ticks"):
@@ -320,10 +325,11 @@ def home():
 <section class="hero hero--v" data-hero data-scene>
   <div class="wrap hero__grid">
     <div class="hero__txt">
-      <h1 data-hero-split>Get f{slot(0)}und. <span class="l2">Get customers.</span> <span class="l3">Grow.</span></h1>
-      <p class="lead" data-hero-fade>Your website, Google listing, SEO for Google and AI search, and marketing creatives every month. Done for you, for one simple price.</p>
-      <div class="btns" data-hero-fade>{btn_wa()}<a class="btn btn--line btn--lg" href="#story">See how it works</a></div>
-      <div class="hero__meta" data-hero-fade><span>{check()}₹999 a month</span><span>{check()}No lock-in</span><span>{check()}Free preview first</span></div>
+      {offer_chip()}
+      <h1 data-hero-split>Get f{slot(0)}und on Google. <span class="l2">Get more customers.</span> <span class="l3">₹999 a month.</span></h1>
+      <p class="lead" data-hero-fade>A website that brings calls, a Google Maps listing that ranks, SEO for Google and AI search, plus 4 blogs and 4 creatives every month. We build it free first. <b>You pay only if you love it.</b></p>
+      <div class="btns" data-hero-fade>{btn_claim()}<a class="btn btn--line btn--lg" href="#story">See how it works</a></div>
+      <div class="hero__meta" data-hero-fade><span>{check()}Free preview, no advance</span><span>{check()}No lock-in</span><span>{check()}Domain and hosting included</span></div>
     </div>
     <div class="hero__vid" data-hero-fade>
       <button class="vhero" type="button" data-video="plan" data-title="What ₹999 gets you">
@@ -435,7 +441,7 @@ def pricing():
     trs = "".join(f"<tr><td>{a}</td><td class='us'>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in rows)
     inc = [t for _, t, _ in INCLUDED] + ["Enquiry form and Google Maps on your site"]
     body = f'''
-{phero_c([("Home", "/"), ("Pricing", None)], "Pricing", "One plan. Everything included.", "Pick monthly with no lock-in, or save with yearly. Either way, you see your website before you pay.")}
+{phero_c([("Home", "/"), ("Pricing", None)], "Pricing", "Website, Google and SEO for ₹999 a month.", "Everything a local business needs to get found and get enquiries, in one plan. Monthly with no lock-in, or ₹9,999 a year. See your website free before you pay a rupee.")}
 <section class="section--s" style="padding-top:0"><div class="wrap">{plans(True)}<p class="note-s center mt-m">No GST added · Price locked while your plan is active · Free preview first</p></div></section>
 {video_block("plan", cls="paper")}
 <section class="section"><div class="wrap">
@@ -467,7 +473,7 @@ def how():
     need = [("form", "Your basics", "Business name, what you do, area, timings and phone number."), ("eye", "Logo and photos", "Your logo and a few photos of your shop, team or work. No logo? Your name in a clean font works."), ("pin", "Google access", "Help us with Google's verification, which only the owner can complete.")]
     cards = "".join(f'<div class="card"><div class="card__ic">{ic(a)}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in need)
     body = f'''
-{phero([("Home", "/"), ("How it works", None)], "How it works", "From one WhatsApp message to a website.", "No meetings, no forms, no tech talk. You send a message, we do the rest, and you see everything before you pay.", "phone", ("wa", "Hi, I run a salon in Adajan", "Sent on WhatsApp"), ("eye", "Your preview is ready", "Have a look"))}
+{phero([("Home", "/"), ("How it works", None)], "How it works", "From one WhatsApp message to a live website.", "Send us a message. We build your website and Google profile free. You pay only when you love it. No meetings, no tech talk.", "phone", ("wa", "Hi, I run a salon in Adajan", "Sent on WhatsApp"), ("eye", "Your preview is ready", "Have a look"))}
 {how_story("Simple, start to finish.", "paper")}
 <section class="section"><div class="wrap">
   <span class="eyebrow">What we need from you</span><h2 class="d2 mt-s" data-split>Three things. That's it.</h2>
@@ -517,7 +523,7 @@ def services_index():
     cards = "".join(f'<a class="card" href="/services/{s}"><div class="card__ic">{ic(i)}</div><h3>{n}</h3><p>{SVC[s]["lead"]}</p><span class="link">Learn more <span>→</span></span></a>' for s, n, i in SERVICES)
     extras = "".join(f'<div class="card"><div class="card__ic">{ic(a)}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in INCLUDED[4:])
     body = f'''
-{phero([("Home", "/"), ("Services", None)], "Services", "Everything you need online. One plan.", "Website, Google, SEO, fresh content and marketing creatives, all handled for you for ₹999 a month.", "spark", ("web", "Website live", "yourbusiness.in"), ("pin", "On Google Maps", "Verified profile"))}
+{phero([("Home", "/"), ("Services", None)], "Services", "Website, Google Maps, SEO and AI search. One plan.", "Everything your local business needs to get found and get more enquiries, done for you every month for ₹999. Blogs and marketing creatives included.", "spark", ("web", "Website live", "yourbusiness.in"), ("pin", "On Google Maps", "Verified profile"))}
 <section class="section paper"><div class="wrap"><span class="eyebrow">Core services</span><h2 class="d2 mt-s" data-split>The four things that get you found.</h2><div class="grid2" data-stagger>{cards}</div></div></section>
 <section class="section"><div class="wrap"><span class="eyebrow">Also included</span><h2 class="d3 mt-s" data-split>The boring stuff, handled.</h2><div class="grid4" data-stagger>{extras}</div></div></section>
 {final()}'''
@@ -555,7 +561,7 @@ def industry(slug, name, icn):
 def industries_index():
     grid = "".join(ind_card(*x) for x in INDUSTRIES)
     body = f'''
-{phero([("Home", "/"), ("Industries", None)], "Industries", "Made for the businesses on your street.", "If customers come to you, call you or message you, Zora Growth helps more of them find you first.", "bag", ("pin", "Found nearby", "\"open now near me\""), ("phone", "New call", "From Google Maps"))}
+{phero([("Home", "/"), ("Industries", None)], "Industries", "Websites and Google ranking for local businesses.", "Clinics, salons, restaurants, shops, gyms, coaching classes and CA firms. If customers search for you nearby, we make sure they find you first.", "bag", ("pin", "Found nearby", "\"open now near me\""), ("phone", "New call", "From Google Maps"))}
 <section class="section paper"><div class="wrap"><span class="eyebrow">Pick your business</span><h2 class="d2 mt-s" data-split>Who we help.</h2><div class="grid3" data-stagger>{grid}</div>
 <p class="lead mt-l" data-reveal>Opticians, tailors, pet shops, CA firms, interior designers and more fit too. <a class="link" href="{wa("Hi Zora Growth, I run a different kind of business. Can you help?")}" target="_blank" rel="noopener">Ask us on WhatsApp <span>→</span></a></p></div></section>
 {final()}'''
@@ -582,24 +588,14 @@ def about():
 def contact():
     types = "".join(f"<option>{n}</option>" for _, n, _ in INDUSTRIES) + "<option>Other</option>"
     body = f'''
-{phero_c([("Home", "/"), ("Contact", None)], "Contact", "Let's get you found.", "WhatsApp is the fastest. Tell us about your business and we'll start your free preview.")}
+{phero_c([("Home", "/"), ("Contact", None)], "Contact", "Claim your free website preview.", "Tell us about your business in 6 quick questions. We build your preview free and you pay only if you love it.", buttons=False)}
 <section class="section--s" style="padding-top:0"><div class="wrap contact">
   <div class="cbox" data-stagger>
     <a href="{wa()}" target="_blank" rel="noopener"><i style="background:var(--wa)">{WA_SVG}</i><span><b>WhatsApp</b><small>{PHONE_TXT} · fastest reply</small></span></a>
     <a href="tel:+{WA_NUM}"><i style="background:var(--violet)">{ic("phone")}</i><span><b>Call us</b><small>{PHONE_TXT}</small></span></a>
     <a href="mailto:{EMAIL}"><i style="background:var(--orange)">{ic("mail")}</i><span><b>Email</b><small>{EMAIL}</small></span></a>
   </div>
-  <form class="form" id="enquiry" data-reveal>
-    <h2>Get your free preview</h2>
-    <div class="row2"><div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" required autocomplete="name"></div>
-    <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"></div></div>
-    <div class="field"><label for="f-biz">Business name</label><input id="f-biz" name="business" required autocomplete="organization"></div>
-    <div class="row2"><div class="field"><label for="f-type">Type of business</label><select id="f-type" name="type">{types}</select></div>
-    <div class="field"><label for="f-city">City and area</label><input id="f-city" name="city" autocomplete="address-level2"></div></div>
-    <div class="field"><label for="f-note">Anything else? (optional)</label><textarea id="f-note" name="note"></textarea></div>
-    <button class="btn btn--wa btn--lg" type="submit">{WA_SVG}Send on WhatsApp</button>
-    <p class="note-s">This opens WhatsApp with your details filled in. Nothing is stored on this website.</p>
-  </form>
+  <div id="claim-wrap" data-reveal>{claim_form("claim")}</div>
 </div></section>'''
     page("/contact", "Contact | WhatsApp +91 96645 80272 | Zora Growth", "Contact Zora Growth on WhatsApp or call +91 96645 80272 for a free website preview for your business.", body)
 
@@ -612,7 +608,7 @@ def cover(i, cls=""):
 def guides():
     cards = "".join(f'<a class="guide" href="/guides/{g["slug"]}">{cover(i)}<div class="guide__c"><div class="meta"><b>{g["cat"]}</b><span>{g["mins"]} min read</span></div><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="link" style="margin-top:auto">Read guide <span>→</span></span></div></a>' for i, g in enumerate(GUIDES))
     body = f'''
-{phero_c([("Home", "/"), ("Guides", None)], "Guides", "Simple guides to growing online.", "Practical, no-jargon advice for local business owners on Google, websites and getting more customers.")}
+{phero_c([("Home", "/"), ("Guides", None)], "Guides", "Free guides to get more customers online.", "Practical, no-jargon advice for Indian local business owners on Google Maps, websites, SEO and AI search.")}
 <section class="section--s" style="padding-top:0"><div class="wrap"><div class="grid3" style="margin-top:0" data-stagger>{cards}</div></div></section>
 {video_block("mistakes", cls="paper")}
 {final()}'''
@@ -635,7 +631,7 @@ def guides():
 def learn():
     items = "".join(f"""<div class="lv" data-reveal>{vthumb(k, "vthumb vthumb--lg")}<div><span class="eyebrow">{d} · Hinglish</span><h2 class="d3 mt-s">{t}</h2><p class="lead mt-s">{sub}</p><div class="btns mt-m"><button class="btn" type="button" data-video="{k}" data-title="{t}">{ic("play")}Play video</button><a class="link" href="/videos/{k}-9x16.mp4" download>Download for reels <span>→</span></a></div></div></div>""" for k, (t, d, sub) in VIDS.items())
     body = f"""
-{phero_c([("Home", "/"), ("Learn", None)], "Learn", "Learn in 60 seconds.", "Short, simple videos on getting found online. Watch one, then fix one thing today.")}
+{phero_c([("Home", "/"), ("Learn", None)], "Learn", "Learn in 60 seconds.", "Short Hinglish videos on getting found on Google and getting more customers. Watch one, then fix one thing today.")}
 <section class="section--s" style="padding-top:0"><div class="wrap learn">{items}</div></section>
 {final()}"""
     ld = [{"@type": "VideoObject", "name": t, "description": sub, "thumbnailUrl": f"{SITE}/videos/{k}.jpg", "contentUrl": f"{SITE}/videos/{k}-16x9.mp4", "uploadDate": "2026-11-30", "inLanguage": "hi-Latn"} for k, (t, d, sub) in VIDS.items()]
