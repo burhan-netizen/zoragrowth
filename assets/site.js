@@ -72,6 +72,7 @@
       var okWa = $("[data-ok-wa]", form); if (okWa) okWa.href = url;
       form.classList.add("sent"); $(".form__ok", form).hidden = false;
       var h = $("h2", form); if (h) h.textContent = "Thanks, " + data.name.split(" ")[0] + "!";
+      if (cm && cm.contains(form)) setTimeout(function () { if (!cm.hidden) closeClaim(); }, 8000);
     });
   });
 

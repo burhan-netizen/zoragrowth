@@ -32,7 +32,7 @@ def claim_form(fid="claim"):
   <p class="form__err" role="alert" hidden></p>
   <button class="btn btn--wa btn--lg" type="submit">{WA_SVG}Claim my offer on WhatsApp</button>
   <p class="note-s">Opens WhatsApp with your answers filled in. Free preview, no advance payment.</p>
-  <div class="form__ok" hidden><b>You're in. One last tap.</b><p>Press send in WhatsApp to lock your spot. WhatsApp didn't open?</p><a class="btn btn--wa" href="#" target="_blank" rel="noopener" data-ok-wa>{WA_SVG}Open WhatsApp</a></div>
+  <div class="form__ok" hidden><b>We've got your details.</b><p>We'll reply on WhatsApp shortly with your free preview plan.</p><small>Didn't send the message? <a href="#" target="_blank" rel="noopener" data-ok-wa>Open WhatsApp again</a></small></div>
 </form>'''
 
 
