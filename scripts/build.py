@@ -18,6 +18,26 @@ def slot(stop=None, cls=""):
     s = f' data-stop="{stop}"' if stop is not None else ""
     return f'<span class="slot {cls}"{s} aria-hidden="true">{pin()}</span>'
 
+VIDS = {
+ "plan": ("What ₹999 gets you", "52 sec", "Everything in the plan, in under a minute."),
+ "website": ("Why your business needs a website", "68 sec", "How customers choose a business today, and where you lose them."),
+ "maps": ("How Google Maps ranking works", "63 sec", "Relevance, distance and prominence, explained simply."),
+ "mistakes": ("5 mistakes local businesses make online", "51 sec", "Small fixes that stop customers walking away."),
+}
+def vthumb(k, cls="vthumb"):
+    t, d, _ = VIDS[k]
+    return f'<button class="{cls}" type="button" data-video="{k}" data-title="{t}"><span class="vthumb__img"><img src="/videos/{k}.jpg" alt="" loading="lazy"><span class="vplay-ic">{ic("play")}</span><span class="vdur">{d}</span></span><b>{t}</b><small>Hinglish · captions</small></button>'
+
+def video_block(k, eyebrow="Watch", cls=""):
+    t, d, sub = VIDS[k]
+    return f"""<section class="section--s {cls}"><div class="wrap vblock">
+  <div><span class="eyebrow">{eyebrow} · {d}</span><h2 class="d3 mt-s" data-split>{t}</h2><p class="lead mt-s" data-reveal>{sub}</p><div class="btns mt-m"><button class="btn btn--lg" type="button" data-video="{k}" data-title="{t}">{ic("play")}Watch now</button><a class="link" href="/learn">All videos <span>→</span></a></div></div>
+  <div data-reveal>{vthumb(k)}</div>
+</div></section>"""
+
+def vmodal():
+    return '<div class="vmodal" hidden><div class="vmodal__bg" data-vclose></div><div class="vmodal__in"><button class="vmodal__x" type="button" data-vclose aria-label="Close video">×</button><video controls playsinline preload="none"></video><p class="vmodal__t"></p></div></div>'
+
 # ------------------------------------------------------------------ shell
 def header(active=""):
     svc = "".join(f'<a href="/services/{s}"><i>{ic(i)}</i>{n}</a>' for s, n, i in SERVICES)
@@ -34,6 +54,7 @@ def header(active=""):
       <div class="nav__drop"><button type="button" aria-haspopup="true">Industries</button><div class="nav__menu">{ind}<a href="/industries"><i>{ic("arrow")}</i>All industries</a></div></div>
       <a href="/pricing"{cur("pricing")}>Pricing</a>
       <a href="/how-it-works"{cur("how")}>How it works</a>
+      <a href="/learn"{cur("learn")}>Learn</a>
       <a href="/guides"{cur("guides")}>Guides</a>
       <a href="/about"{cur("about")}>About</a>
     </nav>
@@ -42,7 +63,7 @@ def header(active=""):
   </div>
 </header>
 <div class="mnav" id="mnav">
-  <a href="/">Home</a><a href="/pricing">Pricing</a><a href="/how-it-works">How it works</a><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a>
+  <a href="/">Home</a><a href="/pricing">Pricing</a><a href="/how-it-works">How it works</a><a href="/learn">Learn</a><a href="/guides">Guides</a><a href="/about">About</a><a href="/contact">Contact</a>
   <small>Services</small><div class="sub">{m_svc}</div>
   <small>Industries</small><div class="sub">{m_ind}</div>
   <div class="btns">{btn_wa("WhatsApp us", cls="btn btn--wa")}<a class="btn btn--line" href="tel:+{WA_NUM}">{ic("phone")}Call us</a></div>
@@ -54,14 +75,15 @@ def footer():
     return f'''<footer class="ftr">
   <div class="wrap">
     <div class="ftr__top">
-      <div>{logo()}<p class="ftr__tag">{TAGLINE} Website, Google and SEO for local businesses across India, for ₹999 a month.</p></div>
+      <div>{logo()}<p class="ftr__tag">{TAGLINE} Website, Google, SEO and creatives for local businesses across India, for ₹999 a month.</p></div>
       <div><h4>Services</h4><ul>{svc}<li><a href="/pricing">Pricing</a></li></ul></div>
       <div><h4>Industries</h4><ul>{ind}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="tel:+{WA_NUM}">{PHONE_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/learn">Learn videos</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="tel:+{WA_NUM}">{PHONE_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
     </div>
     <div class="ftr__bot"><span>© 2026 Zora Growth</span><span><a href="/terms">Terms</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a></span></div>
   </div>
 </footer>
+{vmodal()}
 <a class="fab" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with Zora Growth on WhatsApp">{WA_SVG}</a>'''
 
 def page(path, title, desc, body, active="", ld=None, loader=True, tpin=False):
@@ -196,30 +218,30 @@ def how_story(title="See it first. Pay only if you like it.", cls=""):
 <div class="hscr hscr--wa on">
   <div class="wa-top"><span class="wa-av">{pin(fill="#fff")}</span><span><b>Zora Growth</b><small>online</small></span></div>
   <div class="wa-body">
-    <div class="bub me">Hi, I run Kesar Sweets in Adajan. Can you make my website?</div>
+    <div class="bub me">Hi, I run Glow Salon in Adajan. Can you make my website?</div>
     <div class="bub">Of course. Send your logo and a few photos, we'll do the rest.</div>
     <div class="bub me img"><i></i><i></i><i></i></div>
     <div class="bub">Got it. Your preview will be ready soon.</div>
   </div>
 </div>
 <div class="hscr">
-  <div class="pv-url">{ic("lock")}preview.zoragrowth.com/kesar</div>
-  <div class="pv-site"><span class="pv-badge">Free preview</span><b class="pv-brand"><i></i>Kesar Sweets</b><h5>Fresh mithai, made every morning.</h5><div class="pv-art"></div><div class="pv-btns"><span>Call now</span><span class="g">WhatsApp</span></div></div>
+  <div class="pv-url">{ic("lock")}preview.zoragrowth.com/glow-salon</div>
+  <div class="pv-site"><span class="pv-badge">Free preview</span><b class="pv-brand"><i></i>Glow Salon</b><h5>Look your best, every single day.</h5><div class="pv-art"></div><div class="pv-btns"><span>Call now</span><span class="g">WhatsApp</span></div></div>
   <div class="bub me float">Looks great! Can we change the photo?</div>
 </div>
 <div class="hscr">
-  <div class="pv-url live">{ic("lock")}kesarsweets.in</div>
-  <div class="pv-site"><b class="pv-brand"><i></i>Kesar Sweets</b><h5>Fresh mithai, made every morning.</h5><div class="pv-art"></div><div class="pv-btns"><span>Call now</span><span class="g">WhatsApp</span></div></div>
+  <div class="pv-url live">{ic("lock")}glowsalon.in</div>
+  <div class="pv-site"><b class="pv-brand"><i></i>Glow Salon</b><h5>Look your best, every single day.</h5><div class="pv-art"></div><div class="pv-btns"><span>Call now</span><span class="g">WhatsApp</span></div></div>
   <div class="live-chip">{ic("check")}<span><b>Your website is live</b><small>On your own domain</small></span></div>
 </div>
 <div class="hscr">
   <div class="gr-h"><b>This month</b><small>Done for you</small></div>
   <div class="gr-list">
-    <div>{ic("blog")}<span><b>Best mithai for Diwali gifting</b><small>Blog posted</small></span></div>
-    <div>{ic("blog")}<span><b>Kaju katli vs barfi: what to order</b><small>Blog posted</small></span></div>
-    <div>{ic("blog")}<span><b>Sweets for wedding orders in Surat</b><small>Blog posted</small></span></div>
-    <div>{ic("blog")}<span><b>How we make farsan fresh daily</b><small>Blog posted</small></span></div>
-    <div>{ic("edit")}<span><b>Festival price list updated</b><small>Edit done</small></span></div>
+    <div>{ic("blog")}<span><b>Bridal makeup packages in Surat</b><small>Blog posted</small></span></div>
+    <div>{ic("blog")}<span><b>Hair spa vs keratin: which one?</b><small>Blog posted</small></span></div>
+    <div>{ic("image")}<span><b>Festival offer post designed</b><small>Creative ready</small></span></div>
+    <div>{ic("image")}<span><b>5-star review post designed</b><small>Creative ready</small></span></div>
+    <div>{ic("edit")}<span><b>New price list updated</b><small>Edit done</small></span></div>
     <div>{ic("pin")}<span><b>Google profile photos added</b><small>Updated</small></span></div>
   </div>
 </div>"""
@@ -253,26 +275,41 @@ def map_svg():
     dots = "".join(f'<span class="mdot" style="left:{x}%;top:{y}%"></span>' for x, y in [(18, 22), (30, 60), (74, 30), (82, 66), (40, 80), (64, 78), (12, 48), (88, 16)])
     return "".join(p) + dots
 
+ROT = json.dumps([
+ {"nm": "Smile Dental Clinic", "h": "Gentle care for your whole family.", "p": "Check-ups, braces and root canals. Book on WhatsApp in a minute.", "c": "#0E7C86", "bg": "#F2FBFB", "g": "linear-gradient(150deg,#7FD6D9,#0E7C86)", "i": I["clinic"]},
+ {"nm": "Glow Salon", "h": "Look your best, every single day.", "p": "Hair, skin and bridal packages. See prices and book on WhatsApp.", "c": "#B0306A", "bg": "#FFF5F9", "g": "linear-gradient(150deg,#F7B5D0,#B0306A)", "i": I["scissors"]},
+ {"nm": "Iron Core Gym", "h": "Get stronger, one month at a time.", "p": "Plans, trainers and a free trial. Message us to book yours.", "c": "#1D1D1F", "bg": "#F6F6F8", "g": "linear-gradient(150deg,#9A9AA6,#1D1D1F)", "i": I["dumbbell"]},
+ {"nm": "City Mobile Store", "h": "Latest phones. Best prices.", "p": "All brands, EMI options and quick repairs. Check stock on WhatsApp.", "c": "#2A5BD7", "bg": "#F4F7FF", "g": "linear-gradient(150deg,#A9C2FF,#2A5BD7)", "i": I["bag"]},
+]).replace("'", "&#39;")
+
 def home():
     inc = "".join(f'<div>{ic(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in INCLUDED)
     faqs = [
-     ("Is it really ₹999 a month for everything?", "Yes. Website, domain, hosting, SSL, Google Business Profile, SEO setup, 4 blogs a month and 2 edits a month. There's a one-time ₹1,499 setup fee on the monthly plan. Pay yearly at ₹9,999 and setup is free."),
+     ("Is it really ₹999 a month for everything?", "Yes. Website, domain, hosting, SSL, Google Business Profile, SEO setup, 4 blogs a month, 4 marketing creatives a month and 2 edits a month. There's a one-time ₹1,499 setup fee on the monthly plan. Pay yearly at ₹9,999 and setup is free."),
      ("Do I pay before I see anything?", "No. We build a free preview first. You only pay when you're happy and want it live."),
      ("Is there a lock-in?", "No lock-in on the monthly plan."),
      ("Who owns the domain?", "You do. It's registered in your name from day one."),
      ("Will you get me to number one on Google?", "Nobody honest can promise rankings. We set up everything Google looks for and keep adding fresh content every month."),
      ("Is GST extra?", "No. The prices you see are final."),
     ]
-    gitems = [("Gupta Mithai Bhandar", "3.9 ★ · 2.4 km", 0, 1), ("Royal Sweets", "4.1 ★ · 3.1 km", 1, 2), ("New Bombay Farsan", "No website · 2.8 km", 2, 3)]
+    gitems = [("Care Dental", "3.9 ★ · 2.4 km", 0, 1), ("City Tooth Centre", "4.1 ★ · 3.1 km", 1, 2), ("Dr. Mehta Clinic", "No website · 2.8 km", 2, 3)]
     gl = "".join(f'<div class="gitem" data-from="{a}" data-to="{b}"><i></i><span><b>{n}</b><small>{s}</small></span></div>' for n, s, a, b in gitems)
-    gl += f'<div class="gitem gitem--you" data-from="3" data-to="0"><i>{slot(2)}</i><span><b>Your business</b><small><span class="stars">★★★★★</span> 4.8 · Open now</small></span><span class="tag">Website</span></div>'
+    gl += f'<div class="gitem gitem--you" data-from="3" data-to="0"><i>{slot(2)}</i><span><b>Your clinic</b><small><span class="stars">★★★★★</span> 4.8 · Open now</small></span><span class="tag">Website</span></div>'
     body = f'''
-<section class="hero" data-hero data-scene>
-  <div class="wrap">
-    <h1 data-hero-split>Get f{slot(0)}und. <span class="l2">Get customers.</span> <span class="l3">Grow.</span></h1>
-    <p class="lead" data-hero-fade>Your website, your Google listing and fresh SEO every month. Done for you, for one simple price.</p>
-    <div class="btns" data-hero-fade>{btn_wa()}<a class="btn btn--line btn--lg" href="#story">See how it works</a></div>
-    <div class="hero__meta" data-hero-fade><span>{check()}₹999 a month</span><span>{check()}No lock-in</span><span>{check()}Free preview first</span></div>
+<section class="hero hero--v" data-hero data-scene>
+  <div class="wrap hero__grid">
+    <div class="hero__txt">
+      <h1 data-hero-split>Get f{slot(0)}und. <span class="l2">Get customers.</span> <span class="l3">Grow.</span></h1>
+      <p class="lead" data-hero-fade>Your website, Google listing, fresh SEO and marketing creatives every month. Done for you, for one simple price.</p>
+      <div class="btns" data-hero-fade>{btn_wa()}<a class="btn btn--line btn--lg" href="#story">See how it works</a></div>
+      <div class="hero__meta" data-hero-fade><span>{check()}₹999 a month</span><span>{check()}No lock-in</span><span>{check()}Free preview first</span></div>
+    </div>
+    <div class="hero__vid" data-hero-fade>
+      <button class="vhero" type="button" data-video="plan" data-title="What ₹999 gets you">
+        <video autoplay muted loop playsinline preload="auto" poster="/videos/plan.jpg" src="/videos/hero-loop.mp4"></video>
+        <span class="vhero__bar"><span class="vplay-ic">{ic("play")}</span><span><b>Watch: What ₹999 gets you</b><small>52 sec · Hinglish</small></span></span>
+      </button>
+    </div>
   </div>
   <span class="scroll-cue" aria-hidden="true"></span>
 </section>
@@ -299,7 +336,7 @@ def home():
     {ticks(["SEO setup and Google indexing", "4 SEO blogs written and posted monthly", "Local keywords for your area"], "")}
   </div>
   <div class="chapter__vis"><div class="phone3d"><div class="phone3d__scr"><span class="phone3d__island"></span>
-    <div class="gbar">{ic("seo")}<span class="q" data-q="sweet shop near me">sweet shop near me</span></div>
+    <div class="gbar">{ic("seo")}<span class="q" data-q="dentist near me">dentist near me</span></div>
     <div class="glabel">Top results</div>
     <div class="glist">{gl}</div>
   </div></div></div>
@@ -313,17 +350,17 @@ def home():
     {ticks(["All the pages you need", "Domain in your name, hosting and SSL", "2 edits every month"], "")}
   </div>
   <div class="chapter__vis"><div class="vis-wrap">
-    <div class="obj browser3d">
+    <div class="obj browser3d" data-rotate='{ROT}'>
       <div class="bbar"><i></i><i></i><i></i><div class="burl">{ic("lock")}yourbusiness.in</div></div>
       <div class="bsite">
-        <div class="bsite__nav"><b><i></i>Kesar Sweets</b><span><span>Menu</span><span>Order</span><span>Visit</span></span></div>
-        <div class="bcopy"><h4>Fresh mithai, made every morning.</h4><p>Pure ghee sweets and farsan. Order for festivals, weddings and gifting.</p><div class="bbtns"><span>Call now</span><span class="g">WhatsApp</span>{slot(3)}</div></div>
-        <div class="bart"></div>
+        <div class="bsite__nav"><b><i></i><em class="rot-nm">Smile Dental Clinic</em></b><span><span>Services</span><span>About</span><span>Visit</span></span></div>
+        <div class="bcopy"><h4 class="rot-h">Gentle care for your whole family.</h4><p class="rot-p">Check-ups, braces and root canals. Book on WhatsApp in a minute.</p><div class="bbtns"><span>Call now</span><span class="g">WhatsApp</span>{slot(3)}</div></div>
+        <div class="bart rot-art">{ic("clinic")}</div>
         <div class="bstats"><div><b>4.8 ★</b>Google rating</div><div><b>Open now</b>till 10 pm</div><div><b>1.2 km</b>from you</div></div>
       </div>
     </div>
     {fcard("phone", "Incoming call", "From Google · just now", "call-toast")}
-    {fcard("wa", "New WhatsApp enquiry", "Do you deliver 5 kg kaju katli?", "wa-toast late")}
+    {fcard("wa", "New WhatsApp enquiry", "Is a check-up slot free today?", "wa-toast late")}
   </div></div>
 </div></section>
 
@@ -343,12 +380,17 @@ def home():
 
 {how_story()}
 
+<section class="section" id="learn"><div class="wrap">
+  <div class="learn__head"><div><span class="eyebrow">Learn in 60 seconds</span><h2 class="d2 mt-s" data-split>Quick videos. Real answers.</h2></div><a class="link" href="/learn">All videos <span>→</span></a></div>
+  <div class="vgrid" data-stagger>{"".join(vthumb(k) for k in VIDS)}</div>
+</div></section>
+
 {faq_block(faqs, cls="paper")}
 {final(5)}
 '''
     ld = [faq_ld(faqs), {"@type": "Service", "name": "Website, Google Business Profile and SEO plan", "provider": {"@id": SITE + "/#org"}, "areaServed": "IN",
           "offers": [{"@type": "Offer", "name": "Monthly", "price": "999", "priceCurrency": "INR"}, {"@type": "Offer", "name": "Yearly", "price": "9999", "priceCurrency": "INR"}]}]
-    page("/", "Zora Growth | Website, Google and SEO for local businesses at ₹999/month", "Get found on Google. Zora Growth builds your custom website, sets up your Google Business Profile and adds 4 SEO blogs every month. ₹999 a month, no lock-in, free preview.", body, ld=ld, tpin=True)
+    page("/", "Zora Growth | Website, Google and SEO for local businesses at ₹999/month", "Get found on Google. Zora Growth builds your website, sets up your Google Business Profile, adds 4 SEO blogs and designs 4 marketing creatives every month. ₹999 a month, no lock-in, free preview.", body, ld=ld, tpin=True)
 
 # ------------------------------------------------------------------ pricing
 def pricing():
@@ -364,6 +406,7 @@ def pricing():
             ("Monthly cost", "₹999, everything included", "Extra for hosting and SEO", "None, and no support"),
             ("Google Business Profile", "Set up and optimised", "Often extra", "Rarely"),
             ("Fresh SEO blogs", "4 every month", "Separate retainer", "No"),
+            ("Marketing creatives", "4 every month", "Separate retainer", "No"),
             ("Edits after launch", "2 every month", "Charged per change", "Hard to reach"),
             ("See it before paying", "Yes, free preview", "Rarely", "Rarely"),
             ("Domain ownership", "Always yours", "Varies", "Varies")]
@@ -372,6 +415,7 @@ def pricing():
     body = f'''
 {phero_c([("Home", "/"), ("Pricing", None)], "Pricing", "One plan. Everything included.", "Pick monthly with no lock-in, or save with yearly. Either way, you see your website before you pay.")}
 <section class="section--s" style="padding-top:0"><div class="wrap">{plans(True)}<p class="note-s center mt-m">No GST added · Price locked while your plan is active · Free preview first</p></div></section>
+{video_block("plan", cls="paper")}
 <section class="section"><div class="wrap">
   <div class="center"><span class="eyebrow">Compare</span><h2 class="d3 mt-s" data-split>Why local businesses pick Zora Growth</h2></div>
   <div class="tablewrap" data-reveal><table class="compare"><thead><tr><th></th><th class="us">Zora Growth</th><th>Typical agency</th><th>Cheap one-off site</th></tr></thead><tbody>{trs}</tbody></table></div>
@@ -385,9 +429,9 @@ def pricing():
 </div></section>
 {faq_block(faqs, "Pricing questions.")}
 {final()}'''
-    ld = [faq_ld(faqs), {"@type": "Product", "name": "Zora Growth website plan", "brand": {"@id": SITE + "/#org"}, "description": "Custom website, Google Business Profile, SEO and 4 blogs a month.",
+    ld = [faq_ld(faqs), {"@type": "Product", "name": "Zora Growth website plan", "brand": {"@id": SITE + "/#org"}, "description": "Custom website, Google Business Profile, SEO, 4 blogs and 4 marketing creatives a month.",
           "offers": [{"@type": "Offer", "price": "999", "priceCurrency": "INR", "name": "Monthly", "availability": "https://schema.org/InStock", "url": SITE + "/pricing"}, {"@type": "Offer", "price": "9999", "priceCurrency": "INR", "name": "Yearly", "availability": "https://schema.org/InStock", "url": SITE + "/pricing"}]}]
-    page("/pricing", "Pricing | ₹999 a month website, Google and SEO | Zora Growth", "One simple plan: ₹999 a month plus ₹1,499 setup, or ₹9,999 a year with setup waived. Website, domain, hosting, Google Business Profile, SEO and 4 blogs a month.", body, active="pricing", ld=ld)
+    page("/pricing", "Pricing | ₹999 a month website, Google and SEO | Zora Growth", "One simple plan: ₹999 a month plus ₹1,499 setup, or ₹9,999 a year with setup waived. Website, domain, hosting, Google Business Profile, SEO, 4 blogs and 4 marketing creatives a month.", body, active="pricing", ld=ld)
 
 # ------------------------------------------------------------------ how it works
 def how():
@@ -409,7 +453,7 @@ def how():
 </div></section>
 <section class="section ink"><div class="wrap split">
   <div><span class="eyebrow">After launch</span><h2 class="d2 mt-s" data-split>We don't disappear after go-live.</h2></div>
-  <div data-reveal>{ticks(["4 SEO blogs written and posted every month", "2 text or image edits every month", "Hosting, SSL and renewals handled", "Your Google Business Profile kept accurate", "Reach us on WhatsApp, the way you already work"])}</div>
+  <div data-reveal>{ticks(["4 SEO blogs written and posted every month", "4 marketing creatives designed every month", "2 text or image edits every month", "Hosting, SSL and renewals handled", "Your Google Business Profile kept accurate", "Reach us on WhatsApp, the way you already work"])}</div>
 </div></section>
 {faq_block(faqs)}
 {final()}'''
@@ -429,6 +473,7 @@ def service(slug, name, icn):
     cards = "".join(f'<div class="card"><div class="card__ic">{ic(a)}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in s["cards"])
     body = f'''
 {phero([("Home", "/"), ("Services", "/services"), (name, None)], name, s["h1"], s["lead"], icn, *SVC_CARDS[slug])}
+{video_block({"website": "website", "google-business-profile": "maps", "seo": "mistakes", "blogs": "mistakes"}[slug], cls="paper")}
 <section class="section paper"><div class="wrap">
   <span class="eyebrow">Why it matters</span><h2 class="d2 mt-s" data-split>What it does for your business.</h2>
   <div class="grid3" data-stagger>{cards}</div>
@@ -450,11 +495,11 @@ def services_index():
     cards = "".join(f'<a class="card" href="/services/{s}"><div class="card__ic">{ic(i)}</div><h3>{n}</h3><p>{SVC[s]["lead"]}</p><span class="link">Learn more <span>→</span></span></a>' for s, n, i in SERVICES)
     extras = "".join(f'<div class="card"><div class="card__ic">{ic(a)}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in INCLUDED[4:])
     body = f'''
-{phero([("Home", "/"), ("Services", None)], "Services", "Everything you need online. One plan.", "Website, Google, SEO and fresh content, all handled for you for ₹999 a month.", "spark", ("web", "Website live", "yourbusiness.in"), ("pin", "On Google Maps", "Verified profile"))}
+{phero([("Home", "/"), ("Services", None)], "Services", "Everything you need online. One plan.", "Website, Google, SEO, fresh content and marketing creatives, all handled for you for ₹999 a month.", "spark", ("web", "Website live", "yourbusiness.in"), ("pin", "On Google Maps", "Verified profile"))}
 <section class="section paper"><div class="wrap"><span class="eyebrow">Core services</span><h2 class="d2 mt-s" data-split>The four things that get you found.</h2><div class="grid2" data-stagger>{cards}</div></div></section>
 <section class="section"><div class="wrap"><span class="eyebrow">Also included</span><h2 class="d3 mt-s" data-split>The boring stuff, handled.</h2><div class="grid4" data-stagger>{extras}</div></div></section>
 {final()}'''
-    page("/services", "Services | Website, Google Business Profile, SEO and blogs | Zora Growth", "Custom website, Google Business Profile, local SEO and 4 blogs a month, plus domain, hosting, SSL and edits. One plan at ₹999 a month.", body)
+    page("/services", "Services | Website, Google Business Profile, SEO and blogs | Zora Growth", "Custom website, Google Business Profile, local SEO, 4 blogs and 4 marketing creatives a month, plus domain, hosting, SSL and edits. One plan at ₹999 a month.", body)
 
 # ------------------------------------------------------------------ industries
 def ind_card(s, n, i):
@@ -503,7 +548,7 @@ def about():
 <section class="section paper"><div class="wrap split">
   <div><span class="eyebrow">Why we started</span><h2 class="d2 mt-s" data-split>Great businesses were losing to ones with better websites.</h2></div>
   <div data-reveal>
-    <p class="lead">A sweet shop with the best kaju katli in the city. A dentist with gentle hands. A tailor with perfect fittings. All invisible online, while others with a decent website took the calls.</p>
+    <p class="lead">A salon with the best stylists in town. A dentist with gentle hands. A tailor with perfect fittings. All invisible online, while others with a decent website took the calls.</p>
     <p class="lead mt-s">Agencies charge too much upfront. Cheap freelancers build a site and vanish. So we built one simple plan that covers everything and keeps working every month.</p>
   </div>
 </div></section>
@@ -547,6 +592,7 @@ def guides():
     body = f'''
 {phero_c([("Home", "/"), ("Guides", None)], "Guides", "Simple guides to growing online.", "Practical, no-jargon advice for local business owners on Google, websites and getting more customers.")}
 <section class="section--s" style="padding-top:0"><div class="wrap"><div class="grid3" style="margin-top:0" data-stagger>{cards}</div></div></section>
+{video_block("mistakes", cls="paper")}
 {final()}'''
     page("/guides", "Guides for local businesses | Google Maps, websites and SEO | Zora Growth", "Free, simple guides for Indian local business owners on Google Maps, websites, SEO and getting more customers online.", body, active="guides")
     for i, g in enumerate(GUIDES):
@@ -563,6 +609,15 @@ def guides():
 {final()}'''
         ld = [{"@type": "Article", "headline": g["title"], "description": g["excerpt"], "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-11-30", "mainEntityOfPage": f"{SITE}/guides/{g['slug']}"}]
         page(f"/guides/{g['slug']}", f"{g['title']} | Zora Growth", g["excerpt"], body, active="guides", ld=ld)
+
+def learn():
+    items = "".join(f"""<div class="lv" data-reveal>{vthumb(k, "vthumb vthumb--lg")}<div><span class="eyebrow">{d} · Hinglish</span><h2 class="d3 mt-s">{t}</h2><p class="lead mt-s">{sub}</p><div class="btns mt-m"><button class="btn" type="button" data-video="{k}" data-title="{t}">{ic("play")}Play video</button><a class="link" href="/videos/{k}-9x16.mp4" download>Download for reels <span>→</span></a></div></div></div>""" for k, (t, d, sub) in VIDS.items())
+    body = f"""
+{phero_c([("Home", "/"), ("Learn", None)], "Learn", "Learn in 60 seconds.", "Short, simple videos on getting found online. Watch one, then fix one thing today.")}
+<section class="section--s" style="padding-top:0"><div class="wrap learn">{items}</div></section>
+{final()}"""
+    ld = [{"@type": "VideoObject", "name": t, "description": sub, "thumbnailUrl": f"{SITE}/videos/{k}.jpg", "contentUrl": f"{SITE}/videos/{k}-16x9.mp4", "uploadDate": "2026-11-30", "inLanguage": "hi-Latn"} for k, (t, d, sub) in VIDS.items()]
+    page("/learn", "Learn | Short videos on websites, Google Maps and SEO | Zora Growth", "Short Hinglish videos for local business owners: why you need a website, how Google Maps ranking works, common mistakes, and what ₹999 gets you.", body, active="learn", ld=ld)
 
 # ------------------------------------------------------------------ legal
 def legal(path, title, h1, updated, content, desc):
@@ -611,5 +666,5 @@ if __name__ == "__main__":
     for s, n, i in SERVICES: service(s, n, i)
     industries_index()
     for s, n, i in INDUSTRIES: industry(s, n, i)
-    about(); contact(); guides(); terms(); privacy(); notfound(); sitemap()
+    about(); contact(); guides(); learn(); terms(); privacy(); notfound(); sitemap()
     print(len(PAGES), "pages built")

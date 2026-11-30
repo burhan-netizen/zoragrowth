@@ -35,6 +35,51 @@
     window.open("https://wa.me/919664580272?text=" + msg, "_blank", "noopener");
   });
 
+
+  /* Video modal */
+  var vm = $(".vmodal");
+  if (vm) {
+    var vv = $("video", vm), vt = $(".vmodal__t", vm);
+    var closeV = function () { vv.pause(); vv.removeAttribute("src"); vv.load(); vm.hidden = true; vm.classList.remove("vmodal--p"); if (window.__lenis) window.__lenis.start(); };
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-video]");
+      if (b) {
+        e.preventDefault();
+        var k = b.getAttribute("data-video"), por = window.innerHeight > window.innerWidth;
+        vm.classList.toggle("vmodal--p", por);
+        vv.src = "/videos/" + k + (por ? "-9x16" : "-16x9") + ".mp4";
+        vv.poster = "/videos/" + k + ".jpg";
+        vt.textContent = b.getAttribute("data-title") || "";
+        vm.hidden = false;
+        if (window.__lenis) window.__lenis.stop();
+        var pr = vv.play(); if (pr && pr.catch) pr.catch(function () {});
+        return;
+      }
+      if (e.target.closest && e.target.closest("[data-vclose]")) closeV();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !vm.hidden) closeV(); });
+  }
+
+  /* Rotating industry demo */
+  var rot = $("[data-rotate]");
+  if (rot) {
+    try {
+      var sets = JSON.parse(rot.getAttribute("data-rotate")), ri = 0;
+      var nm = $(".rot-nm", rot), hh = $(".rot-h", rot), pp = $(".rot-p", rot), art = $(".rot-art", rot);
+      [nm, hh, pp, art].forEach(function (el) { if (el) el.classList.add("rot-fade"); });
+      var apply = function (d) {
+        rot.style.setProperty("--rc", d.c); rot.style.setProperty("--rbg", d.bg); rot.style.setProperty("--rg", d.g);
+        nm.textContent = d.nm; hh.textContent = d.h; pp.textContent = d.p;
+        art.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d.i + "</svg>";
+      };
+      apply(sets[0]);
+      if (!reduce) setInterval(function () {
+        rot.classList.add("rot-out");
+        setTimeout(function () { ri = (ri + 1) % sets.length; apply(sets[ri]); rot.classList.remove("rot-out"); }, 380);
+      }, 3200);
+    } catch (err) {}
+  }
+
   var loader = $(".loader");
   var prog = $(".progress");
   var items = $$(".gitem");

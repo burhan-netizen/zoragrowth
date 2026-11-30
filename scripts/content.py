@@ -13,7 +13,7 @@ EMAIL = "burhan@zoragrowth.com"
 
 TAGLINE = "Get found. Get customers. Grow."
 
-V = "6"  # asset version for cache busting
+V = "7"  # asset version for cache busting
 
 def wa(text="Hi Zora Growth, I want a free website preview for my business."):
     from urllib.parse import quote
@@ -52,6 +52,8 @@ I = {
  "lock": '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
  "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
  "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ "image": '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ "play": '<path d="M7 4.5v15l13-7.5z"/>',
  "clinic": '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
  "scissors": '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1L20 20M8.1 15.9L20 4"/>',
  "food": '<path d="M7 3v8a2 2 0 0 0 2 2v8M11 3v8a2 2 0 0 1-2 2M9 3v6M17 3c-2 2-2 6 0 8v10"/>',
@@ -97,6 +99,7 @@ INCLUDED = [
  ("pin", "Google Business Profile", "Set up and optimised, so you show on Google Maps when people nearby search."),
  ("seo", "SEO setup and indexing", "Titles, speed, structure and Search Console. Google can find and read every page."),
  ("blog", "4 SEO blogs a month", "Fresh articles every month on what your customers search for. Written and posted for you."),
+ ("image", "4 marketing creatives a month", "Ready-to-post designs for Instagram, Facebook and WhatsApp status. Offers, festivals, reviews."),
  ("globe", "Domain in your name", "Your .com or .in is registered to you. It is yours, always."),
  ("shield", "Hosting and SSL", "Fast, secure hosting with the padlock. No server bills, no renewals to remember."),
  ("edit", "2 edits every month", "New prices, new photos, festival offers. Send it on WhatsApp, we update it."),
