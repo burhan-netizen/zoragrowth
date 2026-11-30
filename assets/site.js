@@ -44,26 +44,47 @@
   if (location.hash === "#claim" && !$("#claim") && cm) openClaim();
 
   $$("[data-claim-form]").forEach(function (form) {
-    var err = $(".form__err", form);
+    var err = $(".form__err", form), steps = $$(".q-step", form), cur = 0;
+    var bar = $(".q-prog i", form), count = $(".q-count", form), back = $("[data-q-back]", form), next = $("[data-q-next]", form);
+    var show = function (n) {
+      cur = Math.max(0, Math.min(steps.length - 1, n));
+      steps.forEach(function (st, k) { st.classList.toggle("is-on", k === cur); st.classList.toggle("is-past", k < cur); });
+      if (bar) bar.style.transform = "scaleX(" + ((cur + 1) / steps.length) + ")";
+      if (count) count.textContent = (cur + 1) + " of " + steps.length;
+      if (back) back.hidden = cur === 0;
+      var sc = form.closest(".cmodal__in"); if (sc) sc.scrollTop = 0;
+      if (cur === steps.length - 1) setTimeout(function () { var f = $("input[name=name]", form); if (f && matchMedia("(min-width: 681px)").matches) f.focus(); }, 380);
+    };
+    if (back) back.addEventListener("click", function () { show(cur - 1); });
+    if (next) next.addEventListener("click", function () { show(cur + 1); });
+    form.addEventListener("change", function (e) {
+      var t = e.target;
+      if (t.name === "type") {
+        var echo = $("[data-echo]", form), sh = t.getAttribute("data-short") || "business";
+        if (echo) echo.textContent = "Great, a " + sh + ".";
+        if (/^[aeiou]/i.test(sh) && echo) echo.textContent = "Great, an " + sh + ".";
+      }
+      if (t.type === "checkbox" && next) next.disabled = !$$("input[name=" + t.name + "]:checked", form).length;
+      if (t.type === "radio" && t.closest(".q-step") === steps[cur]) setTimeout(function () { show(cur + 1); }, 280);
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (cur !== steps.length - 1) return;
       var d = new FormData(form), g = function (k) { return (d.get(k) || "").toString().trim(); };
-      var goals = d.getAll("goal").join(", ");
       var phone = g("phone").replace(/[^\d]/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
       var bad = [];
       $$(".bad", form).forEach(function (el) { el.classList.remove("bad"); });
-      [["name", g("name").length > 1], ["phone", /^[6-9]\d{9}$/.test(phone)], ["type", !!g("type")], ["city", g("city").length > 1]].forEach(function (c) {
-        if (!c[1]) { bad.push(c[0]); var el = form.elements[c[0]]; if (el) el.classList.add("bad"); }
+      [["name", g("name").length > 1], ["phone", /^[6-9]\d{9}$/.test(phone)], ["city", g("city").length > 1]].forEach(function (c) {
+        if (!c[1]) { bad.push(c[0]); form.elements[c[0]].classList.add("bad"); }
       });
-      if (!goals) bad.push("goal");
       if (bad.length) {
         err.hidden = false;
-        err.textContent = bad.indexOf("phone") > -1 && bad.length === 1 ? "Please enter a valid 10-digit mobile number." : bad.indexOf("goal") > -1 && bad.length === 1 ? "Pick at least one thing you want most." : "Please fill in the highlighted fields and pick what you want most.";
-        var first = $(".bad", form); if (first) first.focus();
+        err.textContent = bad.length === 1 && bad[0] === "phone" ? "Please enter a valid 10-digit mobile number." : "Please fill in the highlighted fields.";
+        $(".bad", form).focus();
         return;
       }
       err.hidden = true;
-      var data = { name: g("name"), phone: phone, type: g("type"), city: g("city"), goals: goals, website: g("site") || "Not answered", start: g("when") || "Not answered", page: location.pathname };
+      var data = { name: g("name"), phone: phone, type: g("type") || "Not answered", city: g("city"), goals: d.getAll("goal").join(", ") || "Not answered", website: g("site") || "Not answered", start: g("when") || "Not answered", page: location.pathname };
       var msg = "Hi Zora Growth, I want to claim the ₹999 offer.\n\nName: " + data.name + "\nMobile: " + data.phone + "\nBusiness: " + data.type + "\nCity: " + data.city + "\nLooking for: " + data.goals + "\nWebsite now: " + data.website + "\nStart: " + data.start;
       var url = "https://wa.me/919664580272?text=" + encodeURIComponent(msg);
       var sheet = form.getAttribute("data-sheet");
@@ -71,7 +92,7 @@
       window.open(url, "_blank", "noopener");
       var okWa = $("[data-ok-wa]", form); if (okWa) okWa.href = url;
       form.classList.add("sent"); $(".form__ok", form).hidden = false;
-      var h = $("h2", form); if (h) h.textContent = "Thanks, " + data.name.split(" ")[0] + "!";
+      var h = $("h2", form); if (h) { h.textContent = "Thanks, " + data.name.split(" ")[0] + "!"; h.classList.remove("sr-only"); }
       if (cm && cm.contains(form)) setTimeout(function () { if (!cm.hidden) closeClaim(); }, 8000);
     });
   });

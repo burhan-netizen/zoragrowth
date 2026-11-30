@@ -768,3 +768,54 @@ a.offer:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -14px rgba(
 .form__ok[hidden], .form__err[hidden] { display: none; }
 .form__ok small { font-size: 13.5px; color: var(--soft); }
 .form__ok small a { color: var(--wa); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Step-by-step claim form */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.btn--dark { background: var(--ink); }
+.qform { gap: 0; padding: clamp(22px, 3.4vw, 36px); }
+.q-head { display: grid; gap: 16px; margin-bottom: 22px; padding-right: 44px; }
+.q-head h2:not(.sr-only) { font-size: clamp(26px, 3vw, 34px); }
+.q-top { display: flex; align-items: center; gap: 12px; }
+.q-back { width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid #E4E2EC; background: #fff; display: grid; place-items: center; cursor: pointer; flex: none; color: var(--ink); }
+.q-back svg { width: 16px; height: 16px; }
+.q-back[hidden] { display: none; }
+.q-prog { flex: 1; height: 6px; border-radius: 6px; background: #EEECF4; overflow: hidden; }
+.q-prog i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, var(--violet), var(--orange)); transform: scaleX(.2); transform-origin: left; transition: transform .5s var(--ease); }
+.q-count { font-size: 13px; color: var(--soft); font-weight: 600; white-space: nowrap; }
+.q-steps { display: grid; }
+.q-step { grid-area: 1 / 1; border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 18px; align-content: start; opacity: 0; visibility: hidden; transform: translateX(40px); transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s .45s; }
+.q-step.is-past { transform: translateX(-40px); }
+.q-step.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .35s var(--ease) .05s, transform .45s var(--ease), visibility 0s; }
+.q-h { font: 700 clamp(22px, 2.6vw, 30px)/1.15 var(--f-display); letter-spacing: -.03em; padding: 0; margin-bottom: 4px; }
+.q-h small { display: block; font: 400 14px/1.4 var(--f-body); color: var(--soft); letter-spacing: 0; margin-top: 8px; }
+.q-h [data-echo] { color: var(--violet); }
+.q-grid { display: grid; gap: 10px; }
+.q-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.q-grid--2 { grid-template-columns: repeat(2, 1fr); }
+.q-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border-radius: 18px; border: 1.5px solid #E9E7F0; background: #FCFCFE; cursor: pointer; min-height: 104px; transition: border-color .2s, background .2s, transform .3s var(--ease), box-shadow .3s var(--ease); }
+.q-card:hover { border-color: #C9C4F5; transform: translateY(-2px); box-shadow: 0 12px 24px -18px rgba(59,31,224,.5); }
+.q-card input { position: absolute; opacity: 0; pointer-events: none; }
+.q-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #F1EDFF; color: var(--violet); transition: background .2s, color .2s; }
+.q-ic svg { width: 21px; height: 21px; }
+.q-t { font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.q-tick { position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--violet); color: #fff; display: grid; place-items: center; transform: scale(0); transition: transform .3s var(--ease); }
+.q-tick svg { width: 13px; height: 13px; stroke-width: 3; }
+.q-card:has(input:checked) { border-color: var(--violet); background: #F6F3FF; }
+.q-card:has(input:checked) .q-ic { background: var(--violet); color: #fff; }
+.q-card:has(input:checked) .q-tick { transform: scale(1); }
+.q-card:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(59,31,224,.18); }
+.q-next { justify-self: start; justify-content: center; }
+.q-next:disabled { opacity: .35; pointer-events: none; }
+.q-step--last { gap: 14px; }
+.qform.sent .q-steps, .qform.sent .q-top, .qform.sent .offer { display: none; }
+.qform.sent .q-head { margin-bottom: 14px; }
+@media (max-width: 680px) {
+  .q-grid--3, .q-grid--2 { grid-template-columns: 1fr 1fr; }
+  .q-card { min-height: 0; padding: 10px 12px; gap: 10px; flex-direction: row; align-items: center; }
+  .q-tick { top: 50%; right: 8px; margin-top: -11px; }
+  .q-card:has(input:checked) .q-t { padding-right: 18px; }
+  .q-ic { width: 34px; height: 34px; border-radius: 10px; }
+  .q-ic svg { width: 18px; height: 18px; }
+  .q-t { font-size: 13.5px; }
+  .q-next { justify-self: stretch; }
+}

@@ -13,17 +13,18 @@ EMAIL = "burhan@zoragrowth.com"
 
 TAGLINE = "Get found. Get customers. Grow."
 
-V = "16"  # asset version for cache busting
+V = "17"  # asset version for cache busting
 
 # Limited time offer. Update OFFER_SPOTS by hand as spots fill up.
 OFFER_SPOTS = 20
 # Google Sheet web app URL (Apps Script). Leave empty to send to WhatsApp only.
 SHEET_URL = ""
 
-CLAIM_TYPES = ["Clinic or hospital", "Dental clinic", "Salon, spa or beauty", "Restaurant, cafe or sweet shop", "Retail shop or showroom", "Gym or fitness studio", "Coaching or tuition classes", "CA, lawyer or consultant", "Real estate", "Manufacturer or trader", "Other"]
-CLAIM_GOALS = ["More walk-in customers", "More calls and WhatsApp enquiries", "Show up on Google Maps", "A new or better website", "Look more professional online", "Social media creatives"]
-CLAIM_SITE = ["No website yet", "Yes, but it needs work", "Yes, and it works fine"]
-CLAIM_WHEN = ["This week", "This month", "Just exploring"]
+# (label, short name used in the next question, icon)
+CLAIM_TYPES = [("Clinic or hospital", "clinic", "clinic"), ("Dental clinic", "dental clinic", "tooth"), ("Salon, spa or beauty", "salon", "scissors"), ("Restaurant, cafe or sweet shop", "restaurant", "food"), ("Retail shop or showroom", "shop", "bag"), ("Gym or fitness studio", "gym", "dumbbell"), ("Coaching or tuition classes", "classes", "book"), ("CA, lawyer or consultant", "practice", "calc"), ("Real estate", "real estate business", "home"), ("Manufacturer or trader", "business", "factory"), ("Something else", "business", "spark")]
+CLAIM_GOALS = [("More walk-in customers", "users"), ("More calls and WhatsApp enquiries", "phone"), ("Show up on Google Maps", "pin"), ("A new or better website", "web"), ("Look more professional online", "star"), ("Social media creatives", "image")]
+CLAIM_SITE = [("No website yet", "plus"), ("Yes, but it needs work", "edit"), ("Yes, and it works fine", "check")]
+CLAIM_WHEN = [("This week", "clock"), ("This month", "cal"), ("Just exploring", "eye")]
 
 def wa(text="Hi Zora Growth, I want a free website preview for my business."):
     from urllib.parse import quote
@@ -60,6 +61,12 @@ I = {
  "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
  "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
  "lock": '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ "tooth": '<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5.4 2.6 1 6 2.6 6 1.4 0 1.6-4.5 2.4-6.5.3-.8 1.7-.8 2 0 .8 2 1 6.5 2.4 6.5 1.6 0 2.2-3.4 2.6-6 .5-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>',
+ "home": '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
+ "factory": '<path d="M3 21V10l6 4V10l6 4V5h4l2 16zM3 21h18M7 17h2M12 17h2"/>',
+ "cal": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/>',
+ "plus": '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+ "back": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
  "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
  "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
  "image": '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
