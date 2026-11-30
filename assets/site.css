@@ -611,7 +611,8 @@ a.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-3d); }
 
 /* ======= Bento: everything included ======= */
 .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; margin-top: 64px; }
-.bx { --mx: 50%; --my: 50%; position: relative; grid-column: span 3; background: #fff; border-radius: 28px; padding: 30px; border: 1px solid rgba(18,17,42,.07); overflow: hidden; isolation: isolate; transition: transform .6s var(--ease), box-shadow .6s var(--ease), border-color .4s; display: flex; flex-direction: column; }
+.bx { --mx: 50%; --my: 50%; position: relative; grid-column: span 3; background: #fff; border-radius: 28px; padding: 30px; border: 1px solid rgba(18,17,42,.07); overflow: hidden; isolation: isolate; transition: box-shadow .6s var(--ease), border-color .4s; display: flex; flex-direction: column; }
+.bento.ready .bx, .no-motion .bx { transition: transform .6s var(--ease), box-shadow .6s var(--ease), border-color .4s; }
 .bx::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(59,31,224,.08), transparent 60%); opacity: 0; transition: opacity .4s; }
 .bx:hover { transform: translateY(-4px); box-shadow: var(--shadow-3d); border-color: rgba(59,31,224,.18); }
 .bx:hover::before { opacity: 1; }

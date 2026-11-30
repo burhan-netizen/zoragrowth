@@ -271,7 +271,7 @@
     gsap.from(el, { y: 40, opacity: 0, duration: 1.2, scrollTrigger: { trigger: el, start: "top 90%" } });
   });
   $$("[data-stagger]").forEach(function (el) {
-    gsap.from(el.children, { y: 40, opacity: 0, duration: 1.1, stagger: 0.08, scrollTrigger: { trigger: el, start: "top 88%" } });
+    gsap.fromTo(el.children, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.08, clearProps: "transform,opacity", scrollTrigger: { trigger: el, start: "top 88%", once: true }, onComplete: function () { el.classList.add("ready"); } });
   });
   $$(".chapter__vis").forEach(function (v) {
     gsap.from(v, { y: 80, opacity: 0, duration: 1.4, scrollTrigger: { trigger: v, start: "top 92%" } });
