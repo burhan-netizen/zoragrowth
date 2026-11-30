@@ -276,10 +276,11 @@ def map_svg():
     return "".join(p) + dots
 
 ROT = json.dumps([
- {"nm": "Smile Dental Clinic", "h": "Gentle care for your whole family.", "p": "Check-ups, braces and root canals. Book on WhatsApp in a minute.", "c": "#0E7C86", "bg": "#F2FBFB", "g": "linear-gradient(150deg,#7FD6D9,#0E7C86)", "i": I["clinic"]},
- {"nm": "Glow Salon", "h": "Look your best, every single day.", "p": "Hair, skin and bridal packages. See prices and book on WhatsApp.", "c": "#B0306A", "bg": "#FFF5F9", "g": "linear-gradient(150deg,#F7B5D0,#B0306A)", "i": I["scissors"]},
- {"nm": "Iron Core Gym", "h": "Get stronger, one month at a time.", "p": "Plans, trainers and a free trial. Message us to book yours.", "c": "#1D1D1F", "bg": "#F6F6F8", "g": "linear-gradient(150deg,#9A9AA6,#1D1D1F)", "i": I["dumbbell"]},
- {"nm": "City Mobile Store", "h": "Latest phones. Best prices.", "p": "All brands, EMI options and quick repairs. Check stock on WhatsApp.", "c": "#2A5BD7", "bg": "#F4F7FF", "g": "linear-gradient(150deg,#A9C2FF,#2A5BD7)", "i": I["bag"]},
+ {"nm": "Smile Dental Clinic", "h": "Gentle care for your whole family.", "p": "Check-ups, braces and root canals. Book on WhatsApp in a minute.", "c": "#0E7C86", "bg": "#F2FBFB", "g": "linear-gradient(150deg,#7FD6D9,#0E7C86)", "i": I["clinic"], "q": "Is a check-up slot free today?"},
+ {"nm": "Glow Salon", "h": "Look your best, every single day.", "p": "Hair, skin and bridal packages. See prices and book on WhatsApp.", "c": "#B0306A", "bg": "#FFF5F9", "g": "linear-gradient(150deg,#F7B5D0,#B0306A)", "i": I["scissors"], "q": "Any bridal slots this Sunday?"},
+ {"nm": "Iron Core Gym", "h": "Get stronger, one month at a time.", "p": "Plans, trainers and a free trial. Message us to book yours.", "c": "#1D1D1F", "bg": "#F6F6F8", "g": "linear-gradient(150deg,#9A9AA6,#1D1D1F)", "i": I["dumbbell"], "q": "Can I book a free trial?"},
+ {"nm": "City Mobile Store", "h": "Latest phones. Best prices.", "p": "All brands, EMI options and quick repairs. Check stock on WhatsApp.", "c": "#2A5BD7", "bg": "#F4F7FF", "g": "linear-gradient(150deg,#A9C2FF,#2A5BD7)", "i": I["bag"], "q": "Is the new iPhone in stock?"},
+ {"nm": "Shah & Associates, CA", "h": "Taxes, GST and audits, sorted.", "p": "Income tax, GST filing, company registration and audits. Ask us on WhatsApp.", "c": "#14532D", "bg": "#F3F8F4", "g": "linear-gradient(150deg,#9FD3AE,#14532D)", "i": I["calc"], "q": "Can you file my GST return this month?"},
 ]).replace("'", "&#39;")
 
 def home():

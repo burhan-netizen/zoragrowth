@@ -66,10 +66,12 @@
     try {
       var sets = JSON.parse(rot.getAttribute("data-rotate")), ri = 0;
       var nm = $(".rot-nm", rot), hh = $(".rot-h", rot), pp = $(".rot-p", rot), art = $(".rot-art", rot);
+      var wq = rot.parentNode.querySelector(".wa-toast small");
       [nm, hh, pp, art].forEach(function (el) { if (el) el.classList.add("rot-fade"); });
       var apply = function (d) {
         rot.style.setProperty("--rc", d.c); rot.style.setProperty("--rbg", d.bg); rot.style.setProperty("--rg", d.g);
         nm.textContent = d.nm; hh.textContent = d.h; pp.textContent = d.p;
+        if (wq && d.q) wq.textContent = d.q;
         art.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d.i + "</svg>";
       };
       apply(sets[0]);
