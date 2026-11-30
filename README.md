@@ -1,6 +1,6 @@
 # zoragrowth.com
 
-Static marketing site for Zora: website, Google Business Profile and SEO for local businesses, ₹999 a month.
+Static marketing site for Zora Growth: website, Google Business Profile and SEO for local businesses, ₹999 a month.
 
 - `index.html` landing page
 - `terms.html` terms and conditions (served at `/terms`)

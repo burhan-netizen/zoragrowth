@@ -26,7 +26,9 @@ a:hover { color: var(--orange); }
 .skip:focus { left: 16px; top: 16px; z-index: 10; background: #fff; padding: 10px 16px; }
 
 /* Logo */
-.logo { font-family: var(--display); font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: var(--violet); text-decoration: none; white-space: nowrap; }
+.logo { display: inline-flex; flex-direction: column; font-family: var(--display); font-weight: 800; line-height: 1; color: var(--violet); text-decoration: none; white-space: nowrap; }
+.logo__word { letter-spacing: -0.045em; }
+.logo__tag { display: flex; justify-content: space-between; margin-top: 0.16em; padding: 0 0.03em 0 0.02em; font-size: 0.21em; font-weight: 600; letter-spacing: 0; }
 .logo svg { height: 0.66em; width: 0.56em; vertical-align: -0.1em; margin: 0 0.03em 0 0.02em; }
 .logo--light { color: #fff; }
 
@@ -45,7 +47,8 @@ a:hover { color: var(--orange); }
 /* Header */
 .site-header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
-.site-header .logo { font-size: 32px; }
+.site-header .logo { font-size: 44px; }
+@media (max-width: 520px) { .site-header .logo { font-size: 40px; } }
 .nav { display: flex; gap: 28px; font-size: 15px; font-weight: 500; }
 .nav a { color: var(--ink); text-decoration: none; }
 .nav a:hover { color: var(--violet); }
@@ -144,7 +147,7 @@ a:hover { color: var(--orange); }
 .site-footer .col b { color: #fff; font-weight: 600; }
 .site-footer a { color: #C9C7DA; }
 .site-footer a:hover { color: #fff; }
-.site-footer .logo { font-size: 32px; }
+.site-footer .logo { font-size: 44px; }
 
 /* Floating WhatsApp */
 .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 6; width: 58px; height: 58px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(0,0,0,.2); }
