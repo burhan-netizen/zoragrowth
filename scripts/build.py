@@ -190,6 +190,49 @@ def plans(full=False):
   <div class="plan plan--hot"><span class="plan__tag">Save ₹3,488</span><h3>Yearly</h3><div class="plan__p">₹9,999<small>/year</small></div><p class="plan__sub">Setup fee waived. About ₹833 a month.</p>{y}{btn_wa("Start yearly", "Hi Zora Growth, I want the yearly plan. Please build my free preview.", "btn btn--wa btn--lg")}</div>
 </div>'''
 
+def how_story(title="See it first. Pay only if you like it.", cls=""):
+    items = "".join(f'<li class="hs__step{" on" if i == 0 else ""}"><span class="hs__n">0{i + 1}</span><div><h3>{t}</h3><p>{d}</p><span class="hs__tag">{tag}</span></div></li>' for i, (t, d, tag) in enumerate(STEPS))
+    screens = f"""
+<div class="hscr hscr--wa on">
+  <div class="wa-top"><span class="wa-av">{pin(fill="#fff")}</span><span><b>Zora Growth</b><small>online</small></span></div>
+  <div class="wa-body">
+    <div class="bub me">Hi, I run Kesar Sweets in Adajan. Can you make my website?</div>
+    <div class="bub">Of course. Send your logo and a few photos, we'll do the rest.</div>
+    <div class="bub me img"><i></i><i></i><i></i></div>
+    <div class="bub">Got it. Your preview will be ready soon.</div>
+  </div>
+</div>
+<div class="hscr">
+  <div class="pv-url">{ic("lock")}preview.zoragrowth.com/kesar</div>
+  <div class="pv-site"><span class="pv-badge">Free preview</span><b class="pv-brand"><i></i>Kesar Sweets</b><h5>Fresh mithai, made every morning.</h5><div class="pv-art"></div><div class="pv-btns"><span>Call now</span><span class="g">WhatsApp</span></div></div>
+  <div class="bub me float">Looks great! Can we change the photo?</div>
+</div>
+<div class="hscr">
+  <div class="pv-url live">{ic("lock")}kesarsweets.in</div>
+  <div class="pv-site"><b class="pv-brand"><i></i>Kesar Sweets</b><h5>Fresh mithai, made every morning.</h5><div class="pv-art"></div><div class="pv-btns"><span>Call now</span><span class="g">WhatsApp</span></div></div>
+  <div class="live-chip">{ic("check")}<span><b>Your website is live</b><small>On your own domain</small></span></div>
+</div>
+<div class="hscr">
+  <div class="gr-h"><b>This month</b><small>Done for you</small></div>
+  <div class="gr-list">
+    <div>{ic("blog")}<span><b>Best mithai for Diwali gifting</b><small>Blog posted</small></span></div>
+    <div>{ic("blog")}<span><b>Kaju katli vs barfi: what to order</b><small>Blog posted</small></span></div>
+    <div>{ic("blog")}<span><b>Sweets for wedding orders in Surat</b><small>Blog posted</small></span></div>
+    <div>{ic("blog")}<span><b>How we make farsan fresh daily</b><small>Blog posted</small></span></div>
+    <div>{ic("edit")}<span><b>Festival price list updated</b><small>Edit done</small></span></div>
+    <div>{ic("pin")}<span><b>Google profile photos added</b><small>Updated</small></span></div>
+  </div>
+</div>"""
+    return f"""<section class="hs {cls}" data-hs><div class="wrap hs__grid">
+  <div class="hs__left">
+    <span class="eyebrow">How it works</span>
+    <h2 class="hs__title" data-split>{title}</h2>
+    <ol class="hs__steps">{items}</ol>
+    <div class="hs__bar"><i></i></div>
+  </div>
+  <div class="hs__right"><div class="hphone"><div class="hphone__scr"><span class="phone3d__island"></span>{screens}</div></div></div>
+</div></section>"""
+
 def steps_block():
     return '<div class="steps">' + "".join(f'<div class="step"><span>0{i + 1}</span><h3>{t}</h3><p>{d}</p></div>' for i, (t, d, _) in enumerate(STEPS)) + "</div>"
 
@@ -298,11 +341,7 @@ def home():
   </div>
 </div></section>
 
-<section class="section"><div class="wrap">
-  <span class="eyebrow">How it works</span>
-  <h2 class="d2 mt-s" data-split>See it first. Pay only if you like it.</h2>
-  {steps_block()}
-</div></section>
+{how_story()}
 
 {faq_block(faqs, cls="paper")}
 {final(5)}
@@ -363,10 +402,7 @@ def how():
     cards = "".join(f'<div class="card"><div class="card__ic">{ic(a)}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in need)
     body = f'''
 {phero([("Home", "/"), ("How it works", None)], "How it works", "From one WhatsApp message to a website.", "No meetings, no forms, no tech talk. You send a message, we do the rest, and you see everything before you pay.", "phone", ("wa", "Hi, I run a salon in Adajan", "Sent on WhatsApp"), ("eye", "Your preview is ready", "Have a look"))}
-<section class="section paper"><div class="wrap">
-  <span class="eyebrow">The 4 steps</span><h2 class="d2 mt-s" data-split>Simple, start to finish.</h2>
-  {steps_block()}
-</div></section>
+{how_story("Simple, start to finish.", "paper")}
 <section class="section"><div class="wrap">
   <span class="eyebrow">What we need from you</span><h2 class="d2 mt-s" data-split>Three things. That's it.</h2>
   <div class="grid3" data-stagger>{cards}</div>

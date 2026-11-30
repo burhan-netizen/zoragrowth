@@ -13,7 +13,7 @@ EMAIL = "burhan@zoragrowth.com"
 
 TAGLINE = "Get found. Get customers. Grow."
 
-V = "5"  # asset version for cache busting
+V = "6"  # asset version for cache busting
 
 def wa(text="Hi Zora Growth, I want a free website preview for my business."):
     from urllib.parse import quote

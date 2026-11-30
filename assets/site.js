@@ -53,6 +53,7 @@
   var gsap = window.gsap, ST = window.ScrollTrigger;
   gsap.registerPlugin(ST);
   gsap.defaults({ ease: "power3.out", duration: 1 });
+  var mm = gsap.matchMedia();
 
   if (typeof window.Lenis !== "undefined" && window.matchMedia("(pointer: fine)").matches) {
     var lenis = new window.Lenis({ lerp: 0.09 });
@@ -193,6 +194,25 @@
     gsap.to(p, { y: -10, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
   });
   if (prog) gsap.to(prog, { scaleX: 1, ease: "none", scrollTrigger: { trigger: document.body, start: "top top", end: "bottom bottom", scrub: 0.2 } });
+
+
+  /* How it works: pinned story (desktop) */
+  $$("[data-hs]").forEach(function (hs) {
+    var steps = $$(".hs__step", hs), scr = $$(".hscr", hs), bar = $(".hs__bar i", hs), cur = -1;
+    var set = function (n) {
+      if (n === cur) return; cur = n;
+      steps.forEach(function (s, i) { s.classList.toggle("on", i === n); });
+      scr.forEach(function (s, i) { s.classList.toggle("on", i === n); });
+      if (bar) bar.style.transform = "scaleX(" + ((n + 1) / steps.length) + ")";
+    };
+    set(0);
+    mm.add("(min-width: 1061px)", function () {
+      ST.create({ trigger: hs, start: "top top", end: "+=" + (steps.length * 70) + "%", pin: true, scrub: true,
+        onUpdate: function (self) { set(Math.min(steps.length - 1, Math.floor(self.progress * steps.length * 0.999))); } });
+      return function () { set(0); };
+    });
+    mm.add("(max-width: 1060px)", function () { steps.forEach(function (s) { s.classList.add("on"); }); });
+  });
 
   /* Subtle tilt on 3D objects (desktop) */
   if (window.matchMedia("(pointer: fine)").matches) {
