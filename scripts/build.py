@@ -283,6 +283,26 @@ ROT = json.dumps([
  {"nm": "Shah & Associates, CA", "h": "Taxes, GST and audits, sorted.", "p": "Income tax, GST filing, company registration and audits. Ask us on WhatsApp.", "c": "#14532D", "bg": "#F3F8F4", "g": "linear-gradient(150deg,#9FD3AE,#14532D)", "i": I["calc"], "q": "Can you file my GST return this month?"},
 ]).replace("'", "&#39;")
 
+def bento():
+    D = {t: d for _, t, d in INCLUDED}
+    def head(icon, t, d):
+        return f'<div class="bx__ic">{ic(icon)}</div><h3>{t}</h3><p>{d}</p>'
+    web = f"""<div class="bx bx--web"><div class="bx__txt">{head("web", "Custom website", D["Custom website"])}</div>
+  <div class="bv-web" aria-hidden="true"><div class="bv-bar"><i></i><i></i><i></i><span>{ic("lock")}yourbusiness.in</span></div>
+    <div class="bv-body"><div><b class="bv-l w70"></b><b class="bv-l w50"></b><b class="bv-s w80"></b><b class="bv-s w60"></b><span class="bv-btns"><em></em><em class="g"></em></span></div><div class="bv-img"></div></div>
+    <span class="bv-mob"><span></span><b></b><b class="s"></b><em></em></span></div></div>"""
+    gbp = f"""<div class="bx bx--gbp"><div class="bx__txt">{head("pin", "Google Business Profile", D["Google Business Profile"])}</div>
+  <div class="bv-map" aria-hidden="true"><span class="bv-ring"></span><span class="bv-pin">{pin()}</span><span class="bv-card"><b>Your business</b><span class="stars">★★★★★</span> 4.8 · Open now</span></div></div>"""
+    seo = f"""<div class="bx bx--seo"><div class="bx__txt">{head("seo", "SEO setup and indexing", D["SEO setup and indexing"])}</div>
+  <div class="bv-rank" aria-hidden="true"><div class="bv-q">{ic("seo")}clinic near me</div>
+    <div class="bv-r you"><span>1</span><b>Your business</b><em>{ic("arrow")}</em></div><div class="bv-r"><span>2</span><b></b></div><div class="bv-r"><span>3</span><b></b></div></div></div>"""
+    blogs = f"""<div class="bx bx--blog"><div class="bx__txt">{head("blog", "4 SEO blogs a month", D["4 SEO blogs a month"])}</div>
+  <div class="bv-stack" aria-hidden="true"><div><small>Blog</small><b>Best time to book a bridal package</b></div><div><small>Blog</small><b>Braces vs aligners: which is right?</b></div><div><small>Blog</small><b>How often to service your AC</b></div></div></div>"""
+    cre = f"""<div class="bx bx--cre"><div class="bx__txt">{head("image", "4 marketing creatives a month", D["4 marketing creatives a month"])}</div>
+  <div class="bv-posts" aria-hidden="true"><span class="p1"><b>Diwali<br>Offer</b><em>20% off</em></span><span class="p2"><i class="stars">★★★★★</i><b>"Best in town"</b></span><span class="p3"><b>New<br>arrivals</b></span></div></div>"""
+    small = "".join(f'<div class="bx bx--sm">{head(i, t, d)}</div>' for i, t, d in INCLUDED if t in ("Domain in your name", "Hosting and SSL", "2 edits every month", "Call and WhatsApp buttons"))
+    return f'<div class="bento" data-stagger>{web}{gbp}{seo}{blogs}{cre}{small}</div>'
+
 def home():
     inc = "".join(f'<div>{ic(i)}<h3>{t}</h3><p>{d}</p></div>' for i, t, d in INCLUDED)
     faqs = [
@@ -368,7 +388,7 @@ def home():
 <section class="section paper" data-scene><div class="wrap">
   <div class="center"><span class="eyebrow">Everything included</span><h2 class="d2 mt-s" data-split>All of it. One price.</h2>
   <p class="lead mt-s" data-reveal>No packages to compare. No hidden extras. No GST added.</p></div>
-  <div class="inc" data-stagger>{inc}</div>
+  {bento()}
   <div class="priceline" data-stagger>
     <div class="plan"><h3>Monthly</h3><div class="plan__p">₹999<small>/month</small>{slot(4)}</div><p class="plan__sub">+ ₹1,499 one-time setup. No lock-in.</p>
       <ul><li>{check()}Everything above</li><li>{check()}Price locked while active</li><li>{check()}Free preview before you pay</li></ul>

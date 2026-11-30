@@ -36,6 +36,9 @@
   });
 
 
+  /* Bento spotlight */
+  $$(".bx").forEach(function (b) { b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.setProperty("--mx", (e.clientX - r.left) + "px"); b.style.setProperty("--my", (e.clientY - r.top) + "px"); }); });
+
   /* Video modal */
   var vm = $(".vmodal");
   if (vm) {
