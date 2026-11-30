@@ -19,14 +19,14 @@ def slot(stop=None, cls=""):
     return f'<span class="slot {cls}"{s} aria-hidden="true">{pin()}</span>'
 
 VIDS = {
- "plan": ("What ₹999 gets you", "52 sec", "Everything in the plan, in under a minute."),
- "website": ("Why your business needs a website", "68 sec", "How customers choose a business today, and where you lose them."),
- "maps": ("How Google Maps ranking works", "63 sec", "Relevance, distance and prominence, explained simply."),
- "mistakes": ("5 mistakes local businesses make online", "51 sec", "Small fixes that stop customers walking away."),
+ "plan": ("What ₹999 gets you", "49 sec", "Everything in the plan, in under a minute."),
+ "website": ("Why your business needs a website", "53 sec", "How customers choose a business today, and where you lose them."),
+ "maps": ("How Google Maps ranking works", "60 sec", "Relevance, distance and prominence, explained simply."),
+ "mistakes": ("5 mistakes local businesses make online", "46 sec", "Small fixes that stop customers walking away."),
 }
 def vthumb(k, cls="vthumb"):
     t, d, _ = VIDS[k]
-    return f'<button class="{cls}" type="button" data-video="{k}" data-title="{t}"><span class="vthumb__img"><img src="/videos/{k}.jpg" alt="" loading="lazy"><span class="vplay-ic">{ic("play")}</span><span class="vdur">{d}</span></span><b>{t}</b><small>Hinglish · captions</small></button>'
+    return f'<button class="{cls}" type="button" data-video="{k}" data-title="{t}"><span class="vthumb__img"><img src="/videos/{k}.jpg" alt="" loading="lazy"><span class="vplay-ic">{ic("play")}</span><span class="vdur">{d}</span></span><b>{t}</b><small>Hinglish · voice + captions</small></button>'
 
 def video_block(k, eyebrow="Watch", cls=""):
     t, d, sub = VIDS[k]
@@ -307,7 +307,7 @@ def home():
     <div class="hero__vid" data-hero-fade>
       <button class="vhero" type="button" data-video="plan" data-title="What ₹999 gets you">
         <video autoplay muted loop playsinline preload="auto" poster="/videos/plan.jpg" src="/videos/hero-loop.mp4"></video>
-        <span class="vhero__bar"><span class="vplay-ic">{ic("play")}</span><span><b>Watch: What ₹999 gets you</b><small>52 sec · Hinglish</small></span></span>
+        <span class="vhero__bar"><span class="vplay-ic">{ic("play")}</span><span><b>Watch: What ₹999 gets you</b><small>Tap to watch with sound · 49 sec</small></span></span>
       </button>
     </div>
   </div>
