@@ -747,7 +747,7 @@ a.offer:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -14px rgba(
 .form__ok { display: grid; gap: 8px; justify-items: start; padding: 18px; border-radius: 18px; background: #EAF8F0; border: 1px solid #BFE8D0; }
 .form__ok b { font: 700 19px/1.2 var(--f-display); }
 .form__ok p { font-size: 14.5px; color: var(--muted); }
-.cform.sent > :not(.form__ok):not(h2):not(.offer) { display: none; }
+.cform.sent > :not(.form__ok):not(h2) { display: none; }
 
 .cmodal { position: fixed; inset: 0; z-index: 210; display: grid; place-items: center; padding: 16px; }
 .cmodal[hidden] { display: none; }
