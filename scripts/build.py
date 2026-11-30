@@ -26,7 +26,7 @@ VIDS = {
 }
 def vthumb(k, cls="vthumb"):
     t, d, _ = VIDS[k]
-    return f'<button class="{cls}" type="button" data-video="{k}" data-title="{t}"><span class="vthumb__img"><img src="/videos/{k}.jpg" alt="" loading="lazy"><span class="vplay-ic">{ic("play")}</span><span class="vdur">{d}</span></span><b>{t}</b><small>Hinglish · voice + captions</small></button>'
+    return f'<button class="{cls}" type="button" data-video="{k}" data-title="{t}"><span class="vthumb__img"><img src="/videos/{k}.jpg" alt="" loading="lazy"><span class="vplay-ic">{ic("play")}</span><span class="vdur">{d}</span></span><b>{t}</b></button>'
 
 def video_block(k, eyebrow="Watch", cls=""):
     t, d, sub = VIDS[k]
