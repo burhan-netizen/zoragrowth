@@ -88,7 +88,7 @@ def footer():
 {vmodal()}{claim_modal()}
 <a class="fab" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with Zora Growth on WhatsApp">{WA_SVG}</a>'''
 
-def page(path, title, desc, body, active="", ld=None, loader=True, tpin=False):
+def page(path, title, desc, body, active="", ld=None, loader=True, tpin=False, noindex=False, og_type="website"):
     canonical = SITE + path
     graph = [ORG] + (ld or [])
     if path != "/":
@@ -112,14 +112,26 @@ def page(path, title, desc, body, active="", ld=None, loader=True, tpin=False):
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canonical}">
+{'<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}
 <meta name="theme-color" content="#FFFFFF">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="{SITE}/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zora Growth: Get found on Google. Get more customers. ₹999 a month.">
 <meta property="og:site_name" content="Zora Growth">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{html.escape(title)}">
+<meta name="twitter:description" content="{html.escape(desc)}">
+<meta name="twitter:image" content="{SITE}/og.jpg">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap">
@@ -430,7 +442,8 @@ def home():
 {final(5)}
 '''
     ld = [faq_ld(faqs), {"@type": "Service", "name": "Website, Google Business Profile and SEO plan", "provider": {"@id": SITE + "/#org"}, "areaServed": "IN",
-          "offers": [{"@type": "Offer", "name": "Monthly", "price": "999", "priceCurrency": "INR"}, {"@type": "Offer", "name": "Yearly", "price": "9999", "priceCurrency": "INR"}]}]
+          "offers": [{"@type": "Offer", "name": "Monthly", "price": "999", "priceCurrency": "INR"}, {"@type": "Offer", "name": "Yearly", "price": "9999", "priceCurrency": "INR"}]},
+          {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Zora Growth", "inLanguage": "en-IN", "publisher": {"@id": SITE + "/#org"}}] + video_ld()
     page("/", "Zora Growth | Website, Google and SEO for businesses and professionals at ₹999/month", "Get found on Google and in AI search. Zora Growth builds your website, sets up your Google Business Profile, optimises for ChatGPT and Google AI answers, adds 4 SEO blogs and designs 4 marketing creatives every month. ₹999 a month, no lock-in, free preview.", body, ld=ld, tpin=True)
 
 # ------------------------------------------------------------------ pricing
@@ -663,7 +676,7 @@ def about():
 {founder()}
 <section class="section"><div class="wrap"><span class="eyebrow">How we work</span><h2 class="d2 mt-s" data-split>What you can expect.</h2><div class="grid4" data-stagger>{cards}</div></div></section>
 {final(title="You see it before you pay. Always.", sub="And we'll never promise you a Google ranking. We promise good work, done properly, every month.")}'''
-    page("/about", "About | Zora Growth", "Zora Growth gives businesses and professionals in India a big brand online presence: website, Google and SEO for ₹999 a month.", body, active="about")
+    page("/about", "About | Zora Growth", "Zora Growth gives businesses and professionals in India a big brand online presence: website, Google and SEO for ₹999 a month.", body, active="about", ld=[{"@type": "AboutPage", "url": SITE + "/about", "name": "About Zora Growth", "mainEntity": {"@id": SITE + "/about#burhan"}}, {"@type": "Person", "@id": SITE + "/about#burhan", "name": "Burhan Kapasi", "jobTitle": "Founder", "worksFor": {"@id": SITE + "/#org"}, "image": f"{SITE}/assets/founder/portrait.webp", "homeLocation": {"@type": "Place", "name": "Surat, Gujarat, India"}, "knowsAbout": ["Website design", "Local SEO", "Google Business Profile", "AI search optimisation", "Digital marketing"]}])
 
 # ------------------------------------------------------------------ contact
 def contact():
@@ -706,8 +719,14 @@ def guides():
 <section class="section--s" style="padding-top:20px"><div class="wrap"><article class="prose" data-reveal>{g["body"]}</article></div></section>
 <section class="section paper"><div class="wrap"><h2 class="d3" data-split>More guides</h2><div class="grid2" data-stagger>{others}</div></div></section>
 {final()}'''
-        ld = [{"@type": "Article", "headline": g["title"], "description": g["excerpt"], "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-11-30", "mainEntityOfPage": f"{SITE}/guides/{g['slug']}"}]
-        page(f"/guides/{g['slug']}", f"{g['title']} | Zora Growth", g["excerpt"], body, active="guides", ld=ld)
+        ld = [{"@type": "Article", "headline": g["title"], "description": g["excerpt"], "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-11-30", "dateModified": "2026-12-01", "image": f"{SITE}/og.jpg", "inLanguage": "en-IN", "mainEntityOfPage": f"{SITE}/guides/{g['slug']}"}]
+        page(f"/guides/{g['slug']}", f"{g['title']} | Zora Growth", g["excerpt"], body, active="guides", ld=ld, og_type="article")
+
+def video_ld():
+    def dur(d):
+        sec = int(d.split()[0]); return f"PT{sec // 60}M{sec % 60}S" if sec >= 60 else f"PT{sec}S"
+    return [{"@type": "VideoObject", "name": t, "description": sub, "thumbnailUrl": f"{SITE}/videos/{k}.jpg", "contentUrl": f"{SITE}/videos/{k}-16x9.mp4",
+             "duration": dur(d), "uploadDate": "2026-11-30T09:00:00+05:30", "inLanguage": "hi-Latn", "publisher": {"@id": SITE + "/#org"}} for k, (t, d, sub) in VIDS.items()]
 
 def learn():
     items = "".join(f"""<div class="lv" data-reveal>{vthumb(k, "vthumb vthumb--lg")}<div><span class="eyebrow">{d} · Hinglish</span><h2 class="d3 mt-s">{t}</h2><p class="lead mt-s">{sub}</p><div class="btns mt-m"><button class="btn" type="button" data-video="{k}" data-title="{t}">{ic("play")}Play video</button><a class="link" href="/videos/{k}-9x16.mp4" download>Download for reels <span>→</span></a></div></div></div>""" for k, (t, d, sub) in VIDS.items())
@@ -715,7 +734,7 @@ def learn():
 {phero_c([("Home", "/"), ("Learn", None)], "Learn", "Learn in 60 seconds.", "Short Hinglish videos on getting found on Google and getting more customers. Watch one, then fix one thing today.")}
 <section class="section--s" style="padding-top:0"><div class="wrap learn">{items}</div></section>
 {final()}"""
-    ld = [{"@type": "VideoObject", "name": t, "description": sub, "thumbnailUrl": f"{SITE}/videos/{k}.jpg", "contentUrl": f"{SITE}/videos/{k}-16x9.mp4", "uploadDate": "2026-11-30", "inLanguage": "hi-Latn"} for k, (t, d, sub) in VIDS.items()]
+    ld = video_ld()
     page("/learn", "Learn | Short videos on websites, Google Maps and SEO | Zora Growth", "Short Hinglish videos for business owners and professionals: why you need a website, how Google Maps ranking works, common mistakes, and what ₹999 gets you.", body, active="learn", ld=ld)
 
 # ------------------------------------------------------------------ legal
@@ -753,11 +772,11 @@ def privacy():
 
 def notfound():
     body = f'''<section class="nf"><div><h1>4{pin()}4</h1><p class="lead" style="margin:24px auto 0">This page went off the map. Let's get you back.</p><div class="btns mt-m" style="justify-content:center"><a class="btn btn--lg" href="/">Back to home</a>{btn_wa("WhatsApp us")}</div></div></section>'''
-    page("/404", "Page not found | Zora Growth", "This page could not be found.", body, loader=False)
+    page("/404", "Page not found | Zora Growth", "This page could not be found.", body, loader=False, noindex=True)
     PAGES.remove("/404")
 
 def sitemap():
-    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>2026-11-30</lastmod></url>" for p in PAGES)
+    urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>2026-12-01</lastmod></url>" for p in PAGES)
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 
 if __name__ == "__main__":

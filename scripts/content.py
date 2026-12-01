@@ -13,7 +13,7 @@ EMAIL = "burhan@zoragrowth.com"
 
 TAGLINE = "Get found. Get customers. Grow."
 
-V = "26"  # asset version for cache busting
+V = "27"  # asset version for cache busting
 
 # Limited time offer. Update OFFER_SPOTS by hand as spots fill up.
 OFFER_SPOTS = 20
@@ -109,7 +109,7 @@ INDUSTRIES = [
 
 ORG = {
   "@type": "Organization", "@id": SITE + "/#org", "name": "Zora Growth", "url": SITE,
-  "logo": SITE + "/favicon.svg", "email": EMAIL, "telephone": "+" + WA_NUM, "slogan": TAGLINE,
+  "logo": SITE + "/icon-512.png", "image": SITE + "/og.jpg", "founder": {"@id": SITE + "/about#burhan"}, "foundingLocation": "Surat, Gujarat, India", "email": EMAIL, "telephone": "+" + WA_NUM, "slogan": TAGLINE,
   "areaServed": "IN",
   "contactPoint": {"@type": "ContactPoint", "telephone": "+" + WA_NUM, "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Hindi", "Gujarati"]}
 }
