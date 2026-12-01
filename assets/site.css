@@ -1113,3 +1113,4 @@ h1, .d2, .d3, .final h2, .fs-t h3, .q-h { text-wrap: balance; }
 @media (max-width: 700px) { .ftr__ig { margin-top: 16px; } }
 .ftr__so { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
 .ftr__so .ftr__ig { margin-top: 0; }
+.ftr__so { display: grid; grid-template-columns: repeat(2, max-content); }
