@@ -135,6 +135,9 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !vm.hidden) closeV(); });
   }
 
+  /* Footer sections start closed on phones */
+  if (matchMedia("(max-width: 700px)").matches) $$(".ftr__col").forEach(function (d) { d.removeAttribute("open"); });
+
   /* Rotating industry demo (every [data-rotate]) */
   $$("[data-rotate]").forEach(function (rot) {
     try {

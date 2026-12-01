@@ -76,10 +76,11 @@ def footer():
     return f'''<footer class="ftr">
   <div class="wrap">
     <div class="ftr__top">
-      <div>{logo()}<p class="ftr__tag">{TAGLINE} Website, Google, SEO, AI search and creatives for businesses and professionals across India, for ₹999 a month.</p></div>
-      <div><h4>Services</h4><ul>{svc}<li><a href="/pricing">Pricing</a></li></ul></div>
-      <div><h4>Industries</h4><ul>{ind}</ul></div>
-      <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/learn">Learn videos</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="tel:+{WA_NUM}">{PHONE_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
+      <div class="ftr__brand">{logo()}<p class="ftr__tag">{TAGLINE} Website, Google, SEO, AI search and creatives for businesses and professionals across India, for ₹999 a month.</p>
+        <div class="ftr__m">{btn_claim()}<div class="ftr__ct"><a href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}<span>WhatsApp</span></a><a href="tel:+{WA_NUM}" aria-label="Call">{ic("phone")}<span>Call</span></a><a href="mailto:{EMAIL}" aria-label="Email">{ic("mail")}<span>Email</span></a></div></div></div>
+      <details class="ftr__col" open><summary><h4>Services</h4></summary><ul>{svc}<li><a href="/pricing">Pricing</a></li></ul></details>
+      <details class="ftr__col" open><summary><h4>Industries</h4></summary><ul>{ind}</ul></details>
+      <details class="ftr__col" open><summary><h4>Company</h4></summary><ul><li><a href="/about">About</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/learn">Learn videos</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="tel:+{WA_NUM}">{PHONE_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></details>
     </div>
     <div class="ftr__bot"><span>© 2026 Zora Growth</span><span><a href="/terms">Terms</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a></span></div>
   </div>
