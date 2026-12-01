@@ -1118,3 +1118,4 @@ h1, .d2, .d3, .final h2, .fs-t h3, .q-h { text-wrap: balance; }
 .ftr__so .ftr__ig { width: 44px; height: 44px; padding: 0; justify-content: center; border-radius: 50%; }
 .ftr__so .ftr__ig span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .ftr__so .ftr__ig svg { width: 19px; height: 19px; }
+.ftr__g { background: #fff !important; }
