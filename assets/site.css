@@ -1036,3 +1036,73 @@ a.offer:hover { translate: 0 -2px; box-shadow: 0 12px 26px -14px rgba(244,90,10,
 .gr-list > div { padding: 2.8cqw 3.4cqw; font-size: max(9.5px, 3.4cqw); }
 .gr-list b { white-space: normal; font-size: max(10px, 3.6cqw); line-height: 1.25; }
 .gr-list svg { width: 8cqw; height: 8cqw; }
+
+/* ===== Polish pass ===== */
+body { overflow-x: clip; }
+.fs-story, .qform { overflow-x: clip; }
+h1, .d2, .d3, .final h2, .fs-t h3, .q-h { text-wrap: balance; }
+.plan.plan--hot li, .plan.plan--hot .plan__sub { color: rgba(255,255,255,.86); }
+.plan.plan--hot li svg { color: #B9AEFF; }
+
+/* Video thumbs: small play in the corner, soft bottom fade */
+.vthumb__img::after { content: ""; position: absolute; inset: auto 0 0 0; height: 46%; background: linear-gradient(transparent, rgba(18,17,42,.55)); pointer-events: none; }
+.vthumb .vplay-ic { left: 14px; top: auto; bottom: 14px; width: 42px; height: 42px; transform: none; box-shadow: 0 0 0 6px rgba(244,90,10,.25); z-index: 2; }
+.vthumb:hover .vplay-ic { transform: scale(1.08); }
+.vthumb .vplay-ic svg { width: 15px; height: 15px; }
+.vthumb .vdur { z-index: 2; }
+
+/* Compact final CTA on inner pages */
+.final--s { padding-block: clamp(70px, 8vw, 110px); }
+.final--s h2 { font-size: clamp(32px, 4vw, 56px); }
+.final--s .slot { display: none; }
+
+/* Guide: article + sticky sidebar */
+.gwrap { display: grid; grid-template-columns: minmax(0, 740px) 300px; gap: clamp(40px, 6vw, 96px); justify-content: center; align-items: start; }
+.gside__in { position: sticky; top: 110px; display: grid; gap: 22px; }
+.gside__h { font: 600 12px/1 var(--f-body); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.gtoc { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); display: grid; gap: 10px; counter-reset: g; }
+.gtoc li { counter-increment: g; font-size: 14.5px; line-height: 1.35; }
+.gtoc a { color: var(--muted); transition: color .2s; }
+.gtoc a:hover { color: var(--violet); }
+.gcta { padding: 22px; border-radius: 22px; background: var(--paper); border: 1px solid var(--line); display: grid; gap: 10px; justify-items: start; }
+.gcta h3 { font-size: 20px; letter-spacing: -.03em; }
+.gcta p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.gcta .btn { width: 100%; justify-content: center; margin-top: 4px; }
+@media (max-width: 1000px) { .gwrap { grid-template-columns: minmax(0, 1fr); } .gside__in { position: static; } .gtoc, .gside__h { display: none; } }
+
+/* Guide covers */
+.cover .t { display: none; }
+.cv-ring { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1.5px dashed rgba(59,31,224,.18); left: 15%; top: 0; }
+.cv-ring--2 { width: 44%; left: 28%; top: 13%; border-style: solid; border-color: rgba(255,255,255,.7); }
+.cv-card { position: relative; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 14px 18px 14px 14px; border-radius: 18px; background: #fff; box-shadow: var(--shadow-3d); transform: rotate(-4deg); }
+.cv-ic { width: 44px; height: 44px; border-radius: 13px; background: #F1EDFF; color: var(--violet); display: grid; place-items: center; }
+.cv-ic svg { width: 22px; height: 22px; }
+.cv-l b { display: block; font: 700 16px/1.2 var(--f-display); letter-spacing: -.02em; }
+.cv-l small { font-size: 12px; color: var(--soft); }
+.cv-bar { position: absolute; left: 12%; bottom: 16%; width: 30%; height: 10px; border-radius: 10px; background: rgba(255,255,255,.75); }
+.cv-bar--2 { bottom: 9%; width: 20%; opacity: .6; }
+.art-cover .cv-card { transform: rotate(-3deg) scale(1.25); }
+
+/* Industry hero mockup */
+.imock { position: relative; padding: 6% 0 10%; }
+.imock .browser3d { transform: rotateY(-8deg) rotateX(3deg); }
+.imock .call-toast { right: -3%; top: 0; }
+.imock .wa-toast { left: -5%; bottom: 0; }
+
+/* Bento on phones: small tiles 2 per row */
+@media (max-width: 680px) {
+  .bento { grid-template-columns: 1fr 1fr; }
+  .bento > .bx { grid-column: 1 / -1; }
+  .bento > .bx--sm { grid-column: auto; padding: 18px 16px; }
+  .bx--sm p { display: none; }
+  .bx--sm h3 { font-size: 15px; }
+}
+
+/* Home hero on phones: website + one pop-up only */
+@media (max-width: 700px) {
+  .hstage .gphone, .hstage .call-toast { display: none; }
+  .hstage .wa-toast { left: auto; right: -2%; bottom: -16%; }
+}
+.imock .float-card { opacity: 1; transform: none; animation: fsFloat 6s ease-in-out infinite; }
+.imock .wa-toast { animation-delay: -3s; }
+@media (max-width: 1060px) { .imock { max-width: 560px; margin: 0 auto; } }

@@ -168,7 +168,8 @@ def faq_block(items, title="Questions, answered.", cls=""):
   <div class="faq" data-stagger>{qs}</div></div></section>'''
 
 def final(stop=None, title="See your website before you pay a rupee.", sub="Send us your business name on WhatsApp. We build a free preview. You only pay if you love it."):
-    return f'''<section class="section final paper" data-scene><div class="wrap">
+    cls = "" if stop is not None else " final--s"
+    return f'''<section class="section final paper{cls}" data-scene><div class="wrap">
   {slot(stop)}
   <h2 class="d2" data-split>{title}</h2>
   <p class="lead">{sub}</p>
@@ -188,7 +189,7 @@ def scene(icon, c1, c2):
   {fcard(*c1, "fc1")}{fcard(*c2, "fc2")}
 </div>'''
 
-def phero(crumbs, eyebrow, h1, lead, icon, c1, c2, buttons=True):
+def phero(crumbs, eyebrow, h1, lead, icon, c1, c2, buttons=True, vis=None):
     cr = " / ".join(f'<a href="{u}">{n}</a>' if u else f"<span>{n}</span>" for n, u in crumbs)
     b = f'<div class="btns" data-hero-fade>{btn_claim()}{btn_wa("WhatsApp us", cls="btn btn--line btn--lg")}</div>' if buttons else ""
     return f'''<section class="phero" data-hero>
@@ -201,16 +202,16 @@ def phero(crumbs, eyebrow, h1, lead, icon, c1, c2, buttons=True):
       <p class="lead" data-hero-fade>{lead}</p>
       {b}
     </div>
-    <div class="phero__vis">{scene(icon, c1, c2)}</div>
+    <div class="phero__vis">{vis or scene(icon, c1, c2)}</div>
   </div>
 </section>'''
 
-def phero_c(crumbs, eyebrow, h1, lead, buttons=True):
+def phero_c(crumbs, eyebrow, h1, lead, buttons=True, offer=True):
     bb = f'<div class="btns btns--c" data-hero-fade>{btn_claim()}{btn_wa("WhatsApp us", cls="btn btn--line btn--lg")}</div>' if buttons else ""
     cr = " / ".join(f'<a href="{u}">{n}</a>' if u else f"<span>{n}</span>" for n, u in crumbs)
     return f'''<section class="phero phero--c" data-hero><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb" data-hero-fade>{cr}</nav>
-  {offer_chip()}
+  {offer_chip() if offer else ""}
   <span class="eyebrow" data-hero-fade>{eyebrow}</span>
   <h1 class="mt-s" data-hero-split>{h1}</h1>
   <p class="lead" data-hero-fade>{lead}</p>
@@ -560,6 +561,35 @@ def services_index():
 def ind_card(s, n, i):
     return f'<a class="ind" href="/industries/{s}"><div class="card__ic">{ic(i)}</div><span class="ind__arrow">{ic("arrow")}</span><h3>{n.split(" and ")[0]}</h3><p>{IND[s]["short"]}</p></a>'
 
+IND_DEMO = {
+ "clinics": ("Smile Care Clinic", "Gentle care for your whole family.", "Check-ups, treatments and follow-ups. Book on WhatsApp.", "#0E7C86", "#F2FBFB", "linear-gradient(150deg,#7FD6D9,#0E7C86)", "clinic", "Is Dr. Mehta available today?"),
+ "builders": ("Skyline Developers", "Homes built to last, delivered on time.", "2 and 3 BHK homes. RERA approved. Book a site visit.", "#1E3A8A", "#F3F6FF", "linear-gradient(150deg,#9DB4F5,#1E3A8A)", "building", "Can we visit the site this Sunday?"),
+ "real-estate": ("Prime Homes Realty", "Find the right home, faster.", "Flats, villas and offices to buy or rent. Ask us on WhatsApp.", "#9A3412", "#FFF7F2", "linear-gradient(150deg,#FDBA8C,#9A3412)", "home", "Any 2 BHK for rent near Vesu?"),
+ "professionals": ("Shah & Associates", "Taxes, GST and audits, sorted.", "Income tax, GST, company registration and audits.", "#14532D", "#F3F8F4", "linear-gradient(150deg,#9FD3AE,#14532D)", "calc", "Can you file my GST this month?"),
+ "manufacturers": ("Apex Industries", "Quality products. Shipped worldwide.", "Bulk orders, custom specs and export enquiries welcome.", "#334155", "#F5F7FA", "linear-gradient(150deg,#B8C4D6,#334155)", "factory", "Please share your price list for 500 kg."),
+ "salons": ("Glow Salon", "Look your best, every single day.", "Hair, skin and bridal packages. Book on WhatsApp.", "#B0306A", "#FFF5F9", "linear-gradient(150deg,#F7B5D0,#B0306A)", "scissors", "Any bridal slots this Sunday?"),
+ "restaurants": ("Spice Route Kitchen", "Fresh food, made with love.", "Menu, party orders and catering. Order on WhatsApp.", "#B45309", "#FFF8EE", "linear-gradient(150deg,#FCD38D,#B45309)", "food", "Can you cater for 50 people?"),
+ "shops": ("City Mobile Store", "Latest phones. Best prices.", "All brands, EMI options and quick repairs.", "#2A5BD7", "#F4F7FF", "linear-gradient(150deg,#A9C2FF,#2A5BD7)", "bag", "Is the new model in stock?"),
+ "gyms": ("Iron Core Gym", "Get stronger, one month at a time.", "Plans, trainers and a free trial. Message us to book.", "#1D1D1F", "#F6F6F8", "linear-gradient(150deg,#9A9AA6,#1D1D1F)", "dumbbell", "Can I book a free trial?"),
+ "coaching": ("Bright Minds Academy", "Results that speak for themselves.", "Batches, faculty and toppers. Enquire on WhatsApp.", "#6D28D9", "#F7F3FF", "linear-gradient(150deg,#C4B5FD,#6D28D9)", "book", "When does the next batch start?"),
+}
+
+def ind_mock(slug):
+    nm, h, pp, c, bg, g, icn, q = IND_DEMO[slug]
+    return f'''<div class="imock" style="--rc:{c};--rbg:{bg};--rg:{g}">
+  <div class="obj browser3d">
+    <div class="bbar"><i></i><i></i><i></i><div class="burl">{ic("lock")}{nm.lower().replace(" ", "").replace("&", "")}.in</div></div>
+    <div class="bsite">
+      <div class="bsite__nav"><b><i></i><em>{nm}</em></b><span><span>Services</span><span>About</span><span>Contact</span></span></div>
+      <div class="bcopy"><h4>{h}</h4><p>{pp}</p><div class="bbtns"><span>Call now</span><span class="g">WhatsApp</span></div></div>
+      <div class="bart">{ic(icn)}</div>
+      <div class="bstats"><div><b>4.8 ★</b>Google rating</div><div><b>Open now</b>till 8 pm</div><div><b>Verified</b>on Google</div></div>
+    </div>
+  </div>
+  {fcard("phone", "Incoming call", "From Google · just now", "call-toast")}
+  {fcard("wa", "New WhatsApp enquiry", q, "wa-toast")}
+</div>'''
+
 def industry(slug, name, icn):
     d = IND[slug]
     pains = "".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in d["pains"])
@@ -567,13 +597,13 @@ def industry(slug, name, icn):
     others = "".join(ind_card(*x) for x in [x for x in INDUSTRIES if x[0] != slug][:3])
     faqs = [(f"Do you work with {name.lower()} outside Surat?", "Yes. We work with businesses and professionals across India, all over WhatsApp."), ("What does it cost?", "₹999 a month plus a ₹1,499 one-time setup, or ₹9,999 a year with setup waived. No GST added."), ("Can I see a preview first?", "Yes. We build a free preview of your website before you pay anything.")]
     body = f'''
-{phero([("Home", "/"), ("Industries", "/industries"), (name, None)], f"For {name.lower()}", d["h1"], d["lead"], icn, ("phone", "New enquiry", "From Google, just now"), ("star", "★★★★★ review", "\"Very professional\""))}
+{phero([("Home", "/"), ("Industries", "/industries"), (name, None)], f"For {name.lower()}", d["h1"], d["lead"], icn, None, None, vis=ind_mock(slug))}
 <section class="section paper"><div class="wrap">
   <span class="eyebrow">Sound familiar?</span><h2 class="d2 mt-s" data-split>What's costing you customers today.</h2>
   <div class="grid3" data-stagger>{pains}</div>
 </div></section>
 <section class="section"><div class="wrap split">
-  <div><span class="eyebrow">Your website includes</span><h2 class="d2 mt-s" data-split>Built for {name.lower()}.</h2>{ticks(d["ticks"])}<div class="btns mt-m">{btn_wa()}</div></div>
+  <div><span class="eyebrow">Your website includes</span><h2 class="d2 mt-s" data-split>Built for {name.lower()}.</h2>{ticks(d["ticks"])}<div class="btns mt-m">{btn_claim()}</div></div>
   <div data-reveal><p class="note-s" style="margin-bottom:16px">What your customers type into Google</p><div class="qlist">{srch}</div></div>
 </div></section>
 <section class="section paper"><div class="wrap">
@@ -682,7 +712,7 @@ def about():
 def contact():
     types = "".join(f"<option>{n}</option>" for _, n, _ in INDUSTRIES) + "<option>Other</option>"
     body = f'''
-{phero_c([("Home", "/"), ("Contact", None)], "Contact", "Claim your free website preview.", "Tell us about your business in 6 quick questions. We build your preview free and you pay only if you love it.", buttons=False)}
+{phero_c([("Home", "/"), ("Contact", None)], "Contact", "Claim your free website preview.", "Tell us about your business in 5 quick taps. We build your preview free and you pay only if you love it.", buttons=False, offer=False)}
 <section class="section--s" style="padding-top:0"><div class="wrap contact">
   <div class="cbox" data-stagger>
     <a href="{wa()}" target="_blank" rel="noopener"><i style="background:var(--wa)">{WA_SVG}</i><span><b>WhatsApp</b><small>{PHONE_TXT} · fastest reply</small></span></a>
@@ -697,7 +727,10 @@ def contact():
 GCOV = {0: ("cover--1", "pin"), 1: ("cover--2", "phone"), 2: ("cover--3", "web")}
 def cover(i, cls=""):
     c, icn = GCOV[i]
-    return f'<div class="cover {c} {cls}"><div class="t">{ic(icn)}</div><span class="p">{pin()}</span></div>'
+    g = GUIDES[i]
+    return (f'<div class="cover {c} {cls}" aria-hidden="true"><span class="cv-ring"></span><span class="cv-ring cv-ring--2"></span>'
+            f'<div class="cv-card"><span class="cv-ic">{ic(icn)}</span><span class="cv-l"><b>{g["cat"]}</b><small>{g["mins"]} min read</small></span></div>'
+            f'<span class="cv-bar"></span><span class="cv-bar cv-bar--2"></span><span class="p">{pin()}</span></div>')
 
 def guides():
     cards = "".join(f'<a class="guide" href="/guides/{g["slug"]}">{cover(i)}<div class="guide__c"><div class="meta"><b>{g["cat"]}</b><span>{g["mins"]} min read</span></div><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="link" style="margin-top:auto">Read guide <span>→</span></span></div></a>' for i, g in enumerate(GUIDES))
@@ -708,6 +741,11 @@ def guides():
 {final()}'''
     page("/guides", "Guides for businesses and professionals | Google Maps, websites and SEO | Zora Growth", "Free, simple guides for Indian business owners and professionals on Google Maps, websites, SEO and getting more customers online.", body, active="guides")
     for i, g in enumerate(GUIDES):
+        hs = []
+        def _id(m):
+            t = re.sub(r"<[^>]+>", "", m.group(1)); i = re.sub(r"[^a-z0-9]+", "-", re.sub(r"^\d+\.\s*", "", t).lower()).strip("-"); hs.append((i, t)); return f'<h2 id="{i}">{m.group(1)}</h2>'
+        gbody = re.sub(r"<h2>(.*?)</h2>", _id, g["body"])
+        gtoc = "".join(f'<li><a href="#{i}">{re.sub(r"^\d+\.\s*", "", t)}</a></li>' for i, t in hs)
         others = "".join(f'<a class="guide" href="/guides/{o["slug"]}">{cover(j)}<div class="guide__c"><div class="meta"><b>{o["cat"]}</b><span>{o["mins"]} min read</span></div><h3>{o["title"]}</h3></div></a>' for j, o in enumerate(GUIDES) if o is not g)
         body = f'''<div class="progress" aria-hidden="true"></div>
 <section class="phero" data-hero style="padding-bottom:40px"><div class="wrap">
@@ -716,7 +754,11 @@ def guides():
   <h1 class="mt-s" data-hero-split style="max-width:960px">{g["title"]}</h1>
   <div data-hero-fade>{cover(i, "art-cover")}</div>
 </div></section>
-<section class="section--s" style="padding-top:20px"><div class="wrap"><article class="prose" data-reveal>{g["body"]}</article></div></section>
+<section class="section--s" style="padding-top:20px"><div class="wrap gwrap"><article class="prose" data-reveal>{gbody}</article>
+  <aside class="gside"><div class="gside__in">
+    <p class="gside__h">On this page</p><ol class="gtoc">{gtoc}</ol>
+    <div class="gcta"><span class="offer offer--s"><span class="offer__dot" aria-hidden="true"></span><b>Limited time</b></span><h3>Want this done for you?</h3><p>We set up your website, Google profile and SEO for ₹999 a month. Free preview first.</p>{btn_claim("Claim ₹999 offer", "btn btn--claim")}</div>
+  </div></aside></div></section>
 <section class="section paper"><div class="wrap"><h2 class="d3" data-split>More guides</h2><div class="grid2" data-stagger>{others}</div></div></section>
 {final()}'''
         ld = [{"@type": "Article", "headline": g["title"], "description": g["excerpt"], "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-11-30", "dateModified": "2026-12-01", "image": f"{SITE}/og.jpg", "inLanguage": "en-IN", "mainEntityOfPage": f"{SITE}/guides/{g['slug']}"}]
