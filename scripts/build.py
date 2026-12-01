@@ -395,6 +395,10 @@ def home():
   <div class="center"><span class="eyebrow">Everything included</span><h2 class="d2 mt-s" data-split>All of it. One price.</h2>
   <p class="lead mt-s" data-reveal>No packages to compare. No hidden extras. No GST added.</p></div>
   {bento()}
+</div></section>
+{founder_mini()}
+<section class="section paper" id="pricing"><div class="wrap">
+  <div class="center"><span class="eyebrow">Pricing</span><h2 class="d2 mt-s" data-split>Pick your plan.</h2></div>
   <div class="priceline" data-stagger>
     <div class="plan"><h3>Monthly</h3><div class="plan__p">₹999<small>/month</small>{slot(4)}</div><p class="plan__sub">+ ₹1,499 one-time setup. No lock-in.</p>
       <ul><li>{check()}Everything above</li><li>{check()}Price locked while active</li><li>{check()}Free preview before you pay</li></ul>
@@ -582,6 +586,17 @@ FOUNDER_CH = [
      "That one website showed me the gap. Doctors, builders, consultants, manufacturers and shop owners all need a proper website, a Google listing and SEO, but agencies quote lakhs to do it. So I built one simple plan. ₹999 a month, done properly, every single month."),
 ]
 FOUNDER_OFF = [("arch", "Exploring"), ("shack", "Beach shack lunches"), ("tiger", "Saying hello"), ("swing", "Night markets"), ("beach", "Sunset walks")]
+
+def founder_mini():
+    return f'''<section class="section fm"><div class="wrap fm__in">
+  <figure class="fm__ph" data-reveal><img src="/assets/founder/portrait.webp?v={V}" alt="Burhan Kapasi, founder of Zora Growth" loading="lazy" decoding="async"><figcaption>Burhan Kapasi, Founder</figcaption></figure>
+  <div class="fm__tx">
+    <span class="eyebrow">A note from the founder</span>
+    <p class="fm__q" data-reveal>"I spent 8 years in banking, sitting across from business owners. The good ones rarely lost because of their work. They lost because nobody could find them. Zora Growth is my fix for that: everything you need online, done properly, for ₹999 a month."</p>
+    <p class="fs-sign" data-reveal>Burhan Kapasi <small>Founder, Zora Growth</small></p>
+    <a class="link mt-s" href="/about" data-reveal>Read my story <span>→</span></a>
+  </div>
+</div></section>'''
 
 def founder():
     img = lambda k, alt, cls="": f'<img class="{cls}" src="/assets/founder/{k}.webp?v={V}" alt="{alt}" loading="lazy" decoding="async">'
