@@ -18,7 +18,7 @@ V = "27"  # asset version for cache busting
 # Limited time offer. Update OFFER_SPOTS by hand as spots fill up.
 OFFER_SPOTS = 20
 # Google Sheet web app URL (Apps Script). Leave empty to send to WhatsApp only.
-SHEET_URL = ""
+SHEET_URL = "https://script.google.com/macros/s/AKfycbzTRFlhsVDYn5syukT8JkZNWDFwWOf7qjUlOTrqQRWjN3qd5YQ1J9MIK6muavseh2n4UQ/exec"
 
 # (label, short name used in the next question, icon)
 CLAIM_TYPES = [("Clinic or hospital", "clinic", "clinic"), ("Dental clinic", "dental clinic", "tooth"), ("Salon, spa or beauty", "salon", "scissors"), ("Restaurant, cafe or sweet shop", "restaurant", "food"), ("Retail shop or showroom", "shop", "bag"), ("Gym or fitness studio", "gym", "dumbbell"), ("Coaching or tuition classes", "classes", "book"), ("CA, lawyer or consultant", "practice", "calc"), ("Builder or developer", "building business", "building"), ("Real estate agent", "real estate business", "home"), ("Manufacturer or exporter", "business", "factory"), ("Something else", "business", "spark")]
