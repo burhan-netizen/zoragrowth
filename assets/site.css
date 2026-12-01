@@ -1006,3 +1006,33 @@ a.offer:hover { translate: 0 -2px; box-shadow: 0 12px 26px -14px rgba(244,90,10,
   .ftr__col ul { padding: 0 2px 22px; gap: 14px; }
   .ftr__bot { margin-top: 30px; padding-top: 0; border-top: 0; justify-content: center; text-align: center; }
 }
+
+/* How it works phone: fit any screen height */
+.hphone { width: auto; height: min(640px, calc(100svh - 190px)); max-width: 82%; min-height: 420px; aspect-ratio: .49; transform: rotateY(-5deg) rotateX(2deg); }
+.hphone__scr { container-type: size; }
+.hscr { padding: 15cqw 4.5cqw 4cqw; }
+.wa-top { padding: 13cqw 5cqw 3.5cqw; font-size: max(10px, 3.8cqw); }
+.wa-top b { font-size: max(11.5px, 4.4cqw); }
+.wa-av { width: 10cqw; height: 10cqw; }
+.wa-body { margin-top: 15cqw; gap: 2.4cqw; }
+.bub { font-size: max(10px, 3.9cqw); padding: 2.8cqw 3.6cqw; max-width: 84%; }
+.bub.img { grid-template-columns: repeat(3, 13cqw); padding: 1.5cqw; gap: 1.2cqw; }
+.bub.img i { height: 13cqw; }
+.pv-site { padding: 4.5cqw; margin-top: 3.5cqw; }
+.pv-site h5 { font-size: max(15px, 6.4cqw); margin: 4.5cqw 0 3.5cqw; }
+.pv-art { height: 26cqh; }
+.pv-btns span { font-size: max(9.5px, 3.3cqw); padding: 2.6cqw; }
+.bub.float { right: 4cqw; bottom: 7cqw; }
+.live-chip { left: 4cqw; right: 4cqw; bottom: 6cqw; padding: 3.6cqw 4cqw; font-size: max(10px, 3.6cqw); }
+.live-chip b { font-size: max(11px, 4cqw); }
+.gr-h b { font-size: max(16px, 6.6cqw); }
+@media (min-width: 1061px) and (max-height: 900px) {
+  .hs__grid { padding: 88px 0 36px; }
+  .hs__title { font-size: clamp(32px, 3.4vw, 50px); margin-top: 12px; }
+  .hs__steps { margin-top: 26px; }
+  .hs__step { padding: 13px 0; }
+  .hs__step p { font-size: 15px; }
+}
+.gr-list > div { padding: 2.8cqw 3.4cqw; font-size: max(9.5px, 3.4cqw); }
+.gr-list b { white-space: normal; font-size: max(10px, 3.6cqw); line-height: 1.25; }
+.gr-list svg { width: 8cqw; height: 8cqw; }
