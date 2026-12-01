@@ -585,11 +585,14 @@ FOUNDER_OFF = [("arch", "Exploring"), ("shack", "Beach shack lunches"), ("tiger"
 
 def founder():
     img = lambda k, alt, cls="": f'<img class="{cls}" src="/assets/founder/{k}.webp?v={V}" alt="{alt}" loading="lazy" decoding="async">'
-    chs = "".join(f'''<article class="fs-ch{' fs-ch--r' if i % 2 else ''}" data-reveal>
-    <figure class="fs-ph">{img(k, f"Burhan Kapasi, {cap}")}<figcaption>{cap}</figcaption></figure>
-    <div class="fs-tx"><span class="fs-yr">{yr}</span><h3>{t}</h3><p>{d}</p></div>
-  </article>''' for i, (yr, t, k, cap, d) in enumerate(FOUNDER_CH))
-    off = "".join(f'<figure class="fs-off__i">{img(k, f"Burhan Kapasi, {c}")}<figcaption>{c}</figcaption></figure>' for k, c in FOUNDER_OFF)
+    n = len(FOUNDER_CH)
+    stack = "".join(f'<figure class="fs-card" style="--r:{r}deg">{img(k, f"Burhan Kapasi, {cap}")}<figcaption>{cap}</figcaption></figure>'
+                    for (yr, t, k, cap, d), r in zip(FOUNDER_CH, [-3, 2.5, -2, 3, -1.5]))
+    texts = "".join(f'<article class="fs-t{" is-on" if i == 0 else ""}"><span class="fs-yr">{yr}</span><h3>{t}</h3><p>{d}</p></article>' for i, (yr, t, k, cap, d) in enumerate(FOUNDER_CH))
+    nav = "".join(f'<button type="button" class="fs-nav__b{" is-on" if i == 0 else ""}" data-fs-go="{i}"><b>{i + 1:02d}</b><span>{t}</span></button>' for i, (yr, t, k, cap, d) in enumerate(FOUNDER_CH))
+    swipe = "".join(f'<article class="fs-sc"><figure>{img(k, f"Burhan Kapasi, {cap}")}<figcaption>{cap}</figcaption></figure><div><span class="fs-yr">{yr}</span><h3>{t}</h3><p>{d}</p></div></article>' for yr, t, k, cap, d in FOUNDER_CH)
+    dots = "".join(f'<i{" class=is-on" if i == 0 else ""}></i>' for i in range(n))
+    off = "".join(f'<figure class="fs-off__i" style="--r:{r}deg">{img(k, f"Burhan Kapasi, {c}")}<figcaption>{c}</figcaption></figure>' for (k, c), r in zip(FOUNDER_OFF, [-2, 1.5, -1, 2, -1.5]))
     return f'''<section class="section fs-intro"><div class="wrap fs-intro__in">
   <div class="fs-portrait" data-reveal>
     {img("portrait", "Burhan Kapasi, founder of Zora Growth", "fs-portrait__img")}
@@ -603,16 +606,27 @@ def founder():
     <p class="fs-sign" data-reveal>Burhan Kapasi <small>Founder, Zora Growth</small></p>
   </div>
 </div></section>
-<section class="section paper fs-story"><div class="wrap">
-  <div class="fs-line" aria-hidden="true"><i></i></div>
-  {chs}
-</div></section>
+<section class="fs-story paper" aria-label="My story">
+  <div class="fs-pin"><div class="wrap fs-stage">
+    <div class="fs-stack" aria-hidden="true">{stack}</div>
+    <div class="fs-side">
+      <div class="fs-top"><span class="eyebrow">My story</span><span class="fs-count"><b>01</b> / {n:02d}</span></div>
+      <div class="fs-texts">{texts}</div>
+      <div class="fs-nav"><div class="fs-nav__bar"><i></i></div>{nav}</div>
+    </div>
+  </div></div>
+  <div class="wrap fs-swipe-w">
+    <span class="eyebrow">My story</span><h2 class="d3 mt-s">From bank desks to building brands.</h2>
+    <div class="fs-swipe">{swipe}</div>
+    <div class="fs-dots" aria-hidden="true">{dots}</div>
+  </div>
+</section>
 <section class="section fs-off"><div class="wrap">
   <span class="eyebrow">Off the clock</span>
   <h2 class="d2 mt-s" data-split>Curious about people, places and food.</h2>
   <p class="lead mt-s" data-reveal>When I'm not building, I'm travelling, eating my way through new cuisines, cooking for friends or deep in a Netflix series. Wherever I go, I end up watching how businesses win their customers. It shapes everything we build.</p>
 </div>
-<div class="fs-off__row" data-stagger>{off}</div>
+<div class="fs-marq"><div class="fs-marq__t">{off}{off.replace('<figure class="fs-off__i"', '<figure aria-hidden="true" class="fs-off__i"')}</div></div>
 <div class="wrap"><blockquote class="fs-quote" data-reveal>"Every business deserves to be found. Not just the ones with big budgets."<cite>Burhan Kapasi</cite></blockquote></div>
 </section>'''
 

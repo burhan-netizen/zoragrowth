@@ -97,7 +97,16 @@
     });
   });
 
-  var fsl0 = $(".fs-line"); if (fsl0) fsl0.style.setProperty("--fs-p", 1);
+  /* Founder story: swipe dots (mobile) */
+  var fsw = $(".fs-swipe");
+  if (fsw) {
+    var fdots = $$(".fs-dots i");
+    fsw.addEventListener("scroll", function () {
+      var cards = fsw.children, best = 0, bd = 1e9, mid = fsw.scrollLeft + fsw.clientWidth / 2;
+      for (var k = 0; k < cards.length; k++) { var c = cards[k], d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = k; } }
+      fdots.forEach(function (dt, k) { dt.classList.toggle("is-on", k === best); });
+    }, { passive: true });
+  }
 
   /* Bento spotlight */
   $$(".bx").forEach(function (b) { b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.setProperty("--mx", (e.clientX - r.left) + "px"); b.style.setProperty("--my", (e.clientY - r.top) + "px"); }); });
@@ -167,11 +176,37 @@
   gsap.registerPlugin(ST);
   gsap.defaults({ ease: "power3.out", duration: 1 });
   var mm = gsap.matchMedia();
-  var fsl = $(".fs-line");
-  if (fsl && !doc.classList.contains("no-motion")) {
-    fsl.style.setProperty("--fs-p", 0);
-    ST.create({ trigger: ".fs-story", start: "top 70%", end: "bottom 70%", onUpdate: function (st) { fsl.style.setProperty("--fs-p", st.progress.toFixed(3)); } });
-  }
+  if ($(".fs-pin")) mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", function () {
+    doc.classList.add("fs-pinned");
+    var cards = $$(".fs-card"), texts = $$(".fs-t"), btns = $$(".fs-nav__b"), n = cards.length, cur = 0;
+    var cnt = $(".fs-count b"), bar = $(".fs-nav__bar");
+    var rots = cards.map(function (c) { return parseFloat(c.style.getPropertyValue("--r")) || 0; });
+    cards.forEach(function (c, k) { gsap.set(c, { rotate: rots[k], zIndex: k + 1 }); if (k) gsap.set(c, { yPercent: 70, rotate: rots[k] + 10, opacity: 0 }); });
+    texts.forEach(function (t, k) { t.classList.remove("is-on"); gsap.set(t, { autoAlpha: k ? 0 : 1, y: k ? 40 : 0 }); });
+    var tl = gsap.timeline({ defaults: { ease: "power2.inOut", duration: 1 } });
+    for (var k = 1; k < n; k++) {
+      var at = k - 1;
+      tl.to(cards[k - 1], { xPercent: -14, yPercent: -3, rotate: rots[k - 1] - 9, scale: 0.9, opacity: 0.55 }, at)
+        .to(cards[k], { yPercent: 0, rotate: rots[k] }, at)
+        .to(cards[k], { opacity: 1, duration: 0.25, ease: "none" }, at)
+        .to(texts[k - 1], { autoAlpha: 0, y: -40, duration: 0.45 }, at)
+        .to(texts[k], { autoAlpha: 1, y: 0, duration: 0.55 }, at + 0.45);
+      if (k > 1) tl.to(cards[k - 2], { opacity: 0, scale: 0.84, xPercent: -22 }, at);
+    }
+    var st = ST.create({
+      trigger: ".fs-pin", start: "top top", end: "+=" + (n - 1) * 85 + "%", pin: true, scrub: 0.7, animation: tl,
+      onUpdate: function (self) {
+        var i = Math.round(self.progress * (n - 1));
+        if (bar) bar.style.setProperty("--fs-p", (0.12 + self.progress * 0.88).toFixed(3));
+        if (i !== cur) { cur = i; if (cnt) cnt.textContent = ("0" + (i + 1)).slice(-2); btns.forEach(function (b, k) { b.classList.toggle("is-on", k === i); }); }
+      }
+    });
+    btns.forEach(function (b, k) { b.addEventListener("click", function () {
+      var y = st.start + (st.end - st.start) * k / (n - 1);
+      if (window.__lenis) window.__lenis.scrollTo(y, { duration: 1.2 }); else window.scrollTo({ top: y, behavior: "smooth" });
+    }); });
+    return function () { doc.classList.remove("fs-pinned"); };
+  });
 
   if (typeof window.Lenis !== "undefined" && window.matchMedia("(pointer: fine)").matches) {
     var lenis = new window.Lenis({ lerp: 0.09 });
