@@ -77,7 +77,7 @@ def footer():
   <div class="wrap">
     <div class="ftr__top">
       <div class="ftr__brand">{logo()}<p class="ftr__tag">{TAGLINE} Website, Google, SEO, AI search and creatives for businesses and professionals across India, for ₹999 a month.</p>
-        <div class="ftr__so"><a class="ftr__ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Zora Growth on Instagram">{IG_SVG}<span>Instagram</span></a><a class="ftr__ig" href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Zora Growth on Facebook">{FB_SVG}<span>Facebook</span></a><a class="ftr__ig" href="{THREADS}" target="_blank" rel="noopener" aria-label="Zora Growth on Threads">{TH_SVG}<span>Threads</span></a><a class="ftr__ig" href="{PINTEREST}" target="_blank" rel="noopener" aria-label="Zora Growth on Pinterest">{PN_SVG}<span>Pinterest</span></a></div>
+        <div class="ftr__so"><a class="ftr__ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Zora Growth on Instagram">{IG_SVG}<span>Instagram</span></a><a class="ftr__ig" href="{FACEBOOK}" target="_blank" rel="noopener" aria-label="Zora Growth on Facebook">{FB_SVG}<span>Facebook</span></a><a class="ftr__ig" href="{THREADS}" target="_blank" rel="noopener" aria-label="Zora Growth on Threads">{TH_SVG}<span>Threads</span></a><a class="ftr__ig" href="{PINTEREST}" target="_blank" rel="noopener" aria-label="Zora Growth on Pinterest">{PN_SVG}<span>Pinterest</span></a><a class="ftr__ig" href="{X_URL}" target="_blank" rel="noopener" aria-label="Zora Growth on X">{X_SVG}<span>X</span></a></div>
         <div class="ftr__m">{btn_claim()}<div class="ftr__ct"><a href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}<span>WhatsApp</span></a><a href="tel:+{WA_NUM}" aria-label="Call">{ic("phone")}<span>Call</span></a><a href="mailto:{EMAIL}" aria-label="Email">{ic("mail")}<span>Email</span></a></div></div></div>
       <details class="ftr__col" open><summary><h4>Services</h4></summary><ul>{svc}<li><a href="/pricing">Pricing</a></li></ul></details>
       <details class="ftr__col" open><summary><h4>Industries</h4></summary><ul>{ind}</ul></details>
@@ -723,6 +723,7 @@ def contact():
     <a href="{FACEBOOK}" target="_blank" rel="noopener"><i style="background:#1877F2">{FB_SVG}</i><span><b>Facebook</b><small>Zora Growth · updates and offers</small></span></a>
     <a href="{THREADS}" target="_blank" rel="noopener"><i style="background:#12112A">{TH_SVG}</i><span><b>Threads</b><small>@zoragrowth · quick tips and real talk</small></span></a>
     <a href="{PINTEREST}" target="_blank" rel="noopener"><i style="background:#E60023">{PN_SVG}</i><span><b>Pinterest</b><small>Website and design ideas</small></span></a>
+    <a href="{X_URL}" target="_blank" rel="noopener"><i style="background:#000">{X_SVG}</i><span><b>X (Twitter)</b><small>@zoragrowth · quick updates</small></span></a>
   </div>
   <div id="claim-wrap" data-reveal>{claim_form("claim")}</div>
 </div></section>'''

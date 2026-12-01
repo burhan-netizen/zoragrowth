@@ -111,6 +111,8 @@ INSTAGRAM = "https://www.instagram.com/zoragrowth/"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61597292332205"
 THREADS = "https://www.threads.com/@zoragrowth"
 PINTEREST = "https://www.pinterest.com/burhan0708/"
+X_URL = "https://x.com/zoragrowth"
+X_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>'
 PN_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.6 19.3c-.1-.8-.2-2 0-2.9l1.2-5s-.3-.6-.3-1.5c0-1.4.8-2.5 1.8-2.5.9 0 1.3.7 1.3 1.4 0 .9-.6 2.2-.9 3.4-.2 1 .5 1.9 1.6 1.9 1.9 0 3.3-2 3.3-4.9 0-2.6-1.8-4.4-4.5-4.4-3 0-4.8 2.3-4.8 4.6 0 .9.4 1.9.8 2.4.1.1.1.2.1.3l-.3 1.2c0 .2-.2.3-.4.2-1.4-.6-2.2-2.6-2.2-4.2 0-3.4 2.5-6.6 7.2-6.6 3.8 0 6.7 2.7 6.7 6.3 0 3.7-2.4 6.8-5.6 6.8-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2.9-.9 2.1-1.4 2.8A10 10 0 1 0 12 2z"/></svg>'
 TH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.8 11.2c-.3-2.6-1.9-4-4.4-4-1.9 0-3.3.9-4 2.3M16.8 11.2c-3.6-.6-6.6.2-6.6 2.6 0 1.3 1.1 2.2 2.6 2.2 2.4 0 4-1.6 4-4.8zM16.8 11.2c2.2.9 3.2 2.6 2.7 4.6-.7 2.8-3.5 4.7-7.3 4.7-5 0-8-3.3-8-8.5S7.2 3.5 12.2 3.5c3.6 0 6.2 1.6 7.3 4.6"/></svg>'
 FB_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5H16.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.4V21h3.1z"/></svg>'
@@ -119,7 +121,7 @@ IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 ORG = {
   "@type": "Organization", "@id": SITE + "/#org", "name": "Zora Growth", "url": SITE,
   "logo": SITE + "/icon-512.png", "image": SITE + "/og.jpg", "founder": {"@id": SITE + "/about#burhan"}, "foundingLocation": "Surat, Gujarat, India", "email": EMAIL, "telephone": "+" + WA_NUM, "slogan": TAGLINE,
-  "areaServed": "IN", "sameAs": [INSTAGRAM, FACEBOOK, THREADS, PINTEREST],
+  "areaServed": "IN", "sameAs": [INSTAGRAM, FACEBOOK, THREADS, PINTEREST, X_URL],
   "contactPoint": {"@type": "ContactPoint", "telephone": "+" + WA_NUM, "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Hindi", "Gujarati"]}
 }
 
