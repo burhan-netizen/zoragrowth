@@ -13,7 +13,7 @@ EMAIL = "burhan@zoragrowth.com"
 
 TAGLINE = "Get found. Get customers. Grow."
 
-V = "29"  # asset version for cache busting
+V = "30"  # asset version for cache busting
 
 # Limited time offer. Update OFFER_SPOTS by hand as spots fill up.
 OFFER_SPOTS = 20
@@ -108,12 +108,14 @@ INDUSTRIES = [
 ]
 
 INSTAGRAM = "https://www.instagram.com/zoragrowth/"
+FACEBOOK = "https://www.facebook.com/profile.php?id=61597292332205"
+FB_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5H16.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.4V21h3.1z"/></svg>'
 IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
 
 ORG = {
   "@type": "Organization", "@id": SITE + "/#org", "name": "Zora Growth", "url": SITE,
   "logo": SITE + "/icon-512.png", "image": SITE + "/og.jpg", "founder": {"@id": SITE + "/about#burhan"}, "foundingLocation": "Surat, Gujarat, India", "email": EMAIL, "telephone": "+" + WA_NUM, "slogan": TAGLINE,
-  "areaServed": "IN", "sameAs": [INSTAGRAM],
+  "areaServed": "IN", "sameAs": [INSTAGRAM, FACEBOOK],
   "contactPoint": {"@type": "ContactPoint", "telephone": "+" + WA_NUM, "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Hindi", "Gujarati"]}
 }
 
