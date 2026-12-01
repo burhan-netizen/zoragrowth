@@ -322,23 +322,33 @@ def home():
     gl = "".join(f'<div class="gitem" data-from="{a}" data-to="{b}"><i></i><span><b>{n}</b><small>{s}</small></span></div>' for n, s, a, b in gitems)
     gl += f'<div class="gitem gitem--you" data-from="3" data-to="0"><i>{slot(2)}</i><span><b>Your clinic</b><small><span class="stars">★★★★★</span> 4.8 · Open now</small></span><span class="tag">Website</span></div>'
     body = f'''
-<section class="hero hero--v" data-hero data-scene>
-  <div class="wrap hero__grid">
-    <div class="hero__txt">
-      {offer_chip()}
-      <h1 data-hero-split>Get f{slot(0)}und on Google. <span class="l2">Get more customers.</span> <span class="l3">₹999 a month.</span></h1>
-      <p class="lead" data-hero-fade>A website that brings calls, a Google Maps listing that ranks, SEO for Google and AI search, plus 4 blogs and 4 creatives every month. We build it free first. <b>You pay only if you love it.</b></p>
-      <div class="btns" data-hero-fade>{btn_claim()}<a class="btn btn--line btn--lg" href="#story">See how it works</a></div>
-      <div class="hero__meta" data-hero-fade><span>{check()}Free preview, no advance</span><span>{check()}No lock-in</span><span>{check()}Domain and hosting included</span></div>
-    </div>
-    <div class="hero__vid" data-hero-fade>
-      <button class="vhero" type="button" data-video="plan" data-title="What ₹999 gets you">
-        <video autoplay muted loop playsinline preload="auto" poster="/videos/plan.jpg" src="/videos/hero-loop.mp4"></video>
-        <span class="vhero__bar"><span class="vplay-ic">{ic("play")}</span><span><b>Watch: What ₹999 gets you</b><small>Tap to watch with sound · 49 sec</small></span></span>
-      </button>
-    </div>
+<section class="hero hero--c" data-hero data-scene>
+  <div class="wrap hero__center">
+    {offer_chip()}
+    <h1 data-hero-split>Get f{slot(0)}und on Google. <span class="l2">Get more customers.</span></h1>
+    <p class="lead" data-hero-fade>Website, Google Maps, SEO and AI search, plus 4 blogs and 4 creatives every month. All for <b>₹999 a month</b>. We build it free first, and you pay only if you love it.</p>
+    <div class="btns" data-hero-fade>{btn_claim()}<a class="btn btn--line btn--lg" href="#story">See how it works</a></div>
+    <div class="hero__meta" data-hero-fade><span>{check()}Free preview, no advance</span><span>{check()}No lock-in</span><span>{check()}Domain and hosting included</span></div>
   </div>
-  <span class="scroll-cue" aria-hidden="true"></span>
+  <div class="wrap"><div class="hstage" data-rotate='{ROT}' data-hero-fade>
+    <div class="obj browser3d hb">
+      <div class="bbar"><i></i><i></i><i></i><div class="burl">{ic("lock")}yourbusiness.in</div></div>
+      <div class="bsite">
+        <div class="bsite__nav"><b><i></i><em class="rot-nm">Smile Dental Clinic</em></b><span><span>Services</span><span>About</span><span>Reviews</span><span>Contact</span></span></div>
+        <div class="bcopy"><h4 class="rot-h">Gentle care for your whole family.</h4><p class="rot-p">Check-ups, braces and root canals. Book on WhatsApp in a minute.</p><div class="bbtns"><span>Call now</span><span class="g">WhatsApp</span></div></div>
+        <div class="bart rot-art">{ic("clinic")}</div>
+        <div class="bstats"><div><b>4.8 ★</b>Google rating</div><div><b>Open now</b>till 10 pm</div><div><b>1.2 km</b>from you</div></div>
+      </div>
+    </div>
+    <div class="hphone" aria-hidden="true"><div class="hphone__s">
+      <div class="gq">{ic("seo")}<span>best near me</span></div>
+      <div class="gmap"><span class="gmap__pin">{pin()}</span></div>
+      <div class="gres"><b class="rot-nm">Smile Dental Clinic</b><small><span class="stars">★★★★★</span> 4.8 · Open now</small><span class="gres__b"><em>Call</em><em>Website</em><em>Directions</em></span></div>
+      <div class="gres gres--dim"><b></b><small></small></div>
+    </div></div>
+    {fcard("phone", "Incoming call", "From Google · just now", "call-toast")}
+    {fcard("wa", "New WhatsApp enquiry", "Is a check-up slot free today?", "wa-toast late")}
+  </div></div>
 </section>
 
 <section class="section" id="story" data-scene><div class="wrap chapter">
@@ -377,15 +387,14 @@ def home():
     {ticks(["All the pages you need", "Domain in your name, hosting and SSL", "2 edits every month"], "")}
   </div>
   <div class="chapter__vis"><div class="vis-wrap">
-    <div class="obj browser3d" data-rotate='{ROT}'>
-      <div class="bbar"><i></i><i></i><i></i><div class="burl">{ic("lock")}yourbusiness.in</div></div>
-      <div class="bsite">
-        <div class="bsite__nav"><b><i></i><em class="rot-nm">Smile Dental Clinic</em></b><span><span>Services</span><span>About</span><span>Visit</span></span></div>
-        <div class="bcopy"><h4 class="rot-h">Gentle care for your whole family.</h4><p class="rot-p">Check-ups, braces and root canals. Book on WhatsApp in a minute.</p><div class="bbtns"><span>Call now</span><span class="g">WhatsApp</span>{slot(3)}</div></div>
-        <div class="bart rot-art">{ic("clinic")}</div>
-        <div class="bstats"><div><b>4.8 ★</b>Google rating</div><div><b>Open now</b>till 10 pm</div><div><b>1.2 km</b>from you</div></div>
-      </div>
-    </div>
+    <div class="mphone" data-rotate='{ROT}'><div class="mphone__s">
+      <div class="mp-nav"><i></i><b class="rot-nm">Smile Dental Clinic</b><span></span></div>
+      <div class="mp-art rot-art">{ic("clinic")}</div>
+      <h4 class="rot-h">Gentle care for your whole family.</h4>
+      <p class="rot-p">Check-ups, braces and root canals. Book on WhatsApp in a minute.</p>
+      <div class="mp-btns"><span>Call now</span><span class="g">WhatsApp</span>{slot(3)}</div>
+      <div class="mp-stats"><div><b>4.8 ★</b>Rating</div><div><b>Open</b>till 10 pm</div></div>
+    </div></div>
     {fcard("phone", "Incoming call", "From Google · just now", "call-toast")}
     {fcard("wa", "New WhatsApp enquiry", "Is a check-up slot free today?", "wa-toast late")}
   </div></div>

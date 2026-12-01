@@ -135,19 +135,19 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !vm.hidden) closeV(); });
   }
 
-  /* Rotating industry demo */
-  var rot = $("[data-rotate]");
-  if (rot) {
+  /* Rotating industry demo (every [data-rotate]) */
+  $$("[data-rotate]").forEach(function (rot) {
     try {
       var sets = JSON.parse(rot.getAttribute("data-rotate")), ri = 0;
-      var nm = $(".rot-nm", rot), hh = $(".rot-h", rot), pp = $(".rot-p", rot), art = $(".rot-art", rot);
-      var wq = rot.parentNode.querySelector(".wa-toast small");
-      [nm, hh, pp, art].forEach(function (el) { if (el) el.classList.add("rot-fade"); });
+      var nms = $$(".rot-nm", rot), hhs = $$(".rot-h", rot), pps = $$(".rot-p", rot), arts = $$(".rot-art", rot);
+      var wq = rot.querySelector(".wa-toast small") || rot.parentNode.querySelector(".wa-toast small");
+      nms.concat(hhs, pps, arts).forEach(function (el) { el.classList.add("rot-fade"); });
+      var svg = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d.i + "</svg>"; };
       var apply = function (d) {
         rot.style.setProperty("--rc", d.c); rot.style.setProperty("--rbg", d.bg); rot.style.setProperty("--rg", d.g);
-        nm.textContent = d.nm; hh.textContent = d.h; pp.textContent = d.p;
+        nms.forEach(function (el) { el.textContent = d.nm; }); hhs.forEach(function (el) { el.textContent = d.h; }); pps.forEach(function (el) { el.textContent = d.p; });
+        arts.forEach(function (el) { el.innerHTML = svg(d); });
         if (wq && d.q) wq.textContent = d.q;
-        art.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d.i + "</svg>";
       };
       apply(sets[0]);
       if (!reduce) setInterval(function () {
@@ -155,7 +155,7 @@
         setTimeout(function () { ri = (ri + 1) % sets.length; apply(sets[ri]); rot.classList.remove("rot-out"); }, 380);
       }, 3200);
     } catch (err) {}
-  }
+  });
 
   var loader = $(".loader");
   var prog = $(".progress");
