@@ -23,7 +23,7 @@ VIDS = {
  "plan": ("What ₹999 gets you", "49 sec", "Everything in the plan, in under a minute."),
  "website": ("Why your business needs a website", "53 sec", "How customers choose a business today, and where you lose them."),
  "maps": ("How Google Maps ranking works", "60 sec", "Relevance, distance and prominence, explained simply."),
- "mistakes": ("5 mistakes local businesses make online", "46 sec", "Small fixes that stop customers walking away."),
+ "mistakes": ("5 mistakes businesses make online", "46 sec", "Small fixes that stop customers walking away."),
 }
 def vthumb(k, cls="vthumb"):
     t, d, _ = VIDS[k]
@@ -76,7 +76,7 @@ def footer():
     return f'''<footer class="ftr">
   <div class="wrap">
     <div class="ftr__top">
-      <div>{logo()}<p class="ftr__tag">{TAGLINE} Website, Google, SEO, AI search and creatives for local businesses across India, for ₹999 a month.</p></div>
+      <div>{logo()}<p class="ftr__tag">{TAGLINE} Website, Google, SEO, AI search and creatives for businesses and professionals across India, for ₹999 a month.</p></div>
       <div><h4>Services</h4><ul>{svc}<li><a href="/pricing">Pricing</a></li></ul></div>
       <div><h4>Industries</h4><ul>{ind}</ul></div>
       <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/learn">Learn videos</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="tel:+{WA_NUM}">{PHONE_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
@@ -344,7 +344,7 @@ def home():
 <section class="section" id="story" data-scene><div class="wrap chapter">
   <div>
     <span class="chapter__n">01 · Google Maps</span>
-    <h2 class="d2" data-split>Show up when people nearby search.</h2>
+    <h2 class="d2" data-split>Show up when people search for what you do.</h2>
     <p class="lead" data-reveal>We set up and optimise your Google Business Profile, so you appear on the map with your photos, timings and reviews.</p>
     {ticks(["Profile created or fixed", "Right categories, photos and hours", "Linked to your new website"], "")}
   </div>
@@ -417,7 +417,7 @@ def home():
 '''
     ld = [faq_ld(faqs), {"@type": "Service", "name": "Website, Google Business Profile and SEO plan", "provider": {"@id": SITE + "/#org"}, "areaServed": "IN",
           "offers": [{"@type": "Offer", "name": "Monthly", "price": "999", "priceCurrency": "INR"}, {"@type": "Offer", "name": "Yearly", "price": "9999", "priceCurrency": "INR"}]}]
-    page("/", "Zora Growth | Website, Google and SEO for local businesses at ₹999/month", "Get found on Google and in AI search. Zora Growth builds your website, sets up your Google Business Profile, optimises for ChatGPT and Google AI answers, adds 4 SEO blogs and designs 4 marketing creatives every month. ₹999 a month, no lock-in, free preview.", body, ld=ld, tpin=True)
+    page("/", "Zora Growth | Website, Google and SEO for businesses and professionals at ₹999/month", "Get found on Google and in AI search. Zora Growth builds your website, sets up your Google Business Profile, optimises for ChatGPT and Google AI answers, adds 4 SEO blogs and designs 4 marketing creatives every month. ₹999 a month, no lock-in, free preview.", body, ld=ld, tpin=True)
 
 # ------------------------------------------------------------------ pricing
 def pricing():
@@ -441,11 +441,11 @@ def pricing():
     trs = "".join(f"<tr><td>{a}</td><td class='us'>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in rows)
     inc = [t for _, t, _ in INCLUDED] + ["Enquiry form and Google Maps on your site"]
     body = f'''
-{phero_c([("Home", "/"), ("Pricing", None)], "Pricing", "Website, Google and SEO for ₹999 a month.", "Everything a local business needs to get found and get enquiries, in one plan. Monthly with no lock-in, or ₹9,999 a year. See your website free before you pay a rupee.")}
+{phero_c([("Home", "/"), ("Pricing", None)], "Pricing", "Website, Google and SEO for ₹999 a month.", "Everything a business or professional needs to get found and get enquiries, in one plan. Monthly with no lock-in, or ₹9,999 a year. See your website free before you pay a rupee.")}
 <section class="section--s" style="padding-top:0"><div class="wrap">{plans(True)}<p class="note-s center mt-m">No GST added · Price locked while your plan is active · Free preview first</p></div></section>
 {video_block("plan", cls="paper")}
 <section class="section"><div class="wrap">
-  <div class="center"><span class="eyebrow">Compare</span><h2 class="d3 mt-s" data-split>Why local businesses pick Zora Growth</h2></div>
+  <div class="center"><span class="eyebrow">Compare</span><h2 class="d3 mt-s" data-split>Why businesses pick Zora Growth</h2></div>
   <div class="tablewrap" data-reveal><table class="compare"><thead><tr><th></th><th class="us">Zora Growth</th><th>Typical agency</th><th>Cheap one-off site</th></tr></thead><tbody>{trs}</tbody></table></div>
 </div></section>
 <section class="section paper"><div class="wrap">
@@ -470,7 +470,7 @@ def how():
      ("What about Google verification?", "Google sends verification to the owner, so we'll guide you through that one step. Everything else is on us."),
      ("How do edits work after launch?", "Send the change on WhatsApp. You get 2 text or image edits every month."),
     ]
-    need = [("form", "Your basics", "Business name, what you do, area, timings and phone number."), ("eye", "Logo and photos", "Your logo and a few photos of your shop, team or work. No logo? Your name in a clean font works."), ("pin", "Google access", "Help us with Google's verification, which only the owner can complete.")]
+    need = [("form", "Your basics", "Business name, what you do, area, timings and phone number."), ("eye", "Logo and photos", "Your logo and a few photos of your office, shop, team or work. No logo? Your name in a clean font works."), ("pin", "Google access", "Help us with Google's verification, which only the owner can complete.")]
     cards = "".join(f'<div class="card"><div class="card__ic">{ic(a)}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in need)
     body = f'''
 {phero([("Home", "/"), ("How it works", None)], "How it works", "From one WhatsApp message to a live website.", "Send us a message. We build your website and Google profile free. You pay only when you love it. No meetings, no tech talk.", "phone", ("wa", "Hi, I run a salon in Adajan", "Sent on WhatsApp"), ("eye", "Your preview is ready", "Have a look"))}
@@ -523,7 +523,7 @@ def services_index():
     cards = "".join(f'<a class="card" href="/services/{s}"><div class="card__ic">{ic(i)}</div><h3>{n}</h3><p>{SVC[s]["lead"]}</p><span class="link">Learn more <span>→</span></span></a>' for s, n, i in SERVICES)
     extras = "".join(f'<div class="card"><div class="card__ic">{ic(a)}</div><h3>{b}</h3><p>{c}</p></div>' for a, b, c in INCLUDED[4:])
     body = f'''
-{phero([("Home", "/"), ("Services", None)], "Services", "Website, Google Maps, SEO and AI search. One plan.", "Everything your local business needs to get found and get more enquiries, done for you every month for ₹999. Blogs and marketing creatives included.", "spark", ("web", "Website live", "yourbusiness.in"), ("pin", "On Google Maps", "Verified profile"))}
+{phero([("Home", "/"), ("Services", None)], "Services", "Website, Google Maps, SEO and AI search. One plan.", "Everything your business needs to get found and get more enquiries, done for you every month for ₹999. Blogs and marketing creatives included.", "spark", ("web", "Website live", "yourbusiness.in"), ("pin", "On Google Maps", "Verified profile"))}
 <section class="section paper"><div class="wrap"><span class="eyebrow">Core services</span><h2 class="d2 mt-s" data-split>The four things that get you found.</h2><div class="grid2" data-stagger>{cards}</div></div></section>
 <section class="section"><div class="wrap"><span class="eyebrow">Also included</span><h2 class="d3 mt-s" data-split>The boring stuff, handled.</h2><div class="grid4" data-stagger>{extras}</div></div></section>
 {final()}'''
@@ -538,7 +538,7 @@ def industry(slug, name, icn):
     pains = "".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in d["pains"])
     srch = "".join(f'<div>{ic("seo")}<span>{q}</span></div>' for q in d["searches"])
     others = "".join(ind_card(*x) for x in [x for x in INDUSTRIES if x[0] != slug][:3])
-    faqs = [(f"Do you work with {name.lower()} outside Surat?", "Yes. We work with local businesses across India, all over WhatsApp."), ("What does it cost?", "₹999 a month plus a ₹1,499 one-time setup, or ₹9,999 a year with setup waived. No GST added."), ("Can I see a preview first?", "Yes. We build a free preview of your website before you pay anything.")]
+    faqs = [(f"Do you work with {name.lower()} outside Surat?", "Yes. We work with businesses and professionals across India, all over WhatsApp."), ("What does it cost?", "₹999 a month plus a ₹1,499 one-time setup, or ₹9,999 a year with setup waived. No GST added."), ("Can I see a preview first?", "Yes. We build a free preview of your website before you pay anything.")]
     body = f'''
 {phero([("Home", "/"), ("Industries", "/industries"), (name, None)], f"For {name.lower()}", d["h1"], d["lead"], icn, ("phone", "New enquiry", "From Google, just now"), ("star", "★★★★★ review", "\"Very professional\""))}
 <section class="section paper"><div class="wrap">
@@ -561,11 +561,11 @@ def industry(slug, name, icn):
 def industries_index():
     grid = "".join(ind_card(*x) for x in INDUSTRIES)
     body = f'''
-{phero([("Home", "/"), ("Industries", None)], "Industries", "Websites and Google ranking for local businesses.", "Clinics, salons, restaurants, shops, gyms, coaching classes and CA firms. If customers search for you nearby, we make sure they find you first.", "bag", ("pin", "Found nearby", "\"open now near me\""), ("phone", "New call", "From Google Maps"))}
+{phero([("Home", "/"), ("Industries", None)], "Industries", "Websites and Google ranking for businesses and professionals.", "Doctors, builders, real estate agents, CAs, consultants and manufacturers, as well as salons, restaurants, shops, gyms and coaching classes. If people search for what you do, we make sure they find you first.", "bag", ("pin", "Found nearby", "\"open now near me\""), ("phone", "New call", "From Google Maps"))}
 <section class="section paper"><div class="wrap"><span class="eyebrow">Pick your business</span><h2 class="d2 mt-s" data-split>Who we help.</h2><div class="grid3" data-stagger>{grid}</div>
-<p class="lead mt-l" data-reveal>Opticians, tailors, pet shops, CA firms, interior designers and more fit too. <a class="link" href="{wa("Hi Zora Growth, I run a different kind of business. Can you help?")}" target="_blank" rel="noopener">Ask us on WhatsApp <span>→</span></a></p></div></section>
+<p class="lead mt-l" data-reveal>Lawyers, architects, interior designers, opticians, hotels, schools and more fit too. <a class="link" href="{wa("Hi Zora Growth, I run a different kind of business. Can you help?")}" target="_blank" rel="noopener">Ask us on WhatsApp <span>→</span></a></p></div></section>
 {final()}'''
-    page("/industries", "Industries we serve | Clinics, salons, shops, restaurants, gyms, coaching | Zora Growth", "Websites, Google Business Profile and SEO for clinics, salons, restaurants, shops, gyms and coaching classes across India. ₹999 a month.", body)
+    page("/industries", "Industries we serve | Doctors, builders, real estate, CAs, consultants, manufacturers | Zora Growth", "Websites, Google Business Profile and SEO for clinics, salons, restaurants, shops, gyms and coaching classes across India. ₹999 a month.", body)
 
 # ------------------------------------------------------------------ about
 
@@ -578,8 +578,8 @@ FOUNDER_CH = [
      "Rules, reports and micromanagement were keeping me small. So I walked away from a steady salary to build something of my own. Just a laptop, a few clients and a lot of belief."),
     ("The turning point", "The client who changed everything", "striped", "Still smiling about it",
      "One of my first clients couldn't afford an agency. I built his website within his budget, then kept going well past what he asked for. He told me, \"You took all my worries away.\" He has been sending people my way ever since."),
-    ("Today", "Why Zora Growth exists", "lanterns", "Small shops, big hearts",
-     "That one website showed me the gap. Lakhs of local businesses need a proper website, a Google listing and SEO, but agencies quote lakhs to do it. So I built one simple plan. ₹999 a month, done properly, every single month."),
+    ("Today", "Why Zora Growth exists", "lanterns", "Craft, colour, customers",
+     "That one website showed me the gap. Doctors, builders, consultants, manufacturers and shop owners all need a proper website, a Google listing and SEO, but agencies quote lakhs to do it. So I built one simple plan. ₹999 a month, done properly, every single month."),
 ]
 FOUNDER_OFF = [("arch", "Exploring"), ("shack", "Beach shack lunches"), ("tiger", "Saying hello"), ("swing", "Night markets"), ("beach", "Sunset walks")]
 
@@ -598,8 +598,8 @@ def founder():
   </div>
   <div class="fs-intro__tx">
     <span class="eyebrow">Meet the founder</span>
-    <h2 class="d2 fs-h mt-s" data-split>Hi, I'm Burhan. I spent 8 years helping banks sell. Now I help local businesses get found.</h2>
-    <p class="lead mt-s" data-reveal>This is the short story of how a sales guy from Surat ended up building websites for the shop next door, and why I made it ₹999 a month.</p>
+    <h2 class="d2 fs-h mt-s" data-split>Hi, I'm Burhan. I spent 8 years helping banks sell. Now I help businesses and professionals get found.</h2>
+    <p class="lead mt-s" data-reveal>This is the short story of how a sales guy from Surat ended up building websites for doctors, builders, CAs and business owners, and why I made it ₹999 a month.</p>
     <p class="fs-sign" data-reveal>Burhan Kapasi <small>Founder, Zora Growth</small></p>
   </div>
 </div></section>
@@ -610,21 +610,21 @@ def founder():
 <section class="section fs-off"><div class="wrap">
   <span class="eyebrow">Off the clock</span>
   <h2 class="d2 mt-s" data-split>Curious about people, places and food.</h2>
-  <p class="lead mt-s" data-reveal>When I'm not building, I'm travelling, eating my way through new cuisines, cooking for friends or deep in a Netflix series. Wherever I go, I end up watching how small shops win their customers. It shapes everything we build.</p>
+  <p class="lead mt-s" data-reveal>When I'm not building, I'm travelling, eating my way through new cuisines, cooking for friends or deep in a Netflix series. Wherever I go, I end up watching how businesses win their customers. It shapes everything we build.</p>
 </div>
 <div class="fs-off__row" data-stagger>{off}</div>
 <div class="wrap"><blockquote class="fs-quote" data-reveal>"Every business deserves to be found. Not just the ones with big budgets."<cite>Burhan Kapasi</cite></blockquote></div>
 </section>'''
 
 def about():
-    vals = [("Clear", "Simple English, no jargon. You always know what you pay for and what you get."), ("Confident", "We know what works for local businesses online, and we do it properly."), ("Warm", "We're on WhatsApp, the way you already talk to customers and suppliers."), ("Practical", "Only what brings customers. No fancy extras you'll never use.")]
+    vals = [("Clear", "Simple English, no jargon. You always know what you pay for and what you get."), ("Confident", "We know what works online for businesses and professionals, and we do it properly."), ("Warm", "We're on WhatsApp, the way you already talk to customers and suppliers."), ("Practical", "Only what brings customers. No fancy extras you'll never use.")]
     cards = "".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in vals)
     body = f'''
-{phero([("Home", "/"), ("About", None)], "About Zora Growth", "Big-brand presence. Local-business price.", "Zora Growth exists so every local business in India can look as good online as the big chains, without the big bills.", "spark", ("pin", "Built in Surat", "For businesses across India"), ("users", "Local first", "Shops, clinics, salons, gyms"))}
+{phero([("Home", "/"), ("About", None)], "About Zora Growth", "A big brand presence, without the big brand bill.", "Zora Growth exists so every business and professional in India can look as good online as the biggest names in their field, at a price that makes sense.", "spark", ("pin", "Built in Surat", "For clients across India"), ("users", "Businesses and professionals", "Doctors, builders, CAs, manufacturers"))}
 {founder()}
 <section class="section"><div class="wrap"><span class="eyebrow">How we work</span><h2 class="d2 mt-s" data-split>What you can expect.</h2><div class="grid4" data-stagger>{cards}</div></div></section>
 {final(title="You see it before you pay. Always.", sub="And we'll never promise you a Google ranking. We promise good work, done properly, every month.")}'''
-    page("/about", "About | Zora Growth", "Zora Growth gives local businesses in India a big-brand online presence: website, Google and SEO for ₹999 a month.", body, active="about")
+    page("/about", "About | Zora Growth", "Zora Growth gives businesses and professionals in India a big brand online presence: website, Google and SEO for ₹999 a month.", body, active="about")
 
 # ------------------------------------------------------------------ contact
 def contact():
@@ -650,11 +650,11 @@ def cover(i, cls=""):
 def guides():
     cards = "".join(f'<a class="guide" href="/guides/{g["slug"]}">{cover(i)}<div class="guide__c"><div class="meta"><b>{g["cat"]}</b><span>{g["mins"]} min read</span></div><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="link" style="margin-top:auto">Read guide <span>→</span></span></div></a>' for i, g in enumerate(GUIDES))
     body = f'''
-{phero_c([("Home", "/"), ("Guides", None)], "Guides", "Free guides to get more customers online.", "Practical, no-jargon advice for Indian local business owners on Google Maps, websites, SEO and AI search.")}
+{phero_c([("Home", "/"), ("Guides", None)], "Guides", "Free guides to get more customers online.", "Practical, no-jargon advice for Indian business owners and professionals on Google Maps, websites, SEO and AI search.")}
 <section class="section--s" style="padding-top:0"><div class="wrap"><div class="grid3" style="margin-top:0" data-stagger>{cards}</div></div></section>
 {video_block("mistakes", cls="paper")}
 {final()}'''
-    page("/guides", "Guides for local businesses | Google Maps, websites and SEO | Zora Growth", "Free, simple guides for Indian local business owners on Google Maps, websites, SEO and getting more customers online.", body, active="guides")
+    page("/guides", "Guides for businesses and professionals | Google Maps, websites and SEO | Zora Growth", "Free, simple guides for Indian business owners and professionals on Google Maps, websites, SEO and getting more customers online.", body, active="guides")
     for i, g in enumerate(GUIDES):
         others = "".join(f'<a class="guide" href="/guides/{o["slug"]}">{cover(j)}<div class="guide__c"><div class="meta"><b>{o["cat"]}</b><span>{o["mins"]} min read</span></div><h3>{o["title"]}</h3></div></a>' for j, o in enumerate(GUIDES) if o is not g)
         body = f'''<div class="progress" aria-hidden="true"></div>
@@ -677,7 +677,7 @@ def learn():
 <section class="section--s" style="padding-top:0"><div class="wrap learn">{items}</div></section>
 {final()}"""
     ld = [{"@type": "VideoObject", "name": t, "description": sub, "thumbnailUrl": f"{SITE}/videos/{k}.jpg", "contentUrl": f"{SITE}/videos/{k}-16x9.mp4", "uploadDate": "2026-11-30", "inLanguage": "hi-Latn"} for k, (t, d, sub) in VIDS.items()]
-    page("/learn", "Learn | Short videos on websites, Google Maps and SEO | Zora Growth", "Short Hinglish videos for local business owners: why you need a website, how Google Maps ranking works, common mistakes, and what ₹999 gets you.", body, active="learn", ld=ld)
+    page("/learn", "Learn | Short videos on websites, Google Maps and SEO | Zora Growth", "Short Hinglish videos for business owners and professionals: why you need a website, how Google Maps ranking works, common mistakes, and what ₹999 gets you.", body, active="learn", ld=ld)
 
 # ------------------------------------------------------------------ legal
 def legal(path, title, h1, updated, content, desc):

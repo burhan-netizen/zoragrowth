@@ -274,7 +274,7 @@
   if (hero) {
     var words = $$("[data-hero-split]", hero).reduce(function (acc, el) { return acc.concat(split(el)); }, []);
     intro.from(words, { yPercent: 110, duration: 1.2, stagger: 0.05, ease: "power4.out", onComplete: function () { words.forEach(function (w) { w.parentNode.classList.add("done"); }); } }, 0)
-      .from($$("[data-hero-fade]", hero), { y: 20, opacity: 0, duration: 1, stagger: 0.08 }, 0.5);
+      .from($$("[data-hero-fade]", hero), { y: 20, opacity: 0, duration: 1, stagger: 0.08, clearProps: "transform,opacity" }, 0.5);
     if (window.__startPin) intro.add(window.__startPin, 0.45);
     $$(".scene", hero).forEach(function (sc) { intro.from(sc, { y: 40, opacity: 0, duration: 1.4 }, 0.3); });
   } else if (window.__startPin) intro.add(window.__startPin, 0);

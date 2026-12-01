@@ -13,7 +13,7 @@ EMAIL = "burhan@zoragrowth.com"
 
 TAGLINE = "Get found. Get customers. Grow."
 
-V = "18"  # asset version for cache busting
+V = "19"  # asset version for cache busting
 
 # Limited time offer. Update OFFER_SPOTS by hand as spots fill up.
 OFFER_SPOTS = 20
@@ -21,7 +21,7 @@ OFFER_SPOTS = 20
 SHEET_URL = ""
 
 # (label, short name used in the next question, icon)
-CLAIM_TYPES = [("Clinic or hospital", "clinic", "clinic"), ("Dental clinic", "dental clinic", "tooth"), ("Salon, spa or beauty", "salon", "scissors"), ("Restaurant, cafe or sweet shop", "restaurant", "food"), ("Retail shop or showroom", "shop", "bag"), ("Gym or fitness studio", "gym", "dumbbell"), ("Coaching or tuition classes", "classes", "book"), ("CA, lawyer or consultant", "practice", "calc"), ("Real estate", "real estate business", "home"), ("Manufacturer or trader", "business", "factory"), ("Something else", "business", "spark")]
+CLAIM_TYPES = [("Clinic or hospital", "clinic", "clinic"), ("Dental clinic", "dental clinic", "tooth"), ("Salon, spa or beauty", "salon", "scissors"), ("Restaurant, cafe or sweet shop", "restaurant", "food"), ("Retail shop or showroom", "shop", "bag"), ("Gym or fitness studio", "gym", "dumbbell"), ("Coaching or tuition classes", "classes", "book"), ("CA, lawyer or consultant", "practice", "calc"), ("Builder or developer", "building business", "building"), ("Real estate agent", "real estate business", "home"), ("Manufacturer or exporter", "business", "factory"), ("Something else", "business", "spark")]
 CLAIM_GOALS = [("More walk-in customers", "users"), ("More calls and WhatsApp enquiries", "phone"), ("Show up on Google Maps", "pin"), ("A new or better website", "web"), ("Look more professional online", "star"), ("Social media creatives", "image")]
 CLAIM_SITE = [("No website yet", "plus"), ("Yes, but it needs work", "edit"), ("Yes, and it works fine", "check")]
 CLAIM_WHEN = [("This week", "clock"), ("This month", "cal"), ("Just exploring", "eye")]
@@ -62,6 +62,7 @@ I = {
  "users": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
  "lock": '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
  "tooth": '<path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.5 4.5 2 7.5.4 2.6 1 6 2.6 6 1.4 0 1.6-4.5 2.4-6.5.3-.8 1.7-.8 2 0 .8 2 1 6.5 2.4 6.5 1.6 0 2.2-3.4 2.6-6 .5-3 2-4.5 2-7.5C21 5 19.5 3 17 3c-2 0-3 1-5 1S9 3 7 3z"/>',
+ "building": '<path d="M4 21V8l6-4v17M10 21h10V10l-6-2M14 12h2M14 16h2M6.5 11h1M6.5 15h1"/>',
  "home": '<path d="M3 11l9-7 9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
  "factory": '<path d="M3 21V10l6 4V10l6 4V5h4l2 16zM3 21h18M7 17h2M12 17h2"/>',
  "cal": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/>',
@@ -94,7 +95,11 @@ SERVICES = [
 ]
 
 INDUSTRIES = [
- ("clinics", "Clinics and doctors", "clinic"),
+ ("clinics", "Doctors and clinics", "clinic"),
+ ("builders", "Builders and developers", "building"),
+ ("real-estate", "Real estate agents", "home"),
+ ("professionals", "CAs and consultants", "calc"),
+ ("manufacturers", "Manufacturers and exporters", "factory"),
  ("salons", "Salons and parlours", "scissors"),
  ("restaurants", "Restaurants and sweet shops", "food"),
  ("shops", "Shops and showrooms", "bag"),
@@ -137,7 +142,7 @@ SVC = {
    ticks=["Custom design in your brand colours", "All the pages you need", "Mobile-first and fast loading", "Call, WhatsApp and enquiry buttons on every page", "Google Maps and directions", "Domain in your name, hosting and SSL included", "We write the text for you"],
    cards=[("phone", "Built to make the phone ring", "Big tap-to-call and WhatsApp buttons, clear prices and timings. Visitors know exactly what to do."), ("spark", "Looks like a big brand", "Clean, modern design that makes customers trust you before they even walk in."), ("chart", "Ready for Google", "Proper titles, structure and speed from day one, so search engines understand your business.")],
    faqs=[("How many pages do I get?", "All the pages you need for your business: home, services, about, gallery, contact and more."), ("Can I see the design before paying?", "Yes. We build a free preview first."), ("Can I change things later?", "Yes, you get 2 text or image edits every month.")],
-   title="Custom website design for local businesses", desc="A custom, mobile-first business website with call and WhatsApp buttons, domain, hosting and SSL. Part of the ₹999 a month Zora Growth plan."),
+   title="Custom website design for businesses and professionals", desc="A custom, mobile-first business website with call and WhatsApp buttons, domain, hosting and SSL. Part of the ₹999 a month Zora Growth plan."),
  "google-business-profile": dict(h1="Show up on Google Maps when people search nearby.", lead="Your Google Business Profile is often the first thing customers see. We set it up properly and make it work for you.",
    badge=("Google Maps ready", "Photos, hours, services and more"),
    ticks=["Profile created or claimed", "Right categories and services", "Photos, timings and description added", "Linked to your new website", "Review link you can share with customers", "Kept accurate when things change"],
@@ -149,20 +154,36 @@ SVC = {
    ticks=["Page titles and descriptions written for local searches", "Fast loading and mobile-friendly", "Sitemap submitted, pages indexed, Search Console set up", "Local keywords for your area and services", "GEO: clear business facts that ChatGPT, Gemini and Perplexity can read, trust and cite", "AEO: short question-and-answer sections for answer boxes and voice search", "AIO: pages structured to be picked up in Google AI Overviews", "Structured data (schema) so search engines and AI understand your business"],
    cards=[("seo", "Found for the right searches", "We target what your customers actually type, like your service plus your area."), ("spark", "Ready for AI answers", "When someone asks ChatGPT or Google AI for the best option nearby, your business has the clear facts and answers those tools look for."), ("blog", "Fresh every month", "Your 4 monthly blogs answer real customer questions, the kind of content Google and AI tools like to show.")],
    faqs=[("What are GEO, AEO and AIO?", "GEO (generative engine optimisation) helps AI tools like ChatGPT and Gemini understand and mention your business. AEO (answer engine optimisation) helps you appear in answer boxes and voice search. AIO (AI Overviews optimisation) helps your pages get picked up in Google's AI summaries. All three are included."), ("How long does SEO take?", "SEO builds over months, not days. Fresh content each month helps it keep building."), ("Do you guarantee rankings or AI mentions?", "No. Anyone who guarantees rankings or ChatGPT mentions is guessing. We follow good practice for Google and AI search and keep your site active."), ("Do I need to do anything?", "No. Just tell us if your services or prices change.")],
-   title="Local SEO and AI search (GEO, AEO, AIO) for small businesses", desc="Local SEO plus GEO, AEO and AIO so your business shows up on Google, in ChatGPT and Gemini answers, Google AI Overviews and voice search. Part of the Zora Growth ₹999 plan."),
+   title="SEO, local SEO and AI search (GEO, AEO, AIO) for businesses and professionals", desc="Local SEO plus GEO, AEO and AIO so your business shows up on Google, in ChatGPT and Gemini answers, Google AI Overviews and voice search. Part of the Zora Growth ₹999 plan."),
  "blogs": dict(h1="4 SEO blogs a month, written and posted for you.", lead="Helpful articles on the questions your customers search for. More pages, more chances to be found.",
    badge=("4 posts every month", "Topics picked for your customers"),
    ticks=["4 new articles every month", "Topics based on what your customers search", "You can suggest topics anytime", "Written in simple, clear English", "Posted automatically on your site", "Linked to your services and contact"],
    cards=[("blog", "Answers your customers want", "Like \"How often should I get a dental check-up?\" for a clinic, or \"Best time to book a bridal package\" for a salon."), ("chart", "More ways to be found", "Every article is a new page Google can show for a new search."), ("users", "Builds trust", "Shows customers you know your work before they ever call.")],
    faqs=[("Who chooses the topics?", "We do, based on what your customers search. You can suggest topics anytime."), ("Can I edit a blog after it's posted?", "Yes. A change to a published post counts as one of your monthly edits."), ("Do unused blogs carry over?", "Blogs are posted on schedule every month, so there's nothing to carry over.")],
-   title="SEO blog writing for local businesses, 4 posts a month", desc="Four SEO blog posts written and published on your website every month, on topics your customers search. Included in the Zora Growth ₹999 plan."),
+   title="SEO blog writing for businesses and professionals, 4 posts a month", desc="Four SEO blog posts written and published on your website every month, on topics your customers search. Included in the Zora Growth ₹999 plan."),
 }
 
 IND = {
- "clinics": dict(short="Patients search for doctors near them. Be the one they trust.", h1="More patients for your clinic, from Google.", lead="When someone needs a doctor or dentist, they search on their phone and pick the clinic that looks trusted. Let that be you.",
+ "clinics": dict(short="Patients search for doctors before they visit. Be the one they trust.", h1="More patients for your practice, from Google.", lead="When someone needs a doctor or dentist, they search on their phone and pick the clinic that looks trusted. Let that be you.",
    searches=["dentist near me", "skin clinic in [your area]", "child specialist open now", "physiotherapy near me"],
    pains=[("No timings online", "Patients don't know when you're open, so they call someone else."), ("No trust signals", "Without photos, doctor profiles and reviews, new patients hesitate."), ("Calls go to big chains", "Hospital chains show up everywhere. A good site and listing level the field.")],
    ticks=["Doctor profiles and qualifications", "Treatments and services pages", "Clinic timings and holidays", "Appointment requests by call or WhatsApp", "Directions and parking info", "Health blogs that answer patient questions"]),
+ "builders": dict(short="Buyers research projects for months. Make yours the one they trust.", h1="More site visits and bookings for your projects.", lead="Home buyers and investors compare builders online long before they call. Show your projects, approvals and track record so they choose you.",
+   searches=["new projects in [your city]", "2 BHK flats near me", "best builders in [your city]", "RERA approved projects"],
+   pains=[("Projects only on brochures", "Buyers want floor plans, amenities and progress photos online, not a PDF on WhatsApp."), ("Lost to portals", "Property portals sell your leads to others too. Your own site keeps enquiries yours."), ("Trust is everything", "Past projects, RERA details and happy owners decide who gets the booking.")],
+   ticks=["Project pages with floor plans and amenities", "Completed and ongoing projects", "RERA and approval details", "Site visit booking on WhatsApp", "Location, map and nearby landmarks", "Blogs on buying, loans and locations"]),
+ "real-estate": dict(short="Show your listings and expertise. Get calls from serious buyers.", h1="More serious buyers and sellers for your real estate business.", lead="People search for agents who know their area. Show your listings, your experience and the deals you have closed, and make the first call easy.",
+   searches=["real estate agent in [your area]", "flats for sale near me", "commercial property for rent", "property dealer near me"],
+   pains=[("Listings scattered everywhere", "Portals, WhatsApp groups, Instagram. One site brings all your listings together."), ("Looking like every other agent", "A professional site sets you apart from agents with only a visiting card."), ("Leads shared with rivals", "Portal leads go to many agents. Your site's leads come only to you.")],
+   ticks=["Property listings with photos", "Buy, sell and rent enquiry forms", "Areas you specialise in", "Enquiry on call or WhatsApp", "Deals closed and client reviews", "Blogs on prices, areas and paperwork"]),
+ "professionals": dict(short="Clients pick advisors they trust. Look like the expert you are.", h1="More clients for your CA, legal or consulting practice.", lead="Before anyone trusts you with their money, taxes or business, they look you up. A professional website and Google profile make that first impression count.",
+   searches=["CA near me", "GST registration consultant", "income tax filing in [your city]", "business consultant for startups"],
+   pains=[("Referrals only", "Word of mouth is great, but new clients also search online and find someone else."), ("No proof of expertise", "Services, credentials and helpful articles show clients you know your field."), ("Same questions every day", "Clear service pages and FAQs answer the basics before the first call.")],
+   ticks=["Services pages for each practice area", "Partner and team profiles", "Credentials and memberships", "Consultation request on call or WhatsApp", "Client reviews", "Blogs on tax, compliance and deadlines"]),
+ "manufacturers": dict(short="Buyers and distributors search before they call. Be the supplier they find.", h1="More enquiries from buyers, dealers and exporters.", lead="Purchase managers, distributors and overseas buyers search online for suppliers. Show your products, capacity and certifications so they contact you first.",
+   searches=["[your product] manufacturer in India", "[your product] supplier in [your city]", "bulk [your product] exporter", "OEM manufacturer near me"],
+   pains=[("Catalogue stuck in PDFs", "Buyers want to browse products and specs online, not wait for a PDF."), ("Invisible to new buyers", "Without a website, you rely on the same old contacts and trade fairs."), ("Looking small", "A professional site shows your plant, capacity and quality, and wins bigger orders.")],
+   ticks=["Product catalogue with specifications", "Plant, machinery and capacity", "Certifications and quality process", "Bulk and export enquiry on WhatsApp", "Industries and countries you supply", "Blogs that answer buyer questions"]),
  "salons": dict(short="Show your work, your prices and get booked on WhatsApp.", h1="Fill your salon chairs with customers from Google.", lead="People choose salons by photos, reviews and prices. Show your best work and make booking a single tap.",
    searches=["salon near me", "bridal makeup in [your area]", "hair spa price", "unisex salon open now"],
    pains=[("Work hidden on Instagram", "Not everyone finds your Instagram. A website shows your work to everyone who searches."), ("Price questions all day", "A clear services and price page saves you hours on the phone."), ("Losing bridal bookings", "Brides compare carefully. A proper site makes you look premium.")],
