@@ -568,18 +568,60 @@ def industries_index():
     page("/industries", "Industries we serve | Clinics, salons, shops, restaurants, gyms, coaching | Zora Growth", "Websites, Google Business Profile and SEO for clinics, salons, restaurants, shops, gyms and coaching classes across India. ₹999 a month.", body)
 
 # ------------------------------------------------------------------ about
+
+FOUNDER_CH = [
+    ("2018 to 2026", "The bank years", "saigon", "Saigon, Vietnam",
+     "I started as a Sales Manager at IDFC FIRST Bank in Surat, then moved through fintech and insurance at Drip Capital, Credlix and Bandhan Life. Eight years of sitting across the table from business owners taught me one thing. Good businesses rarely lose because of their work. They lose because nobody can find them."),
+    ("2024", "Day job by day. Websites by night.", "horns", "After-hours me",
+     "For two years I designed websites after office hours. Laptop open at midnight, coffee going cold, and somehow it never felt like work. It was the part of my week I looked forward to most."),
+    ("2026", "The leap", "mountains", "Room to breathe",
+     "Rules, reports and micromanagement were keeping me small. So I walked away from a steady salary to build something of my own. Just a laptop, a few clients and a lot of belief."),
+    ("The turning point", "The client who changed everything", "striped", "Still smiling about it",
+     "One of my first clients couldn't afford an agency. I built his website within his budget, then kept going well past what he asked for. He told me, \"You took all my worries away.\" He has been sending people my way ever since."),
+    ("Today", "Why Zora Growth exists", "lanterns", "Small shops, big hearts",
+     "That one website showed me the gap. Lakhs of local businesses need a proper website, a Google listing and SEO, but agencies quote lakhs to do it. So I built one simple plan. ₹999 a month, done properly, every single month."),
+]
+FOUNDER_OFF = [("arch", "Exploring"), ("shack", "Beach shack lunches"), ("tiger", "Saying hello"), ("swing", "Night markets"), ("beach", "Sunset walks")]
+
+def founder():
+    img = lambda k, alt, cls="": f'<img class="{cls}" src="/assets/founder/{k}.webp?v={V}" alt="{alt}" loading="lazy" decoding="async">'
+    chs = "".join(f'''<article class="fs-ch{' fs-ch--r' if i % 2 else ''}" data-reveal>
+    <figure class="fs-ph">{img(k, f"Burhan Kapasi, {cap}")}<figcaption>{cap}</figcaption></figure>
+    <div class="fs-tx"><span class="fs-yr">{yr}</span><h3>{t}</h3><p>{d}</p></div>
+  </article>''' for i, (yr, t, k, cap, d) in enumerate(FOUNDER_CH))
+    off = "".join(f'<figure class="fs-off__i">{img(k, f"Burhan Kapasi, {c}")}<figcaption>{c}</figcaption></figure>' for k, c in FOUNDER_OFF)
+    return f'''<section class="section fs-intro"><div class="wrap fs-intro__in">
+  <div class="fs-portrait" data-reveal>
+    {img("portrait", "Burhan Kapasi, founder of Zora Growth", "fs-portrait__img")}
+    <span class="fs-chip fs-chip--a">{ic("chart")}<span><b>8 years</b> in banking and fintech</span></span>
+    <span class="fs-chip fs-chip--b">{pin()}<span><b>Surat</b>, India</span></span>
+  </div>
+  <div class="fs-intro__tx">
+    <span class="eyebrow">Meet the founder</span>
+    <h2 class="d2 fs-h mt-s" data-split>Hi, I'm Burhan. I spent 8 years helping banks sell. Now I help local businesses get found.</h2>
+    <p class="lead mt-s" data-reveal>This is the short story of how a sales guy from Surat ended up building websites for the shop next door, and why I made it ₹999 a month.</p>
+    <p class="fs-sign" data-reveal>Burhan Kapasi <small>Founder, Zora Growth</small></p>
+  </div>
+</div></section>
+<section class="section paper fs-story"><div class="wrap">
+  <div class="fs-line" aria-hidden="true"><i></i></div>
+  {chs}
+</div></section>
+<section class="section fs-off"><div class="wrap">
+  <span class="eyebrow">Off the clock</span>
+  <h2 class="d2 mt-s" data-split>Curious about people, places and food.</h2>
+  <p class="lead mt-s" data-reveal>When I'm not building, I'm travelling, eating my way through new cuisines, cooking for friends or deep in a Netflix series. Wherever I go, I end up watching how small shops win their customers. It shapes everything we build.</p>
+</div>
+<div class="fs-off__row" data-stagger>{off}</div>
+<div class="wrap"><blockquote class="fs-quote" data-reveal>"Every business deserves to be found. Not just the ones with big budgets."<cite>Burhan Kapasi</cite></blockquote></div>
+</section>'''
+
 def about():
     vals = [("Clear", "Simple English, no jargon. You always know what you pay for and what you get."), ("Confident", "We know what works for local businesses online, and we do it properly."), ("Warm", "We're on WhatsApp, the way you already talk to customers and suppliers."), ("Practical", "Only what brings customers. No fancy extras you'll never use.")]
     cards = "".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in vals)
     body = f'''
 {phero([("Home", "/"), ("About", None)], "About Zora Growth", "Big-brand presence. Local-business price.", "Zora Growth exists so every local business in India can look as good online as the big chains, without the big bills.", "spark", ("pin", "Built in Surat", "For businesses across India"), ("users", "Local first", "Shops, clinics, salons, gyms"))}
-<section class="section paper"><div class="wrap split">
-  <div><span class="eyebrow">Why we started</span><h2 class="d2 mt-s" data-split>Great businesses were losing to ones with better websites.</h2></div>
-  <div data-reveal>
-    <p class="lead">A salon with the best stylists in town. A dentist with gentle hands. A tailor with perfect fittings. All invisible online, while others with a decent website took the calls.</p>
-    <p class="lead mt-s">Agencies charge too much upfront. Cheap freelancers build a site and vanish. So we built one simple plan that covers everything and keeps working every month.</p>
-  </div>
-</div></section>
+{founder()}
 <section class="section"><div class="wrap"><span class="eyebrow">How we work</span><h2 class="d2 mt-s" data-split>What you can expect.</h2><div class="grid4" data-stagger>{cards}</div></div></section>
 {final(title="You see it before you pay. Always.", sub="And we'll never promise you a Google ranking. We promise good work, done properly, every month.")}'''
     page("/about", "About | Zora Growth", "Zora Growth gives local businesses in India a big-brand online presence: website, Google and SEO for ₹999 a month.", body, active="about")

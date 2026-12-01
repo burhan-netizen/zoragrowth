@@ -97,6 +97,8 @@
     });
   });
 
+  var fsl0 = $(".fs-line"); if (fsl0) fsl0.style.setProperty("--fs-p", 1);
+
   /* Bento spotlight */
   $$(".bx").forEach(function (b) { b.addEventListener("pointermove", function (e) { var r = b.getBoundingClientRect(); b.style.setProperty("--mx", (e.clientX - r.left) + "px"); b.style.setProperty("--my", (e.clientY - r.top) + "px"); }); });
 
@@ -165,6 +167,11 @@
   gsap.registerPlugin(ST);
   gsap.defaults({ ease: "power3.out", duration: 1 });
   var mm = gsap.matchMedia();
+  var fsl = $(".fs-line");
+  if (fsl && !doc.classList.contains("no-motion")) {
+    fsl.style.setProperty("--fs-p", 0);
+    ST.create({ trigger: ".fs-story", start: "top 70%", end: "bottom 70%", onUpdate: function (st) { fsl.style.setProperty("--fs-p", st.progress.toFixed(3)); } });
+  }
 
   if (typeof window.Lenis !== "undefined" && window.matchMedia("(pointer: fine)").matches) {
     var lenis = new window.Lenis({ lerp: 0.09 });
