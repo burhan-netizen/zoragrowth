@@ -77,6 +77,7 @@ def footer():
   <div class="wrap">
     <div class="ftr__top">
       <div class="ftr__brand">{logo()}<p class="ftr__tag">{TAGLINE} Website, Google, SEO, AI search and creatives for businesses and professionals across India, for ₹999 a month.</p>
+        <a class="ftr__ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="Zora Growth on Instagram">{IG_SVG}<span>@zoragrowth</span></a>
         <div class="ftr__m">{btn_claim()}<div class="ftr__ct"><a href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}<span>WhatsApp</span></a><a href="tel:+{WA_NUM}" aria-label="Call">{ic("phone")}<span>Call</span></a><a href="mailto:{EMAIL}" aria-label="Email">{ic("mail")}<span>Email</span></a></div></div></div>
       <details class="ftr__col" open><summary><h4>Services</h4></summary><ul>{svc}<li><a href="/pricing">Pricing</a></li></ul></details>
       <details class="ftr__col" open><summary><h4>Industries</h4></summary><ul>{ind}</ul></details>
@@ -718,6 +719,7 @@ def contact():
     <a href="{wa()}" target="_blank" rel="noopener"><i style="background:var(--wa)">{WA_SVG}</i><span><b>WhatsApp</b><small>{PHONE_TXT} · fastest reply</small></span></a>
     <a href="tel:+{WA_NUM}"><i style="background:var(--violet)">{ic("phone")}</i><span><b>Call us</b><small>{PHONE_TXT}</small></span></a>
     <a href="mailto:{EMAIL}"><i style="background:var(--orange)">{ic("mail")}</i><span><b>Email</b><small>{EMAIL}</small></span></a>
+    <a href="{INSTAGRAM}" target="_blank" rel="noopener"><i style="background:linear-gradient(45deg,#F9A825,#E1306C 55%,#833AB4)">{IG_SVG}</i><span><b>Instagram</b><small>@zoragrowth · tips every week</small></span></a>
   </div>
   <div id="claim-wrap" data-reveal>{claim_form("claim")}</div>
 </div></section>'''
