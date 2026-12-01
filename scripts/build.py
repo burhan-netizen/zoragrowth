@@ -341,7 +341,7 @@ def home():
         <div class="bstats"><div><b>4.8 ★</b>Google rating</div><div><b>Open now</b>till 10 pm</div><div><b>1.2 km</b>from you</div></div>
       </div>
     </div>
-    <div class="hphone" aria-hidden="true"><div class="hphone__s">
+    <div class="gphone" aria-hidden="true"><div class="gphone__s">
       <div class="gq">{ic("seo")}<span>best near me</span></div>
       <div class="gmap"><span class="gmap__pin">{pin()}</span></div>
       <div class="gres"><b class="rot-nm">Smile Dental Clinic</b><small><span class="stars">★★★★★</span> 4.8 · Open now</small><span class="gres__b"><em>Call</em><em>Website</em><em>Directions</em></span></div>

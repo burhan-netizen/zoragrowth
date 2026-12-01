@@ -475,7 +475,7 @@ a.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-3d); }
 .hs__bar { margin-top: 30px; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; max-width: 260px; }
 .hs__bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--violet), var(--orange)); transform-origin: left; transform: scaleX(.25); transition: transform .4s var(--ease); }
 .hs__right { display: grid; place-items: center; perspective: 1600px; }
-.hphone { width: min(330px, 80%); aspect-ratio: .49; border-radius: 50px; background: #111; padding: 11px; box-shadow: 0 2px 0 #333 inset, 0 50px 90px -30px rgba(18,17,42,.45), 0 90px 160px -70px rgba(59,31,224,.45); transform: rotateY(-10deg) rotateX(4deg); position: relative; }
+.hphone { width: min(330px, 80%, 38vh); aspect-ratio: .49; border-radius: 50px; background: #111; padding: 11px; box-shadow: 0 2px 0 #333 inset, 0 50px 90px -30px rgba(18,17,42,.45), 0 90px 160px -70px rgba(59,31,224,.45); transform: rotateY(-10deg) rotateX(4deg); position: relative; }
 .hphone::after { content: ""; position: absolute; inset: -60px -80px; z-index: -1; background: radial-gradient(closest-side, rgba(59,31,224,.12), transparent); }
 .hphone__scr { position: relative; width: 100%; height: 100%; border-radius: 40px; background: #fff; overflow: hidden; }
 .hscr { position: absolute; inset: 0; padding: 50px 14px 16px; opacity: 0; transform: translateY(30px) scale(.97); transition: opacity .6s var(--ease), transform .8s var(--ease); pointer-events: none; }
@@ -930,8 +930,8 @@ a.offer:hover { translate: 0 -2px; box-shadow: 0 12px 26px -14px rgba(244,90,10,
 .hstage .bsite h4 { font-size: clamp(22px, 3.3vw, 46px); }
 .hstage .bsite p { font-size: 14px; max-width: 36ch; }
 .hstage .bbtns span { font-size: 12.5px; padding: 11px 18px; }
-.hphone { position: absolute; right: -1%; bottom: -9%; width: 24%; min-width: 150px; aspect-ratio: 9 / 18.5; padding: 8px; border-radius: 34px; background: #121127; box-shadow: 0 50px 80px -40px rgba(18,17,42,.7); text-align: left; }
-.hphone__s { height: 100%; border-radius: 27px; background: #fff; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 12px 10px; }
+.gphone { position: absolute; right: -1%; bottom: -9%; width: 24%; min-width: 150px; aspect-ratio: 9 / 18.5; padding: 8px; border-radius: 34px; background: #121127; box-shadow: 0 50px 80px -40px rgba(18,17,42,.7); text-align: left; }
+.gphone__s { height: 100%; border-radius: 27px; background: #fff; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 12px 10px; }
 .gq { display: flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 999px; background: #F2F1F6; font-size: 11px; color: var(--muted); }
 .gq svg { width: 13px; height: 13px; color: var(--violet); }
 .gmap { position: relative; flex: 1; min-height: 70px; border-radius: 14px; background: linear-gradient(135deg, #EEF3EA, #E5ECF5); overflow: hidden; }
@@ -974,8 +974,8 @@ a.offer:hover { translate: 0 -2px; box-shadow: 0 12px 26px -14px rgba(244,90,10,
   .hero--c h1 { font-size: clamp(38px, 11vw, 56px); }
   .hstage { padding: 0; margin-top: 44px; }
   .hstage .bsite { padding: 14px; }
-  .hphone { width: 30%; min-width: 0; right: -2%; bottom: -12%; border-radius: 22px; padding: 5px; }
-  .hphone__s { border-radius: 18px; padding: 7px 6px; gap: 5px; }
+  .gphone { width: 30%; min-width: 0; right: -2%; bottom: -12%; border-radius: 22px; padding: 5px; }
+  .gphone__s { border-radius: 18px; padding: 7px 6px; gap: 5px; }
   .gq { font-size: 8px; padding: 5px 7px; } .gres { padding: 6px; } .gres b { font-size: 9.5px; } .gres small { font-size: 8px; } .gres__b, .gres--dim { display: none; }
   .hstage .float-card { transform: scale(.82); }
   .hstage .call-toast { left: -2%; top: -6%; } .hstage .wa-toast { left: -2%; bottom: -18%; }
