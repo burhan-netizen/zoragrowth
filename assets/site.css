@@ -1102,6 +1102,14 @@ h1, .d2, .d3, .final h2, .fs-t h3, .q-h { text-wrap: balance; }
 @media (max-width: 700px) {
   .hstage .gphone, .hstage .call-toast { display: none; }
   .hstage .wa-toast { left: auto; right: -2%; bottom: -16%; }
+  /* The 16:9 desktop frame is too short on a phone: the headline wraps and the
+     buttons were clipped. A taller fixed frame fits every rotating demo without
+     the hero changing height between them. */
+  .hstage .browser3d { aspect-ratio: 4 / 3; }
+  .hstage .bsite { grid-template-columns: 1.3fr .7fr; gap: 12px 14px; }
+  .hstage .bsite h4 { font-size: clamp(19px, 5.6vw, 26px); line-height: 1.02; }
+  .hstage .bbtns { flex-wrap: nowrap; gap: 6px; margin-top: 14px; }
+  .hstage .bbtns span { font-size: 11px; padding: 9px 12px; white-space: nowrap; }
 }
 .imock .float-card { opacity: 1; transform: none; animation: fsFloat 6s ease-in-out infinite; }
 .imock .wa-toast { animation-delay: -3s; }

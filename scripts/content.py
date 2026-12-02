@@ -13,7 +13,7 @@ EMAIL = "burhan@zoragrowth.com"
 
 TAGLINE = "Get found. Get customers. Grow."
 
-V = "32"  # asset version for cache busting
+V = "33"  # asset version for cache busting
 
 # Google Tag Manager container. Set up GA4 and other tags inside GTM, not in the site code.
 GTM_ID = "GTM-PQG9JJFF"
