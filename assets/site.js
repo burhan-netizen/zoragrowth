@@ -234,7 +234,7 @@
             w.appendChild(i); frag.appendChild(w); out.push(i);
           });
           n.parentNode.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && !n.classList.contains("slot") && n.tagName.toLowerCase() !== "svg" && n.tagName !== "BR") {
+        } else if (n.nodeType === 1 && !n.classList.contains("slot") && !n.classList.contains("sr-only") && n.tagName.toLowerCase() !== "svg" && n.tagName !== "BR") {
           walk(n);
         }
       });

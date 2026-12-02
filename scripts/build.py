@@ -5,6 +5,7 @@ Run: python3 scripts/build.py"""
 import json, os, random, re, html, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import *  # noqa
+from industry_extra import IND_EXTRA  # noqa
 from claim import btn_claim, offer_chip, claim_form, claim_modal  # noqa
 
 PAGES = []
@@ -81,13 +82,25 @@ def footer():
         <div class="ftr__m">{btn_claim()}<div class="ftr__ct"><a href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}<span>WhatsApp</span></a><a href="tel:+{WA_NUM}" aria-label="Call">{ic("phone")}<span>Call</span></a><a href="mailto:{EMAIL}" aria-label="Email">{ic("mail")}<span>Email</span></a></div></div></div>
       <details class="ftr__col" open><summary><h4>Services</h4></summary><ul>{svc}<li><a href="/pricing">Pricing</a></li></ul></details>
       <details class="ftr__col" open><summary><h4>Industries</h4></summary><ul>{ind}</ul></details>
-      <details class="ftr__col" open><summary><h4>Company</h4></summary><ul><li><a href="/about">About</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/learn">Learn videos</a></li><li><a href="/guides">Guides</a></li><li><a href="/contact">Contact</a></li><li><a href="tel:+{WA_NUM}">{PHONE_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></details>
+      <details class="ftr__col" open><summary><h4>Company</h4></summary><ul><li><a href="/about">About</a></li><li><a href="/how-it-works">How it works</a></li><li><a href="/learn">Learn videos</a></li><li><a href="/guides">Blog and guides</a></li><li><a href="/surat">Website design in Surat</a></li><li><a href="/contact">Contact</a></li><li><a href="tel:+{WA_NUM}">{PHONE_TXT}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></details>
     </div>
     <div class="ftr__bot"><span>© 2026 Zora Growth</span><span><a href="/terms">Terms</a> &nbsp;·&nbsp; <a href="/privacy">Privacy</a></span></div>
   </div>
 </footer>
 {vmodal()}{claim_modal()}
 <a class="fab" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with Zora Growth on WhatsApp">{WA_SVG}</a>'''
+
+def gtm_head():
+    v = f'<meta name="google-site-verification" content="{GSC_VERIFY}">\n' if GSC_VERIFY else ""
+    if not GTM_ID:
+        return v
+    return v + f"""<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');</script>
+"""
+
+def gtm_body():
+    if not GTM_ID:
+        return ""
+    return f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n'
 
 def page(path, title, desc, body, active="", ld=None, loader=True, tpin=False, noindex=False, og_type="website"):
     canonical = SITE + path
@@ -110,7 +123,7 @@ def page(path, title, desc, body, active="", ld=None, loader=True, tpin=False, n
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{html.escape(title)}</title>
+{gtm_head()}<title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canonical}">
 {'<meta name="robots" content="noindex, follow">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}
@@ -142,7 +155,7 @@ def page(path, title, desc, body, active="", ld=None, loader=True, tpin=False, n
 <script type="application/ld+json">{ldjson}</script>
 </head>
 <body>
-{loader_html}
+{gtm_body()}{loader_html}
 {header(active)}
 {tp}
 <main id="main">
@@ -340,7 +353,7 @@ def home():
 <section class="hero hero--c" data-hero data-scene>
   <div class="wrap hero__center">
     {offer_chip()}
-    <h1 data-hero-split>Get f{slot(0)}und on Google. <span class="l2">Get more customers.</span></h1>
+    <h1 data-hero-split>Get f<span class="sr-only">o</span>{slot(0)}und on Google. <span class="l2">Get more customers.</span></h1>
     <p class="lead" data-hero-fade>Website, Google Maps, SEO and AI search, plus 4 blogs and 4 creatives every month. All for <b>₹999 a month</b>. We build it free first, and you pay only if you love it.</p>
     <div class="btns" data-hero-fade>{btn_claim()}<a class="btn btn--line btn--lg" href="#story">See how it works</a></div>
     <div class="hero__meta" data-hero-fade><span>{check()}Free preview, no advance</span><span>{check()}No lock-in</span><span>{check()}Domain and hosting included</span></div>
@@ -591,20 +604,33 @@ def ind_mock(slug):
   {fcard("wa", "New WhatsApp enquiry", q, "wa-toast")}
 </div>'''
 
+def lname(name):
+    """Lowercase an industry name for use mid-sentence, keeping acronyms like CAs."""
+    return " ".join(w if w[:2].isupper() else w.lower() for w in name.split())
+
 def industry(slug, name, icn):
     d = IND[slug]
+    x = IND_EXTRA[slug]
+    ln = lname(name)
+    intro = "".join(f"<p>{p}</p>" for p in x["intro"])
+    tips = "".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in x["tips"])
     pains = "".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in d["pains"])
     srch = "".join(f'<div>{ic("seo")}<span>{q}</span></div>' for q in d["searches"])
     others = "".join(ind_card(*x) for x in [x for x in INDUSTRIES if x[0] != slug][:3])
-    faqs = [(f"Do you work with {name.lower()} outside Surat?", "Yes. We work with businesses and professionals across India, all over WhatsApp."), ("What does it cost?", "₹999 a month plus a ₹1,499 one-time setup, or ₹9,999 a year with setup waived. No GST added."), ("Can I see a preview first?", "Yes. We build a free preview of your website before you pay anything.")]
+    faqs = x["faqs"] + [(f"Do you work with {ln} outside Surat?", "Yes. We work with businesses and professionals across India, all over WhatsApp."), ("What does it cost?", "₹999 a month plus a ₹1,499 one-time setup, or ₹9,999 a year with setup waived. No GST added."), ("Can I see a preview first?", "Yes. We build a free preview of your website before you pay anything.")]
     body = f'''
-{phero([("Home", "/"), ("Industries", "/industries"), (name, None)], f"For {name.lower()}", d["h1"], d["lead"], icn, None, None, vis=ind_mock(slug))}
+{phero([("Home", "/"), ("Industries", "/industries"), (name, None)], f"For {ln}", d["h1"], d["lead"], icn, None, None, vis=ind_mock(slug))}
+<section class="section"><div class="wrap">
+  <div class="prose" data-reveal style="max-width:760px">{intro}</div>
+  <span class="eyebrow mt-l" style="display:block">What works online for {ln}</span><h2 class="d2 mt-s" data-split>Three things that win more enquiries.</h2>
+  <div class="grid3" data-stagger>{tips}</div>
+</div></section>
 <section class="section paper"><div class="wrap">
   <span class="eyebrow">Sound familiar?</span><h2 class="d2 mt-s" data-split>What's costing you customers today.</h2>
   <div class="grid3" data-stagger>{pains}</div>
 </div></section>
 <section class="section"><div class="wrap split">
-  <div><span class="eyebrow">Your website includes</span><h2 class="d2 mt-s" data-split>Built for {name.lower()}.</h2>{ticks(d["ticks"])}<div class="btns mt-m">{btn_claim()}</div></div>
+  <div><span class="eyebrow">Your website includes</span><h2 class="d2 mt-s" data-split>Built for {ln}.</h2>{ticks(d["ticks"])}<div class="btns mt-m">{btn_claim()}</div></div>
   <div data-reveal><p class="note-s" style="margin-bottom:16px">What your customers type into Google</p><div class="qlist">{srch}</div></div>
 </div></section>
 <section class="section paper"><div class="wrap">
@@ -613,8 +639,8 @@ def industry(slug, name, icn):
 </div></section>
 {faq_block(faqs)}
 {final()}'''
-    ld = [faq_ld(faqs), {"@type": "Service", "name": f"Website and Google growth for {name.lower()}", "provider": {"@id": SITE + "/#org"}, "areaServed": "IN", "audience": {"@type": "BusinessAudience", "name": name}, "offers": {"@type": "Offer", "price": "999", "priceCurrency": "INR"}}]
-    page(f"/industries/{slug}", f"Websites for {name.lower()} | ₹999 a month | Zora Growth", f"{d['h1']} Custom website, Google Business Profile and SEO for {name.lower()} in India. ₹999 a month, free preview.", body, ld=ld)
+    ld = [faq_ld(faqs), {"@type": "Service", "name": f"Website and Google growth for {ln}", "provider": {"@id": SITE + "/#org"}, "areaServed": "IN", "audience": {"@type": "BusinessAudience", "name": name}, "offers": {"@type": "Offer", "price": "999", "priceCurrency": "INR"}}]
+    page(f"/industries/{slug}", f"Websites for {ln} | ₹999 a month | Zora Growth", f"{d['h1']} Custom website, Google Business Profile and SEO for {ln} in India. ₹999 a month, free preview.", body, ld=ld)
 
 def industries_index():
     grid = "".join(ind_card(*x) for x in INDUSTRIES)
@@ -729,34 +755,72 @@ def contact():
 </div></section>'''
     page("/contact", "Contact | WhatsApp +91 96645 80272 | Zora Growth", "Contact Zora Growth on WhatsApp or call +91 96645 80272 for a free website preview for your business.", body)
 
+# ------------------------------------------------------------------ city: Surat
+SURAT_AREAS = ["Adajan", "Pal", "Vesu", "Piplod", "Athwa", "City Light", "Althan", "Varachha", "Katargam", "Udhna"]
+def surat():
+    areas = "".join(f'<div>{ic("pin")}<span>{a}</span></div>' for a in SURAT_AREAS)
+    inds = "".join(ind_card(*x) for x in INDUSTRIES[:6])
+    faqs = [("Is Zora Growth based in Surat?", "Yes. Zora Growth was founded in Surat by Burhan Kapasi, and we work with businesses across Surat and the rest of India."),
+            ("Which areas of Surat do you cover?", "All of them: Adajan, Pal, Vesu, Piplod, Athwa, City Light, Varachha, Katargam, Udhna, Rander and beyond. We set up your Google Business Profile and website for the area your customers search in."),
+            ("Can you write my website in Gujarati?", "The plan includes one language. Most Surat businesses choose English, which works well on Google. Talk to us if you need Gujarati or Hindi instead."),
+            ("How much does a website cost in Surat?", "With Zora Growth it's ₹999 a month plus ₹1,499 setup, or ₹9,999 a year with setup waived. That includes the website, domain, hosting, Google Business Profile, SEO, 4 blogs and 4 creatives a month."),
+            ("Do I need to meet you in person?", "No. Everything works over WhatsApp: send your details, see a free preview on your phone, and go live when you're happy.")]
+    body = f'''
+{phero([("Home", "/"), ("Surat", None)], "Website design and local SEO in Surat", "Get found on Google by customers in Surat.", "A custom website, Google Maps listing and local SEO for Surat businesses and professionals. Built by a Surat team, ₹999 a month, free preview first.", "pin", ("pin", "Found in Vesu", "\"dentist near me\""), ("phone", "New call", "From Google Maps"))}
+<section class="section"><div class="wrap split">
+  <div class="prose" data-reveal>
+    <h2>Why Surat businesses need to be on Google</h2>
+    <p>Surat is one of India's fastest-growing cities. New societies keep opening along Vesu, Pal, Althan and Dumas Road, and the families moving in don't know the local clinic, salon or sweet shop yet. They search on their phone: "dentist near me", "best thali in Adajan", "tuition classes in Vesu". The three businesses on the Google map get most of those calls.</p>
+    <p>Many good Surat businesses still run on word of mouth and an Instagram page. That works with customers who already know you. It doesn't help the thousands of new people searching every day.</p>
+    <h2>Built for how Surat buys</h2>
+    <p>Surat customers want quick answers on WhatsApp, clear prices and a business that looks trustworthy. Every site we build has one-tap call and WhatsApp buttons, your timings and a map, and a Google Business Profile set up for your exact area, so you show up when people nearby search.</p>
+    <p>We also work with Surat's B2B side: textile traders, diamond and jewellery businesses, and manufacturers in Sachin, Pandesara and Hazira who want buyers across India and abroad to find them.</p>
+  </div>
+  <div data-reveal><p class="note-s" style="margin-bottom:16px">Areas we cover in Surat</p><div class="qlist">{areas}</div><p class="note-s mt-s">And Rander, Bhatar, Ghod Dod Road, Dumas Road, Sarthana, Palanpur and the rest of the city.</p></div>
+</div></section>
+<section class="section paper"><div class="wrap">
+  <span class="eyebrow">Who we help in Surat</span><h2 class="d2 mt-s" data-split>Clinics, salons, shops and more.</h2>
+  <div class="grid3" data-stagger>{inds}</div>
+  <p class="lead mt-l" data-reveal>Also builders, real estate agents, gyms, coaching classes, CAs and consultants. <a class="link" href="/industries">All industries <span>→</span></a></p>
+</div></section>
+{faq_block(faqs, "Surat businesses ask.")}
+{final()}'''
+    ld = [faq_ld(faqs), {"@type": "ProfessionalService", "@id": SITE + "/surat#service", "name": "Zora Growth", "url": SITE + "/surat", "image": SITE + "/og.jpg", "telephone": "+" + WA_NUM, "email": EMAIL, "priceRange": "₹999 a month", "address": ADDRESS, "areaServed": {"@type": "City", "name": "Surat"}, "parentOrganization": {"@id": SITE + "/#org"}, "description": "Website design, Google Business Profile and local SEO for businesses and professionals in Surat."}]
+    page("/surat", "Website design and local SEO in Surat | ₹999 a month | Zora Growth", "Website design, Google Maps listing and local SEO for Surat businesses, from a Surat team. ₹999 a month, free preview first.", body, ld=ld)
+
 # ------------------------------------------------------------------ guides
-GCOV = {0: ("cover--1", "pin"), 1: ("cover--2", "phone"), 2: ("cover--3", "web")}
+GCOV = ("cover--1", "cover--2", "cover--3")
+GICON = {"Google Maps": "pin", "Website": "web", "AI search": "spark", "SEO": "seo"}
+def gdate(d):
+    import datetime
+    x = datetime.date.fromisoformat(d)
+    return f"{x.day} {x.strftime('%b %Y')}"
 def cover(i, cls=""):
-    c, icn = GCOV[i]
     g = GUIDES[i]
+    c, icn = GCOV[i % 3], GICON.get(g["cat"], "web")
     return (f'<div class="cover {c} {cls}" aria-hidden="true"><span class="cv-ring"></span><span class="cv-ring cv-ring--2"></span>'
             f'<div class="cv-card"><span class="cv-ic">{ic(icn)}</span><span class="cv-l"><b>{g["cat"]}</b><small>{g["mins"]} min read</small></span></div>'
             f'<span class="cv-bar"></span><span class="cv-bar cv-bar--2"></span><span class="p">{pin()}</span></div>')
 
 def guides():
-    cards = "".join(f'<a class="guide" href="/guides/{g["slug"]}">{cover(i)}<div class="guide__c"><div class="meta"><b>{g["cat"]}</b><span>{g["mins"]} min read</span></div><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="link" style="margin-top:auto">Read guide <span>→</span></span></div></a>' for i, g in enumerate(GUIDES))
+    cards = "".join(f'<a class="guide" href="/guides/{g["slug"]}">{cover(i)}<div class="guide__c"><div class="meta"><b>{g["cat"]}</b><span>{g["mins"]} min read · {gdate(g["date"])}</span></div><h3>{g["title"]}</h3><p>{g["excerpt"]}</p><span class="link" style="margin-top:auto">Read guide <span>→</span></span></div></a>' for i, g in enumerate(GUIDES))
     body = f'''
-{phero_c([("Home", "/"), ("Guides", None)], "Guides", "Free guides to get more customers online.", "Practical, no-jargon advice for Indian business owners and professionals on Google Maps, websites, SEO and AI search.")}
+{phero_c([("Home", "/"), ("Guides", None)], "Blog and guides", "Free guides to get more customers online.", "Practical, no-jargon advice for Indian business owners and professionals on Google Maps, websites, SEO and AI search. New articles every week.")}
 <section class="section--s" style="padding-top:0"><div class="wrap"><div class="grid3" style="margin-top:0" data-stagger>{cards}</div></div></section>
 {video_block("mistakes", cls="paper")}
 {final()}'''
-    page("/guides", "Guides for businesses and professionals | Google Maps, websites and SEO | Zora Growth", "Free, simple guides for Indian business owners and professionals on Google Maps, websites, SEO and getting more customers online.", body, active="guides")
+    page("/guides", "Blog and guides: Google Maps, websites and SEO | Zora Growth", "Free, simple guides for Indian business owners and professionals on Google Maps, websites, SEO and getting more customers online.", body, active="guides")
     for i, g in enumerate(GUIDES):
         hs = []
         def _id(m):
             t = re.sub(r"<[^>]+>", "", m.group(1)); i = re.sub(r"[^a-z0-9]+", "-", re.sub(r"^\d+\.\s*", "", t).lower()).strip("-"); hs.append((i, t)); return f'<h2 id="{i}">{m.group(1)}</h2>'
         gbody = re.sub(r"<h2>(.*?)</h2>", _id, g["body"])
         gtoc = "".join(f'<li><a href="#{i}">{re.sub(r"^\d+\.\s*", "", t)}</a></li>' for i, t in hs)
-        others = "".join(f'<a class="guide" href="/guides/{o["slug"]}">{cover(j)}<div class="guide__c"><div class="meta"><b>{o["cat"]}</b><span>{o["mins"]} min read</span></div><h3>{o["title"]}</h3></div></a>' for j, o in enumerate(GUIDES) if o is not g)
+        others = "".join(f'<a class="guide" href="/guides/{o["slug"]}">{cover(j)}<div class="guide__c"><div class="meta"><b>{o["cat"]}</b><span>{o["mins"]} min read</span></div><h3>{o["title"]}</h3></div></a>' for j, o in [x for x in enumerate(GUIDES) if x[1] is not g][:4])
         body = f'''<div class="progress" aria-hidden="true"></div>
 <section class="phero" data-hero style="padding-bottom:40px"><div class="wrap">
   <nav class="crumbs" aria-label="Breadcrumb" data-hero-fade><a href="/">Home</a> / <a href="/guides">Guides</a> / <span>{g["cat"]}</span></nav>
-  <div class="meta" data-hero-fade><b>{g["cat"]}</b><span>{g["mins"]} min read · Zora Growth</span></div>
+  <div class="meta" data-hero-fade><b>{g["cat"]}</b><span>{g["mins"]} min read · By <a href="/about">Burhan Kapasi</a> · <time datetime="{g['date']}">{gdate(g["date"])}</time></span></div>
   <h1 class="mt-s" data-hero-split style="max-width:960px">{g["title"]}</h1>
   <div data-hero-fade>{cover(i, "art-cover")}</div>
 </div></section>
@@ -767,7 +831,7 @@ def guides():
   </div></aside></div></section>
 <section class="section paper"><div class="wrap"><h2 class="d3" data-split>More guides</h2><div class="grid2" data-stagger>{others}</div></div></section>
 {final()}'''
-        ld = [{"@type": "Article", "headline": g["title"], "description": g["excerpt"], "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"}, "datePublished": "2026-11-30", "dateModified": "2026-12-01", "image": f"{SITE}/og.jpg", "inLanguage": "en-IN", "mainEntityOfPage": f"{SITE}/guides/{g['slug']}"}]
+        ld = [{"@type": "Article", "headline": g["title"], "description": g["excerpt"], "author": {"@type": "Person", "@id": SITE + "/about#burhan", "name": "Burhan Kapasi", "url": SITE + "/about"}, "publisher": {"@id": SITE + "/#org"}, "datePublished": g["date"], "dateModified": g.get("updated", g["date"]), "image": f"{SITE}/og.jpg", "inLanguage": "en-IN", "mainEntityOfPage": f"{SITE}/guides/{g['slug']}"}]
         page(f"/guides/{g['slug']}", f"{g['title']} | Zora Growth", g["excerpt"], body, active="guides", ld=ld, og_type="article")
 
 def video_ld():
@@ -812,11 +876,11 @@ def privacy():
 <h2>1. What we collect</h2><p>This website has no login and does not store form submissions. Our enquiry form opens WhatsApp on your device with your details filled in. Nothing is saved on our website.</p><p>When you contact us on WhatsApp, by phone or by email, we receive the details you choose to share, such as your name, phone number, business name and messages.</p>
 <h2>2. How we use it</h2><ul><li>To reply to you and build your free website preview.</li><li>To provide and support your plan if you become a client.</li><li>To send payment reminders and service updates.</li></ul><p>We do not sell your information or use it for unrelated marketing.</p>
 <h2>3. Client business information</h2><p>For clients, we use your business details, logo and photos to build your website and Google Business Profile. That content belongs to you, as set out in our <a href="/terms">terms</a>.</p>
-<h2>4. Cookies and third parties</h2><p>We do not use advertising or tracking cookies. This site loads fonts from Google Fonts and is hosted by a third-party hosting provider, which may log basic technical data such as your IP address for security and performance. WhatsApp, phone and email are handled by their own providers under their own policies.</p>
+<h2>4. Cookies, analytics and third parties</h2><p>We use Google Tag Manager and Google Analytics to understand how visitors use this site, such as which pages are viewed and which buttons are tapped. These tools set cookies and collect technical data such as your device, browser, approximate location and pages visited. We use this only to improve the site. We do not use advertising cookies. You can block or delete cookies in your browser settings, or opt out of Google Analytics using Google's browser add-on. This site also loads fonts from Google Fonts and is hosted by a third-party hosting provider, which may log basic technical data such as your IP address for security and performance. WhatsApp, phone and email are handled by their own providers under their own policies.</p>
 <h2>5. How long we keep it</h2><p>We keep enquiry messages as long as needed to respond and follow up. Client information is kept while your plan is active and for a reasonable period after, for records and legal reasons.</p>
 <h2>6. Your choices</h2><p>You can ask us to show, correct or delete the information we hold about you at any time. Just message us.</p>
 <h2>7. Contact</h2><p>WhatsApp or call <a href="https://wa.me/{WA_NUM}">{PHONE_TXT}</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>'''
-    legal("/privacy", "Privacy policy | Zora Growth", "Privacy policy", "30 November 2026", c, "How Zora Growth collects and uses information when you visit zoragrowth.com or contact us.")
+    legal("/privacy", "Privacy policy | Zora Growth", "Privacy policy", "2 December 2026", c, "How Zora Growth collects and uses information when you visit zoragrowth.com or contact us.")
 
 def notfound():
     body = f'''<section class="nf"><div><h1>4{pin()}4</h1><p class="lead" style="margin:24px auto 0">This page went off the map. Let's get you back.</p><div class="btns mt-m" style="justify-content:center"><a class="btn btn--lg" href="/">Back to home</a>{btn_wa("WhatsApp us")}</div></div></section>'''
@@ -832,5 +896,5 @@ if __name__ == "__main__":
     for s, n, i in SERVICES: service(s, n, i)
     industries_index()
     for s, n, i in INDUSTRIES: industry(s, n, i)
-    about(); contact(); guides(); learn(); terms(); privacy(); notfound(); sitemap()
+    about(); contact(); surat(); guides(); learn(); terms(); privacy(); notfound(); sitemap()
     print(len(PAGES), "pages built")

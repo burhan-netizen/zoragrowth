@@ -13,7 +13,12 @@ EMAIL = "burhan@zoragrowth.com"
 
 TAGLINE = "Get found. Get customers. Grow."
 
-V = "30"  # asset version for cache busting
+V = "31"  # asset version for cache busting
+
+# Google Tag Manager container. Set up GA4 and other tags inside GTM, not in the site code.
+GTM_ID = "GTM-PQG9JJFF"
+# Google Search Console HTML-tag verification code (just the content="..." value). Leave empty if verified by DNS.
+GSC_VERIFY = ""
 
 # Limited time offer. Update OFFER_SPOTS by hand as spots fill up.
 OFFER_SPOTS = 20
@@ -118,9 +123,12 @@ TH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 FB_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5H16.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.4V21h3.1z"/></svg>'
 IG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'
 
+# City-level address only (service-area business). Add streetAddress and postalCode here if you get an office customers can visit.
+ADDRESS = {"@type": "PostalAddress", "addressLocality": "Surat", "addressRegion": "Gujarat", "addressCountry": "IN"}
+
 ORG = {
   "@type": "Organization", "@id": SITE + "/#org", "name": "Zora Growth", "url": SITE,
-  "logo": SITE + "/icon-512.png", "image": SITE + "/og.jpg", "founder": {"@id": SITE + "/about#burhan"}, "foundingLocation": "Surat, Gujarat, India", "email": EMAIL, "telephone": "+" + WA_NUM, "slogan": TAGLINE,
+  "logo": SITE + "/icon-512.png", "image": SITE + "/og.jpg", "founder": {"@id": SITE + "/about#burhan"}, "foundingLocation": "Surat, Gujarat, India", "address": ADDRESS, "email": EMAIL, "telephone": "+" + WA_NUM, "slogan": TAGLINE,
   "areaServed": "IN", "sameAs": [INSTAGRAM, FACEBOOK, THREADS, PINTEREST, X_URL],
   "contactPoint": {"@type": "ContactPoint", "telephone": "+" + WA_NUM, "contactType": "sales", "areaServed": "IN", "availableLanguage": ["English", "Hindi", "Gujarati"]}
 }
@@ -217,8 +225,82 @@ IND = {
    ticks=["Courses and batch timings", "Results and toppers", "Faculty profiles", "Admission enquiry on WhatsApp", "Fees and demo class info", "Study blogs students and parents search for"]),
 }
 
-GUIDES = [
- dict(slug="get-your-business-on-google-maps", cat="Google Maps", mins=5,
+# Newest first. Add new posts at the top, with their publish date.
+NEW_POSTS = [
+ dict(slug="website-cost-in-india", cat="Website", mins=6, date="2026-12-02",
+   title="How much does a website cost in India in 2026?", excerpt="Freelancer, agency or monthly plan? What a small business website really costs in India, the hidden yearly charges, and how to avoid overpaying.",
+   body='''<p>Ask five people what a business website costs and you'll get five answers, from ₹3,000 to ₹3 lakh. Here's how pricing actually works, what you should expect to pay, and the hidden costs that catch most business owners out.</p>
+<h2>The three ways to get a website</h2>
+<p><strong>1. Do it yourself.</strong> Builders like Wix, WordPress.com or Shopify let you make a site yourself. The software is cheap, but you pay with your time, and most DIY sites never get proper Google setup, so nobody finds them.</p>
+<p><strong>2. Hire a freelancer.</strong> A freelancer will usually charge a one-time fee for a simple 5 to 8 page site. Quality varies widely. The common problem comes later: the freelancer moves on, and nobody updates your prices, photos or offers.</p>
+<p><strong>3. Hire an agency.</strong> Agencies charge more, often a large one-time fee plus a yearly maintenance contract. You get better design and support, but the upfront cost is hard for a small clinic, salon or shop to justify.</p>
+<h2>The costs nobody mentions upfront</h2>
+<ul><li><strong>Domain renewal.</strong> Your .com or .in has to be renewed every year. If it lapses, your website and email stop working.</li><li><strong>Hosting.</strong> The server your site lives on is a yearly bill, and cheap shared hosting can make your site slow.</li><li><strong>SSL certificate.</strong> The padlock in the address bar. Without it, browsers warn visitors your site is "Not secure".</li><li><strong>Changes.</strong> New prices, new photos, a Diwali offer. Many developers charge for every edit.</li><li><strong>SEO and content.</strong> A website nobody finds is a brochure in a drawer. Getting found on Google needs setup and fresh content every month.</li></ul>
+<h2>Who owns the domain?</h2>
+<p>This is the most important question to ask. Many business owners find out years later that their developer registered the domain in the developer's own name. If you fall out, you lose your web address. Always make sure the domain is registered in <strong>your</strong> name or your business's name.</p>
+<h2>One-time fee or monthly plan?</h2>
+<p>A one-time fee looks cheaper at first, but the site starts ageing the day it launches. A monthly plan spreads the cost and, if it's a good one, includes hosting, updates and SEO, so the site keeps working for you instead of going stale.</p>
+<p>When comparing, add up the <strong>total cost over three years</strong>: build fee, domain, hosting, SSL, edits and SEO. That number tells you far more than the headline price.</p>
+<h2>Questions to ask before you pay anyone</h2>
+<ul><li>Will the domain be in my name?</li><li>Are hosting and SSL included, and for how long?</li><li>How much do changes cost after launch?</li><li>Will you set up my Google Business Profile and Search Console?</li><li>Can I see the design before I pay?</li></ul>
+<div class="note">Zora Growth's plan is ₹999 a month (plus ₹1,499 setup) or ₹9,999 a year. It covers the website, domain in your name, hosting, SSL, Google Business Profile, SEO, 4 blogs and 4 creatives a month, and 2 edits a month. We build a free preview first.</div>'''),
+ dict(slug="rank-higher-on-google-maps", cat="Google Maps", mins=6, date="2026-12-02",
+   title="How to rank higher on Google Maps: 8 things that actually help", excerpt="Google ranks local businesses on relevance, distance and prominence. Here's what you can actually control, in plain language.",
+   body='''<p>When someone searches "dentist near me" or "sweet shop open now", Google shows three businesses on a map before anything else. Most of the calls go to those three. Here's how Google picks them, and what you can do about it.</p>
+<h2>How Google decides</h2>
+<p>Google says local results are based on three things: <strong>relevance</strong> (how well your profile matches the search), <strong>distance</strong> (how far you are from the person searching) and <strong>prominence</strong> (how well-known and trusted your business is). You can't move your shop, but you can work on the other two.</p>
+<h2>1. Pick the right primary category</h2><p>Your main category matters more than anything you write. "Dental clinic" beats "Clinic". "Sweet shop" beats "Restaurant". Add secondary categories for other things you genuinely offer.</p>
+<h2>2. Use your real business name</h2><p>Don't stuff keywords into your name, like "Glow Salon Best Bridal Makeup Adajan". It breaks Google's rules and can get your profile suspended. Use the name on your signboard.</p>
+<h2>3. Fill in every field</h2><p>Hours, holiday hours, phone, website, services, products, attributes like "wheelchair accessible" or "women-led". Complete profiles get shown more.</p>
+<h2>4. Get reviews, steadily</h2><p>Reviews are the biggest prominence signal you control. Ask every happy customer, and make it easy by sending your review link on WhatsApp right after their visit. A steady trickle beats 50 reviews in one week.</p>
+<h2>5. Reply to every review</h2><p>Thank people for good reviews. Reply calmly and helpfully to bad ones. Future customers read your replies as closely as the reviews.</p>
+<h2>6. Add real photos, regularly</h2><p>Your shopfront, so people recognise it. Your inside, your team, your work. New photos every month show Google and customers that you're active.</p>
+<h2>7. Link a proper website</h2><p>A website with your services, your area and your contact details gives Google more to understand about you, and gives customers more reasons to choose you. A profile linked to an Instagram page is a missed chance.</p>
+<h2>8. Keep your name, address and phone consistent</h2><p>Your business name, address and phone number should match exactly across Google, your website, JustDial, Facebook and anywhere else you're listed. Mismatches confuse Google.</p>
+<h2>What doesn't work</h2><ul><li>Fake reviews, from friends or paid services. Google removes them and can penalise you.</li><li>Creating a second listing for the same business.</li><li>Using a virtual office or someone else's address.</li></ul>
+<div class="note">With Zora Growth, we set up and optimise your Google Business Profile, link it to a fast website, and give you a review link to share, all in the ₹999 plan.</div>'''),
+ dict(slug="google-business-profile-suspended", cat="Google Maps", mins=5, date="2026-12-02",
+   title="Google Business Profile suspended? Why it happens and how to fix it", excerpt="Your listing vanished from Google Maps overnight. Here are the common reasons profiles get suspended, and the steps to get yours back.",
+   body='''<p>One morning your business disappears from Google Maps, or you see a "suspended" notice in your profile. It's stressful, especially if most of your calls come from Google. The good news: most suspensions can be fixed.</p>
+<h2>Why profiles get suspended</h2>
+<p>Google suspends profiles it thinks break its guidelines for representing your business. The most common reasons:</p>
+<ul><li><strong>Keywords in the business name.</strong> "Sharma Dental Clinic Best Dentist in Surat" instead of "Sharma Dental Clinic".</li><li><strong>An address customers can't visit.</strong> A virtual office, a PO box or a co-working desk you don't staff.</li><li><strong>Duplicate listings.</strong> Two profiles for the same business at the same address.</li><li><strong>Big changes all at once.</strong> Changing your name, address and category on the same day can trigger a review.</li><li><strong>Service-area businesses showing a home address</strong> when they don't serve customers there.</li><li><strong>A wrong or misleading category.</strong></li></ul>
+<h2>Step 1: Find out what kind of suspension it is</h2>
+<p>If your profile is completely gone from Maps, it's usually a hard suspension. If it's still visible but you can't edit it, it's usually a soft suspension, where Google has removed your control but kept the listing.</p>
+<h2>Step 2: Fix the problem before you appeal</h2>
+<p>Don't appeal straight away. First correct whatever broke the rules: remove extra words from your name, fix your address, or mark yourself as a service-area business. An appeal for a profile that still breaks the rules is usually rejected.</p>
+<h2>Step 3: Gather proof</h2>
+<p>Google may ask you to show the business is real and at that address. Keep these ready:</p>
+<ul><li>A photo of your permanent signboard showing your business name</li><li>Your GST certificate, shop licence or a utility bill at that address</li><li>Photos of the inside of your shop or office</li></ul>
+<h2>Step 4: Submit the reinstatement request</h2>
+<p>Use Google's official Business Profile reinstatement form, upload your proof and explain briefly what you corrected. Then wait. Reviews often take a few days, sometimes longer. Don't create a new profile in the meantime; that usually makes things worse.</p>
+<h2>How to avoid it happening again</h2>
+<ul><li>Use your real name, exactly as on your signboard.</li><li>Make changes one at a time.</li><li>Only list an address where you actually meet customers.</li><li>Never pay for fake reviews.</li></ul>
+<div class="note">Zora Growth sets up and looks after your Google Business Profile within Google's rules, as part of the ₹999 a month plan. You stay the owner; we're added as a manager.</div>'''),
+ dict(slug="show-up-in-chatgpt-and-ai-search", cat="AI search", mins=5, date="2026-12-02",
+   title="Does your business show up in ChatGPT? How AI search picks local businesses", excerpt="More customers now ask ChatGPT, Gemini and Google's AI answers for recommendations. Here's how those tools decide which businesses to mention.",
+   body='''<p>"Suggest a good skin clinic in Vesu." "Which CA in Surat does GST filing for small shops?" More people now type questions like these into ChatGPT, Gemini or Google's AI Overviews instead of scrolling through ten blue links. If the AI doesn't know about your business, you're not in the answer.</p>
+<h2>Where AI tools get their information</h2>
+<p>AI assistants answer local questions using what they can find and trust on the web: business websites, Google Business Profiles, directories, reviews, news and articles that mention you. They don't guess. If there's little clear information about you online, they'll recommend someone else.</p>
+<h2>1. Have a website with clear facts</h2>
+<p>AI tools read websites. Yours should state plainly what you do, where you are, which areas you serve, your timings, your prices or starting prices, and how to contact you. Vague marketing lines like "Your one-stop solution" give an AI nothing to work with.</p>
+<h2>2. Answer real questions on your site</h2>
+<p>Short question-and-answer sections, like "How much does a root canal cost?" or "Do you deliver sweets outside Surat?", are exactly the format AI tools like to quote. That's what AEO (answer engine optimisation) means.</p>
+<h2>3. Keep your Google Business Profile complete</h2>
+<p>Google's AI answers lean heavily on Google's own data. A complete, active profile with reviews and photos makes you much more likely to be included.</p>
+<h2>4. Get mentioned in other places</h2>
+<p>AI tools trust businesses that other sources talk about: directories like JustDial, local news, association websites, supplier pages, even a review on a popular blog. Each genuine mention makes you easier to recommend.</p>
+<h2>5. Add structured data</h2>
+<p>Structured data (schema) is a small block of code that tells search engines and AI tools, in a machine-readable way, your business name, address, phone, opening hours and services. It doesn't show on the page, but it removes guesswork.</p>
+<h2>6. Don't block AI crawlers by accident</h2>
+<p>Some website settings and security tools block AI crawlers. If they can't read your site, they can't recommend you. Check with whoever manages your site.</p>
+<h2>Be wary of guarantees</h2>
+<p>Nobody can guarantee that ChatGPT will mention you. The tools change often. What works is the basics above, done properly and kept up to date.</p>
+<div class="note">Every Zora Growth website is set up for Google and AI search (GEO, AEO and AIO) with clear business facts, Q&amp;A sections and structured data. ₹999 a month, free preview first.</div>'''),
+]
+
+GUIDES = NEW_POSTS + [
+ dict(slug="get-your-business-on-google-maps", cat="Google Maps", mins=5, date="2026-11-30",
    title="How to get your business on Google Maps", excerpt="A simple, step by step guide to creating and verifying your Google Business Profile, and the details that help you show up nearby.",
    body='''<p>When someone nearby searches "near me", Google shows a map with a few businesses on it. Those businesses get most of the calls. Getting on that map starts with a free <strong>Google Business Profile</strong>.</p>
 <h2>1. Check if you already have a profile</h2><p>Search your business name on Google Maps. Many businesses already have a listing that a customer or Google created. If you find yours, choose "Claim this business" instead of making a new one. Two listings for one business confuse Google and customers.</p>
@@ -227,7 +309,7 @@ GUIDES = [
 <h2>4. Fill in every detail</h2><ul><li><strong>Hours</strong>, including holiday timings.</li><li><strong>Phone number</strong> that you actually answer.</li><li><strong>Website</strong> link, so people can learn more before calling.</li><li><strong>Services or products</strong> with short descriptions.</li><li><strong>Photos</strong> of your shopfront, inside, team and work.</li></ul>
 <h2>5. Keep it active</h2><p>Add new photos, reply to reviews and post offers now and then. An active profile looks trusted to customers. Ask happy customers for a review by sending them your review link on WhatsApp.</p>
 <div class="note">With Zora Growth, we set up and optimise your Google Business Profile as part of your ₹999 plan, and link it to your new website.</div>'''),
- dict(slug="website-vs-instagram-for-local-business", cat="Website", mins=4,
+ dict(slug="website-vs-instagram-for-local-business", cat="Website", mins=4, date="2026-11-30",
    title="Website vs Instagram: does a local business need both?", excerpt="Instagram is great for showing your work. Here is why it can't replace a website, and how the two work together.",
    body='''<p>Many local businesses run their whole online presence on Instagram. It's free, it's easy, and customers love photos. So why bother with a website?</p>
 <h2>Instagram is for people who already follow you</h2><p>Instagram is great at keeping existing customers interested. But when a new customer searches Google for "salon near me" or "dentist in my area", Instagram posts rarely show up. A website does.</p>
@@ -235,7 +317,7 @@ GUIDES = [
 <h2>You own your website</h2><p>Your Instagram account can be hacked, restricted or buried by a change in the app. Your website and your domain stay yours.</p>
 <h2>Use both, together</h2><ul><li>Put your website link in your Instagram bio.</li><li>Show your best Instagram work on your website.</li><li>Link your website from your Google Business Profile.</li></ul><p>Instagram builds interest. Your website and Google listing turn searches into calls.</p>
 <div class="note">Zora Growth builds your website, sets up your Google profile and adds fresh content every month for ₹999. You can keep posting on Instagram as usual.</div>'''),
- dict(slug="what-every-local-business-website-needs", cat="Website", mins=5,
+ dict(slug="what-every-local-business-website-needs", cat="Website", mins=5, date="2026-11-30",
    title="7 things every local business website needs to get calls", excerpt="A pretty website isn't enough. These seven things turn visitors into calls, WhatsApp messages and walk-ins.",
    body='''<p>A website only helps if it makes people contact you. Here are seven things every local business site should have.</p>
 <h2>1. A clear headline</h2><p>Within a few seconds, visitors should know what you do and where. "Family dental clinic in Adajan, Surat" beats "Welcome to our website".</p>

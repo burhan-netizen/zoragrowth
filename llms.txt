@@ -25,6 +25,7 @@ Doctors and clinics, builders and developers, real estate agents, CAs and consul
 - [How it works](https://zoragrowth.com/how-it-works)
 - [About](https://zoragrowth.com/about)
 - [Contact](https://zoragrowth.com/contact)
+- [Website design and local SEO in Surat](https://zoragrowth.com/surat)
 - [Learn videos](https://zoragrowth.com/learn)
 
 ## Services
@@ -45,7 +46,11 @@ Doctors and clinics, builders and developers, real estate agents, CAs and consul
 - [Gyms and fitness studios](https://zoragrowth.com/industries/gyms)
 - [Coaching and tuition classes](https://zoragrowth.com/industries/coaching)
 
-## Guides
+## Blog and guides
+- [How much does a website cost in India in 2026?](https://zoragrowth.com/guides/website-cost-in-india): Freelancer, agency or monthly plan? What a small business website really costs in India, the hidden yearly charges, and how to avoid overpaying.
+- [How to rank higher on Google Maps: 8 things that actually help](https://zoragrowth.com/guides/rank-higher-on-google-maps): Google ranks local businesses on relevance, distance and prominence. Here's what you can actually control, in plain language.
+- [Google Business Profile suspended? Why it happens and how to fix it](https://zoragrowth.com/guides/google-business-profile-suspended): Your listing vanished from Google Maps overnight. Here are the common reasons profiles get suspended, and the steps to get yours back.
+- [Does your business show up in ChatGPT? How AI search picks local businesses](https://zoragrowth.com/guides/show-up-in-chatgpt-and-ai-search): More customers now ask ChatGPT, Gemini and Google's AI answers for recommendations. Here's how those tools decide which businesses to mention.
 - [How to get your business on Google Maps](https://zoragrowth.com/guides/get-your-business-on-google-maps): A simple, step by step guide to creating and verifying your Google Business Profile, and the details that help you show up nearby.
 - [Website vs Instagram: does a local business need both?](https://zoragrowth.com/guides/website-vs-instagram-for-local-business): Instagram is great for showing your work. Here is why it can't replace a website, and how the two work together.
 - [7 things every local business website needs to get calls](https://zoragrowth.com/guides/what-every-local-business-website-needs): A pretty website isn't enough. These seven things turn visitors into calls, WhatsApp messages and walk-ins.
