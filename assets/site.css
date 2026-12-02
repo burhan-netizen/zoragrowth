@@ -130,7 +130,7 @@ p { margin: 0; }
 
 /* ======= HOME ======= */
 .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 140px 0 100px; text-align: center; position: relative; overflow: hidden; }
-.hero::before { content: ""; position: absolute; inset: auto 0 0; height: 60%; background: radial-gradient(60% 80% at 50% 100%, rgba(59,31,224,.07), transparent 70%); pointer-events: none; }
+.hero::before { content: ""; position: absolute; inset: auto 0 0; height: 60%; background: radial-gradient(60% 80% at 50% 100%, rgba(59,31,224,.07), transparent 70%); -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 92%); mask-image: linear-gradient(to bottom, #000 35%, transparent 92%); pointer-events: none; }
 .hero h1 { font-size: clamp(58px, 11vw, 176px); font-weight: 800; letter-spacing: -.065em; line-height: .9; }
 .hero h1 .slot { width: .5em; vertical-align: -.03em; margin: 0 .01em; }
 .hero h1 .l2 { display: block; color: #C4C2D0; }
@@ -925,12 +925,12 @@ a.offer:hover { translate: 0 -2px; box-shadow: 0 12px 26px -14px rgba(244,90,10,
 .hero--c .btns, .hero--c .hero__meta { justify-content: center; }
 .hstage { position: relative; max-width: 1020px; margin: clamp(56px, 7vw, 90px) auto 0; padding: 0 3% 0 0; }
 .hstage::before { content: ""; position: absolute; inset: 8% 6% -6% 6%; background: radial-gradient(60% 60% at 50% 40%, rgba(108,79,255,.22), rgba(255,122,46,.12) 55%, transparent 75%); filter: blur(30px); z-index: -1; }
-.hstage .browser3d { transform: none; aspect-ratio: 16 / 9.4; border-radius: 22px; box-shadow: 0 60px 120px -60px rgba(18,17,42,.55), 0 0 0 1px rgba(18,17,42,.06); text-align: left; }
+.hstage .browser3d { transform: none; aspect-ratio: 16 / 9.4; border-radius: 22px; box-shadow: 0 0 0 1px rgba(18,17,42,.06); text-align: left; }
 .hstage .bsite { padding: 30px 40px; gap: 18px 34px; }
 .hstage .bsite h4 { font-size: clamp(22px, 3.3vw, 46px); }
 .hstage .bsite p { font-size: 14px; max-width: 36ch; }
 .hstage .bbtns span { font-size: 12.5px; padding: 11px 18px; }
-.gphone { position: absolute; right: -1%; bottom: -9%; width: 24%; min-width: 150px; aspect-ratio: 9 / 18.5; padding: 8px; border-radius: 34px; background: #121127; box-shadow: 0 50px 80px -40px rgba(18,17,42,.7); text-align: left; }
+.gphone { position: absolute; right: -1%; bottom: -9%; width: 24%; min-width: 150px; aspect-ratio: 9 / 18.5; padding: 8px; border-radius: 34px; background: #121127; text-align: left; }
 .gphone__s { height: 100%; border-radius: 27px; background: #fff; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 12px 10px; }
 .gq { display: flex; align-items: center; gap: 7px; padding: 8px 11px; border-radius: 999px; background: #F2F1F6; font-size: 11px; color: var(--muted); }
 .gq svg { width: 13px; height: 13px; color: var(--violet); }
