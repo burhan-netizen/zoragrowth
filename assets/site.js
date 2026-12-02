@@ -89,6 +89,9 @@
       var url = "https://wa.me/919664580272?text=" + encodeURIComponent(msg);
       var sheet = form.getAttribute("data-sheet");
       if (sheet) { try { fetch(sheet, { method: "POST", mode: "no-cors", keepalive: true, body: new URLSearchParams(data) }); } catch (x) {} }
+      // Lead event for Google Tag Manager / GA4. No name or phone number is sent.
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: "claim_submit", business_type: data.type, start_when: data.start, form_page: data.page });
       window.open(url, "_blank", "noopener");
       var okWa = $("[data-ok-wa]", form); if (okWa) okWa.href = url;
       form.classList.add("sent"); $(".form__ok", form).hidden = false;
